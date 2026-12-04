@@ -110,6 +110,207 @@ window.QUESTION_BANK["python"] = {
     en: "Running a cell stores its variables in the runtime's memory. Deleting the cell removes only its code from the page; the variables stay in memory until the runtime restarts. (After a restart, the later cell would fail.)",
     ar: "تشغيل الخلية يخزّن متغيراتها في ذاكرة بيئة التشغيل. حذف الخلية يزيل شيفرتها من الصفحة فقط، أما المتغيرات فتبقى في الذاكرة حتى إعادة تشغيل الـ runtime (وبعدها ستفشل الخلية اللاحقة)."
   } },
+{ id: "py-213", src: "Lecture 1 – Introduction to Python & Programming assessment Q1", lesson: "L1",
+  text: "Which hardware does the lecture say you can use on Google Colab’s free tier?",
+  options: ["A private server that never shuts down", "GPUs and TPUs", "Unlimited permanent storage on the runtime", "Only your own laptop’s processor"],
+  answer: 1,
+  explanation: {
+    en: "Colab's free tier lets you use GPUs and TPUs for faster computation. The runtime is temporary and shuts down when idle, and it runs in the cloud, not on your laptop.",
+    ar: "الخطة المجانية في Colab تتيح استخدام GPU وTPU لتسريع الحسابات. بيئة التشغيل مؤقتة وتُغلق عند الخمول، وتعمل في السحابة لا على جهازك."
+  } },
+{ id: "py-214", src: "Lecture 1 – Introduction to Python & Programming assessment Q3", lesson: "L1",
+  text: "Why is a high-level language such as Python described as being close to how humans communicate?",
+  options: ["It can understand any English sentence that you type into it", "It is the language that the CPU runs directly, without translation", "It has no fixed rules, so you can write instructions in any form", "Its instructions use readable words such as `print` instead of bits"],
+  answer: 3,
+  explanation: {
+    en: "High-level languages use readable words such as `print`, while the machine works with bits. Python still has strict rules and is translated before the CPU runs it.",
+    ar: "اللغات عالية المستوى تستخدم كلمات مقروءة مثل `print` بدل البتات التي يفهمها الجهاز. ومع ذلك لها قواعد صارمة وتُترجم قبل أن ينفذها المعالج."
+  } },
+{ id: "py-215", src: "Lecture 1 – Introduction to Python & Programming assessment Q5", lesson: "L1",
+  text: "Why does restarting the session and then running all cells from the top fix problems caused by running cells out of order?",
+  options: ["Old values are cleared, and then every cell runs once, in order", "It moves the notebook to a faster GPU, which runs cells in the right order", "It deletes any cell that produced an error during the last session", "It converts the notebook into a `.py` script, which cannot go out of order"],
+  answer: 0,
+  explanation: {
+    en: "Restarting clears every old value from memory; \"run all\" then executes each cell once, top to bottom. The notebook state now matches the code exactly as written.",
+    ar: "إعادة التشغيل تمسح كل القيم القديمة من الذاكرة، ثم \"تشغيل الكل\" ينفذ كل خلية مرة واحدة من الأعلى للأسفل، فتطابق الحالة الكود كما هو مكتوب."
+  } },
+{ id: "py-216", src: "Lecture 1 – Introduction to Python & Programming assessment Q7", lesson: "L1",
+  text: "Python is an example of which kind of language?",
+  options: ["Natural language", "A high-level programming language", "Machine language", "A low-level programming language"],
+  answer: 1,
+  explanation: {
+    en: "Python is a high-level programming language: readable for humans and translated for the machine. Machine and low-level languages are much closer to the hardware.",
+    ar: "بايثون لغة برمجة عالية المستوى: سهلة القراءة للإنسان وتُترجم للجهاز. أما لغة الآلة واللغات منخفضة المستوى فهي أقرب للعتاد."
+  } },
+{ id: "py-217", src: "Lecture 1 – Introduction to Python & Programming assessment Q8", lesson: "L1",
+  text: "What does this line display when Python runs it?",
+  code: "print(5 + 5)",
+  options: ["`55`", "`print(5 + 5)`", "`10`", "`5 + 5`"],
+  answer: 2,
+  explanation: {
+    en: "Python evaluates `5 + 5` first, then `print` shows the result: `10`. Quotes would be needed to print the text `5 + 5` itself.",
+    ar: "بايثون تحسب `5 + 5` أولًا ثم تعرض `print` الناتج: `10`. لطباعة النص `5 + 5` نفسه نحتاج علامات تنصيص."
+  } },
+{ id: "py-218", src: "Lecture 1 – Introduction to Python & Programming assessment Q10", lesson: "L1",
+  text: "When you work with script files, what does an integrated development environment (IDE) give you?",
+  options: ["Free cloud GPUs for training large models", "A permanent copy of every file in Google Drive", "A place to write code, plus tools to run that code", "Automatic translation of English requests into code"],
+  answer: 2,
+  explanation: {
+    en: "An IDE (such as VS Code) combines an editor for writing code with tools for running and debugging it.",
+    ar: "بيئة التطوير المتكاملة (مثل VS Code) تجمع محررًا لكتابة الكود مع أدوات لتشغيله وتصحيحه."
+  } },
+{ id: "py-219", src: "Lecture 1 – Introduction to Python & Programming assessment Q12", lesson: "L1",
+  text: "According to the course’s learning pathway, which tool will you move to later in the course for larger projects?",
+  options: ["A markdown cell", "Google Drive", "Visual Studio Code", "A spreadsheet program"],
+  answer: 2,
+  explanation: {
+    en: "The pathway starts in Google Colab and later moves to Visual Studio Code, an IDE better suited to larger projects with many files.",
+    ar: "المسار يبدأ بـ Google Colab ثم ينتقل لاحقًا إلى Visual Studio Code، وهي بيئة أنسب للمشاريع الكبيرة متعددة الملفات."
+  } },
+{ id: "py-220", src: "Lecture 1 – Introduction to Python & Programming assessment Q13", lesson: "L1",
+  text: "Which pairing matches the chef analogy?",
+  options: ["Recipe = input, ingredients = program, finished dish = output", "Recipe = program, ingredients = input, finished dish = output", "Recipe = program, ingredients = output, finished dish = input", "Recipe = output, ingredients = input, finished dish = program"],
+  answer: 1,
+  explanation: {
+    en: "The recipe is the list of instructions (the program), the ingredients are what goes in (input), and the dish is the result (output).",
+    ar: "الوصفة هي التعليمات (البرنامج)، والمكونات هي ما يدخل (المدخلات)، والطبق الجاهز هو النتيجة (المخرجات)."
+  } },
+{ id: "py-221", src: "Lecture 1 – Introduction to Python & Programming assessment Q14", lesson: "L1",
+  text: "In this lecture, what is a program?",
+  options: ["The place where the computer keeps files for the long term", "A piece of hardware inside the computer that processes data", "A list of instructions that the computer has to follow", "The finished result that appears on the computer’s screen"],
+  answer: 2,
+  explanation: {
+    en: "A program is a list of instructions the computer follows. Storage keeps files, the CPU is hardware, and what appears on screen is output.",
+    ar: "البرنامج قائمة تعليمات ينفذها الحاسب. أما التخزين فيحفظ الملفات، والمعالج عتاد، وما يظهر على الشاشة هو المخرجات."
+  } },
+{ id: "py-222", src: "Lecture 1 – Introduction to Python & Programming assessment Q15", lesson: "L1",
+  text: "You notice a file whose name ends in `.pyc`. What does it contain?",
+  options: ["Python source code that you can read and edit", "Machine language written by hand by the programmer", "A notebook’s markdown text and saved outputs", "Python byte code that Python has saved as a cache"],
+  answer: 3,
+  explanation: {
+    en: "A `.pyc` file holds byte code that Python compiled from a `.py` file and cached, so it can skip that step next time. It is not meant to be read or edited.",
+    ar: "ملف `.pyc` يحتوي byte code ترجمته بايثون من ملف `.py` وحفظته مؤقتًا لتتخطى الترجمة لاحقًا، وليس مخصصًا للقراءة أو التعديل."
+  } },
+{ id: "py-223", src: "Lecture 1 – Introduction to Python & Programming assessment Q16", lesson: "L1",
+  text: "Python only understands an instruction that follows its exact structure. Which line correctly tells Python to add 5 and 5 and display the result?",
+  options: ["`print(5 + 5`", "`print 5 + 5`", "`Print(5 + 5)`", "`print(5 + 5)`"],
+  answer: 3,
+  explanation: {
+    en: "`print` is lowercase and needs parentheses around what it prints. A is missing `)`, B has no parentheses, and C uses capital `Print`, which Python does not know.",
+    ar: "`print` بحروف صغيرة وتحتاج أقواسًا حول ما تطبعه. الخيار A ينقصه `)`، وB بلا أقواس، وC يستخدم `Print` بحرف كبير وبايثون لا تعرفها."
+  } },
+{ id: "py-224", src: "Lecture 1 – Introduction to Python & Programming assessment Q17", lesson: "L1",
+  text: "According to the lecture, what is usually used to run a `.py` script file?",
+  options: ["A markdown cell", "Google Drive", "A terminal", "A word processor"],
+  answer: 2,
+  explanation: {
+    en: "A `.py` script is run from a terminal, e.g. `python hello.py`.",
+    ar: "ملف `.py` يُشغَّل من الطرفية (terminal)، مثل `python hello.py`."
+  } },
+{ id: "py-225", src: "Lecture 1 – Introduction to Python & Programming assessment Q18", lesson: "L1",
+  text: "Compared with low-level languages, high-level programming languages are usually:",
+  options: ["harder to write, with shorter code, and also slower to run", "easier to write, with shorter code, and also faster to run", "harder to write, with longer code, but slightly faster to run", "easier to write, with shorter code, but slightly slower to run"],
+  answer: 3,
+  explanation: {
+    en: "High-level code is easier to write and shorter, but it needs translation, so it usually runs slightly slower than low-level code.",
+    ar: "الكود عالي المستوى أسهل وأقصر، لكنه يحتاج ترجمة، لذلك يكون عادةً أبطأ قليلًا من الكود منخفض المستوى."
+  } },
+{ id: "py-226", src: "Lecture 1 – Introduction to Python & Programming assessment Q19", lesson: "L1",
+  text: "A student wants to explore a dataset step by step, see each result right below the code that produced it, and write notes between the steps. Which format fits this best?",
+  options: ["A `.pyc` file of cached byte code", "A `.py` script run from a terminal", "A markdown file with no code in it", "An interactive Python notebook"],
+  answer: 3,
+  explanation: {
+    en: "A notebook runs code in cells, shows each result right below its cell, and lets you add markdown notes between steps — ideal for exploration.",
+    ar: "الـ notebook ينفذ الكود في خلايا ويعرض النتيجة تحت كل خلية، ويسمح بكتابة ملاحظات markdown بين الخطوات — مناسب للاستكشاف."
+  } },
+{ id: "py-227", src: "Lecture 1 – Introduction to Python & Programming assessment Q20", lesson: "L1",
+  text: "Your notebook gives results that do not make sense, and you suspect that cells were run out of order or that old values are still in memory. What does the lecture recommend?",
+  options: ["Run the cells again starting from the bottom of the notebook", "Delete the markdown cells, since they can interfere with code", "Re-run only the cell whose output looks wrong", "Restart the session and run all cells from top to bottom"],
+  answer: 3,
+  explanation: {
+    en: "Restarting clears stale values, and running every cell top to bottom rebuilds the state in the intended order.",
+    ar: "إعادة التشغيل تمسح القيم القديمة، وتشغيل كل الخلايا من الأعلى للأسفل يبني الحالة بالترتيب الصحيح."
+  } },
+{ id: "py-228", src: "Lecture 1 – Introduction to Python & Programming assessment Q21", lesson: "L1",
+  text: "In the chef analogy, the kitchen counter, where the chef sets out the ingredients needed right now, stands for which part of the computer?",
+  options: ["The output", "Storage", "Memory (RAM)", "The CPU"],
+  answer: 2,
+  explanation: {
+    en: "The counter holds what is needed right now, like memory (RAM). The pantry is long-term storage, and the chef doing the work is the CPU.",
+    ar: "الطاولة تحمل ما نحتاجه الآن، مثل الذاكرة (RAM). أما المخزن فهو التخزين الدائم، والطاهي الذي ينفذ العمل هو المعالج."
+  } },
+{ id: "py-229", src: "Lecture 1 – Introduction to Python & Programming assessment Q22", lesson: "L1",
+  text: "Interactive Python notebooks, such as the ones used in Google Colab, are saved with which file extension?",
+  options: ["`.pyc`", "`.ipynb`", "`.py`", "`.md`"],
+  answer: 1,
+  explanation: {
+    en: "Notebooks use `.ipynb` (\"IPython notebook\"). `.py` is a script, `.pyc` cached byte code, `.md` markdown.",
+    ar: "الـ notebook امتداده `.ipynb`. أما `.py` فملف سكربت، و`.pyc` byte code مخزن مؤقتًا، و`.md` ملف markdown."
+  } },
+{ id: "py-230", src: "Lecture 1 – Introduction to Python & Programming assessment Q23", lesson: "L1",
+  text: "Your Colab runtime times out and is shut down. Which of these is still there when you reopen the notebook later?",
+  options: ["Model weights you trained and saved on the runtime", "The notebook’s code, outputs and markdown text", "An image file your code saved on the runtime", "A CSV file you uploaded to the runtime"],
+  answer: 1,
+  explanation: {
+    en: "The notebook file itself (code, outputs, markdown) is saved in Google Drive. Files saved or uploaded to the runtime disappear when it shuts down.",
+    ar: "ملف الـ notebook نفسه (الكود والمخرجات والنصوص) محفوظ في Google Drive. أما الملفات المحفوظة أو المرفوعة على بيئة التشغيل فتختفي عند إغلاقها."
+  } },
+{ id: "py-231", src: "Lecture 1 – Introduction to Python & Programming assessment Q25", lesson: "L1",
+  text: "Which two types of cells does an interactive Python notebook have?",
+  options: ["Code cells and markdown cells", "Input cells and output cells", "Source cells and byte-code cells", "Script cells and terminal cells"],
+  answer: 0,
+  explanation: {
+    en: "Code cells hold Python that runs; markdown cells hold formatted text, headings and notes.",
+    ar: "خلايا الكود تحتوي بايثون يُنفَّذ، وخلايا markdown تحتوي نصوصًا منسقة وعناوين وملاحظات."
+  } },
+{ id: "py-232", src: "Lecture 1 – Introduction to Python & Programming assessment Q26", lesson: "L1",
+  text: "Python is a high-level language, yet many AI programs written in Python run fast. What explanation does the lecture give?",
+  options: ["Python programs only run on GPUs, which are always fast", "Python code is short, and shorter code always runs faster", "Python runs the `.py` file as it is, with no translation step", "Python uses libraries written in fast low-level languages"],
+  answer: 3,
+  explanation: {
+    en: "The heavy work is done by libraries (such as NumPy) written in fast low-level languages like C; Python just calls them.",
+    ar: "العمل الثقيل تنفذه مكتبات (مثل NumPy) مكتوبة بلغات سريعة منخفضة المستوى مثل C، وبايثون تستدعيها فقط."
+  } },
+{ id: "py-233", src: "Lecture 1 – Introduction to Python & Programming assessment Q27", lesson: "L1",
+  text: "Machine language, the language the machine itself understands, is made of:",
+  options: ["Sequences of ones and zeros, called bits", "Python source code saved in `.py` files", "The decimal digits 0 to 9 arranged in rows", "Keywords such as `print`, written in plain English"],
+  answer: 0,
+  explanation: {
+    en: "Machine language is binary: sequences of 0s and 1s (bits) that the CPU executes directly.",
+    ar: "لغة الآلة ثنائية: سلاسل من 0 و1 (بتات) ينفذها المعالج مباشرة."
+  } },
+{ id: "py-234", src: "Lecture 1 – Introduction to Python & Programming assessment Q28", lesson: "L1",
+  text: "Why does the course start with Google Colab instead of installing tools on your own computer?",
+  options: ["Python code can only be run inside Google Colab notebooks", "Code in Colab always runs faster than code anywhere else", "Colab is the best tool for large projects with many files", "It removes setup barriers, so you can start on Python at once"],
+  answer: 3,
+  explanation: {
+    en: "Colab runs in the browser with Python ready to use, so there is nothing to install and you can start coding immediately.",
+    ar: "Colab يعمل في المتصفح وبايثون جاهزة فيه، فلا حاجة لتثبيت شيء ويمكنك البدء بالبرمجة فورًا."
+  } },
+{ id: "py-235", src: "Lecture 1 – Introduction to Python & Programming assessment Q29", lesson: "L1",
+  text: "In the lecture’s description of how Python runs, which part runs the byte code, together with the libraries the code needs, to produce the output?",
+  options: ["The text editor of the IDE", "The Python Virtual Machine", "The computer’s long-term storage", "The markdown cells of a notebook"],
+  answer: 1,
+  explanation: {
+    en: "Python compiles source code to byte code, and the Python Virtual Machine (PVM) runs that byte code with the needed libraries to produce the output.",
+    ar: "بايثون تترجم الكود إلى byte code، ثم تنفذه آلة بايثون الافتراضية (PVM) مع المكتبات اللازمة لتنتج المخرجات."
+  } },
+{ id: "py-236", src: "Lecture 1 – Introduction to Python & Programming assessment Q30", lesson: "L1",
+  text: "What is the main difference between a `.py` script file and an interactive Python notebook?",
+  options: ["A notebook runs without Python, while a script needs Python to run", "A notebook lets you run sections one at a time, in the order you choose", "A script shows explanations and images beside its output; a notebook does not", "A script can hold only one line of code, while a notebook can hold many"],
+  answer: 1,
+  explanation: {
+    en: "A script runs top to bottom in one go; a notebook is split into cells you can run one at a time, in any order. Both need Python.",
+    ar: "السكربت يُنفَّذ كاملًا من الأعلى للأسفل مرة واحدة، أما الـ notebook فمقسم إلى خلايا تشغّلها واحدة واحدة وبأي ترتيب. وكلاهما يحتاج بايثون."
+  } },
+{ id: "py-237", src: "Lecture 1 – Introduction to Python & Programming assessment Q31", lesson: "L1",
+  text: "Which is a benefit of Google Colab mentioned in the lecture?",
+  options: ["It runs in a web browser, with no local installation", "It turns notebooks into machine language for sharing", "It keeps uploaded files on the runtime forever", "It runs fully offline, using only your laptop’s processor"],
+  answer: 0,
+  explanation: {
+    en: "Colab runs in a web browser with nothing to install. It needs internet, and runtime files are temporary.",
+    ar: "Colab يعمل في المتصفح بدون تثبيت. يحتاج اتصالًا بالإنترنت، وملفات بيئة التشغيل مؤقتة."
+  } },
 { id: "py-011", src: "p11", lesson: "L2",
   text: "Which expression computes 2 to the power of 3 (that is, 8) in Python?",
   options: ["`2 ^ 3`", "`2 ** 3`", "`2 // 3`", "`2 * 3`"],
@@ -526,6 +727,213 @@ window.QUESTION_BANK["python"] = {
     en: "A syntax error means Python cannot even parse the code (missing colon, unclosed quote…), so nothing runs. Wrong results are a logic error; division by zero is a runtime error.",
     ar: "خطأ الصياغة يعني أن بايثون لا تستطيع قراءة الكود أصلًا (نقطتان ناقصتان، علامة تنصيص غير مغلقة…) فلا يُنفَّذ شيء. النتائج الخاطئة خطأ منطقي، والقسمة على صفر خطأ وقت التشغيل."
   } },
+{ id: "py-238", src: "Lecture 2 – Print, Variables and Errors assessment Q2", lesson: "L2",
+  text: "What happens when this code runs?",
+  code: "word = \"python\"\nprint(word[6])",
+  options: ["It prints n, the last character", "It raises an IndexError", "It prints p, wrapping back to the start", "It prints an empty line"],
+  answer: 1,
+  explanation: {
+    en: "`\"python\"` has indices 0–5, so index 6 does not exist and Python raises an IndexError. The last character is `word[5]` or `word[-1]`.",
+    ar: "النص `\"python\"` فهارسه من 0 إلى 5، فالفهرس 6 غير موجود ويظهر IndexError. آخر حرف هو `word[5]` أو `word[-1]`."
+  } },
+{ id: "py-239", src: "Lecture 2 – Print, Variables and Errors assessment Q3", lesson: "L2",
+  text: "Which expression turns 7.9 into the whole number 8?",
+  options: ["float(7.9)", "int(7.9)", "str(7.9)", "round(7.9)"],
+  answer: 3,
+  explanation: {
+    en: "`round(7.9)` rounds to the nearest whole number, 8. `int(7.9)` just drops the decimal part and gives 7.",
+    ar: "`round(7.9)` تقرّب لأقرب عدد صحيح فتعطي 8. أما `int(7.9)` فتحذف الجزء العشري وتعطي 7."
+  } },
+{ id: "py-240", src: "Lecture 2 – Print, Variables and Errors assessment Q5", lesson: "L2",
+  text: "Which of these is a rule that Python enforces, rather than just a naming convention?",
+  options: ["Variable names should use snake_case", "Constants should be written in capital letters", "A variable name cannot start with a digit", "Variable names should describe the value they hold"],
+  answer: 2,
+  explanation: {
+    en: "Starting a name with a digit is a syntax rule — Python refuses to run it. snake_case, capital constants and descriptive names are conventions that make code readable.",
+    ar: "عدم بدء الاسم برقم قاعدة في اللغة، وبايثون ترفض تشغيله. أما snake_case والثوابت بحروف كبيرة والأسماء الوصفية فهي أعراف لتسهيل القراءة."
+  } },
+{ id: "py-241", src: "Lecture 2 – Print, Variables and Errors assessment Q6", lesson: "L2",
+  text: "What does Python do with the first line of this code?",
+  code: "# This program greets the user\nprint(\"Welcome to Python\")",
+  options: ["It skips it, because the line is a note for humans", "It stores the text so it can be used later", "It prints it above the welcome message", "It raises an error, because the line is not code"],
+  answer: 0,
+  explanation: {
+    en: "A line starting with `#` is a comment: Python ignores it completely. Only `Welcome to Python` is printed.",
+    ar: "السطر الذي يبدأ بـ `#` تعليق تتجاهله بايثون تمامًا، ولا يُطبع إلا `Welcome to Python`."
+  } },
+{ id: "py-242", src: "Lecture 2 – Print, Variables and Errors assessment Q7", lesson: "L2",
+  text: "What does this code print?",
+  code: "print(\"Hello\", end=\" \")\nprint(\"World\")",
+  options: ["HelloWorld on one line", "Hello World on one line, with one space between", "Hello World on one line, with two spaces between", "Hello and World on two separate lines"],
+  answer: 1,
+  explanation: {
+    en: "`end=\" \"` replaces the usual newline with one space, so the next print continues on the same line: `Hello World`.",
+    ar: "`end=\" \"` تستبدل السطر الجديد بمسافة واحدة، فتكمل الطباعة التالية على نفس السطر: `Hello World`."
+  } },
+{ id: "py-243", src: "Lecture 2 – Print, Variables and Errors assessment Q8", lesson: "L2",
+  text: "What does this code print?",
+  code: "name = \"Aisha\"\nscore = 95\nprint(f\"Student: {name} scored {score}\")",
+  options: ["Student: {name} scored {score}", "Student: name scored score", "Student: Aisha scored 95", "f\"Student: Aisha scored 95\""],
+  answer: 2,
+  explanation: {
+    en: "In an f-string, each `{...}` is replaced by the value of what is inside: `Student: Aisha scored 95`. The `f\"...\"` itself is not printed.",
+    ar: "في الـ f-string يُستبدل كل `{...}` بقيمة ما بداخله: `Student: Aisha scored 95`. ولا تُطبع `f\"...\"` نفسها."
+  } },
+{ id: "py-244", src: "Lecture 2 – Print, Variables and Errors assessment Q10", lesson: "L2",
+  text: "What does this code print?",
+  code: "word = \"programming\"\nprint(word[0:3])",
+  options: ["rog", "prog", "pr", "pro"],
+  answer: 3,
+  explanation: {
+    en: "`[0:3]` takes indices 0, 1 and 2 (3 is excluded): `p`, `r`, `o` → `pro`.",
+    ar: "`[0:3]` تأخذ الفهارس 0 و1 و2 (و3 غير داخل): `p` و`r` و`o` ← `pro`."
+  } },
+{ id: "py-245", src: "Lecture 2 – Print, Variables and Errors assessment Q11", lesson: "L2",
+  text: "Which assignment uses a valid variable name?",
+  options: ["final-score = 88", "student count = 88", "final_score = 88", "2score = 88"],
+  answer: 2,
+  explanation: {
+    en: "Names may use letters, digits and `_`, and cannot start with a digit. `-` is read as minus and a space splits the name, so only `final_score` works.",
+    ar: "الأسماء تتكون من حروف وأرقام و`_` ولا تبدأ برقم. `-` تُقرأ كطرح والمسافة تقسم الاسم، فالصحيح `final_score` فقط."
+  } },
+{ id: "py-246", src: "Lecture 2 – Print, Variables and Errors assessment Q12", lesson: "L2",
+  text: "Running this program shows the traceback below. Which statement is correct?",
+  code: "1  price_text = \"3.5\"\n2  qty = 2\n3  price = int(price_text)\n4  print(price * qty)\nTraceback (most recent call last):\n    File \"price.py\", line 3, in <module>\n        price = int(price_text)\nValueError: invalid literal for int() with base 10: '3.5'",
+  options: ["Line 1 failed: a number cannot be stored as text", "Line 3 failed: int() cannot convert the text \"3.5\"", "Line 4 failed: a float cannot be multiplied by an int", "Line 3 failed: price_text was never defined"],
+  answer: 1,
+  explanation: {
+    en: "The traceback points to line 3, and the last line names the error: `int()` cannot turn the text `\"3.5\"` into a whole number (ValueError).",
+    ar: "الـ traceback يشير إلى السطر 3، وآخر سطر يحدد الخطأ: `int()` لا تستطيع تحويل النص `\"3.5\"` إلى عدد صحيح (ValueError)."
+  } },
+{ id: "py-247", src: "Lecture 2 – Print, Variables and Errors assessment Q14", lesson: "L2",
+  text: "Which statement is true after these two lines run?",
+  code: "x = 10\nx = \"ten\"",
+  options: ["x holds both 10 and \"ten\"", "x still holds 10; the second line is ignored", "An error is raised, because x already holds an int", "x now holds the string \"ten\""],
+  answer: 3,
+  explanation: {
+    en: "A variable holds only its latest value, and Python lets it change type. After line 2, `x` is the string `\"ten\"`.",
+    ar: "المتغير يحفظ آخر قيمة فقط، وبايثون تسمح بتغيير نوعه. بعد السطر الثاني تصبح `x` النص `\"ten\"`."
+  } },
+{ id: "py-248", src: "Lecture 2 – Print, Variables and Errors assessment Q15", lesson: "L2",
+  text: "What does this code print? (Each print gives one line of output.)",
+  code: "name = \"Aisha\"\nprint(\"Hi\", name, \"!\")\nprint(f\"Hi {name}!\")",
+  options: ["Line 1: HiAisha! Line 2: Hi Aisha!", "Line 1: Hi Aisha! Line 2: Hi Aisha!", "Line 1: Hi Aisha ! Line 2: Hi Aisha !", "Line 1: Hi Aisha ! Line 2: Hi Aisha!"],
+  answer: 3,
+  explanation: {
+    en: "`print` puts a space between its arguments, so line 1 is `Hi Aisha !`. The f-string has no space before `!`, so line 2 is `Hi Aisha!`.",
+    ar: "`print` تضع مسافة بين القيم، فالسطر الأول `Hi Aisha !`. أما الـ f-string فلا مسافة فيه قبل `!` فالسطر الثاني `Hi Aisha!`."
+  } },
+{ id: "py-249", src: "Lecture 2 – Print, Variables and Errors assessment Q17", lesson: "L2",
+  text: "What does this code print?",
+  code: "gpa = 4.0\ntemperature = -5\nprint(type(gpa), type(temperature))",
+  options: ["<class 'float'> <class 'int'>", "<class 'float'> <class 'float'>", "<class 'int'> <class 'float'>", "<class 'int'> <class 'int'>"],
+  answer: 0,
+  explanation: {
+    en: "`4.0` has a decimal point, so it is a float; `-5` is a whole number, so it is an int (negative numbers are still int).",
+    ar: "`4.0` فيها فاصلة عشرية فهي float، و`-5` عدد صحيح فهي int (الأعداد السالبة تبقى int)."
+  } },
+{ id: "py-250", src: "Lecture 2 – Print, Variables and Errors assessment Q18", lesson: "L2",
+  text: "What kind of value does a comparison such as 75 == 75 or \"Ali\" != \"Aisha\" produce?",
+  options: ["The larger of the two values", "A string, \"yes\" or \"no\"", "A boolean, True or False", "A float, 1.0 or 0.0"],
+  answer: 2,
+  explanation: {
+    en: "Comparisons (`==`, `!=`, `<`, …) always produce a boolean: `True` or `False`.",
+    ar: "المقارنات (`==` و`!=` و`<`…) تعطي دائمًا قيمة منطقية: `True` أو `False`."
+  } },
+{ id: "py-251", src: "Lecture 2 – Print, Variables and Errors assessment Q19", lesson: "L2",
+  text: "Given phone = \"050-123-4567\", which expression gives \"050 123 4567\"?",
+  options: ["phone.replace(\" \", \"-\")", "phone.replace(\"-\", \" \")", "phone.strip()", "phone.replace(\"-\", \"\")"],
+  answer: 1,
+  explanation: {
+    en: "`replace(old, new)` swaps every `-` for a space: `\"050 123 4567\"`. Replacing with `\"\"` would remove the dashes without spaces.",
+    ar: "`replace(old, new)` تستبدل كل `-` بمسافة: `\"050 123 4567\"`. أما الاستبدال بـ `\"\"` فيحذف الشرطات بدون مسافات."
+  } },
+{ id: "py-252", src: "Lecture 2 – Print, Variables and Errors assessment Q20", lesson: "L2",
+  text: "Given age = 20, which line prints Next year: 21?",
+  options: ["print(f\"Next year: {age} + 1\")", "print(f\"Next year: age + 1\")", "print(\"Next year: {age + 1}\")", "print(f\"Next year: {age + 1}\")"],
+  answer: 3,
+  explanation: {
+    en: "The calculation must be inside the braces of an f-string: `{age + 1}` → 21. In A only `age` is replaced, B has no braces, and C is missing the `f`.",
+    ar: "الحساب يجب أن يكون داخل الأقواس في الـ f-string: `{age + 1}` ← 21. في A تُستبدل `age` فقط، وB بلا أقواس، وC ينقصها حرف `f`."
+  } },
+{ id: "py-253", src: "Lecture 2 – Print, Variables and Errors assessment Q21", lesson: "L2",
+  text: "What does this code print?",
+  code: "print(\"42\" + \"8\")",
+  options: ["An error, because strings cannot be added", "50", "428", "42 8"],
+  answer: 2,
+  explanation: {
+    en: "Both values are strings, so `+` joins them: `\"428\"`. Numbers `42 + 8` would give 50.",
+    ar: "القيمتان نصوص، فـ `+` تدمجهما: `\"428\"`. أما الأرقام `42 + 8` فتعطي 50."
+  } },
+{ id: "py-254", src: "Lecture 2 – Print, Variables and Errors assessment Q22", lesson: "L2",
+  text: "What does this code print?",
+  code: "print(17 % 5, 2 ** 3)",
+  options: ["3 6", "3 8", "2 6", "2 8"],
+  answer: 3,
+  explanation: {
+    en: "`17 % 5` is the remainder, 2; `2 ** 3` is 2 to the power 3, which is 8. Output: `2 8`.",
+    ar: "`17 % 5` هو الباقي 2، و`2 ** 3` تعني 2 أس 3 أي 8. الناتج: `2 8`."
+  } },
+{ id: "py-255", src: "Lecture 2 – Print, Variables and Errors assessment Q26", lesson: "L2",
+  text: "Which quotation marks let a single string run over several lines?",
+  options: ["A # sign at the start of each line", "Triple quotes, such as \"\"\"...\"\"\"", "Single quotes, such as '...'", "Double quotes, such as \"...\""],
+  answer: 1,
+  explanation: {
+    en: "Triple quotes (`\"\"\"...\"\"\"` or `'''...'''`) allow a string to span several lines. `#` starts a comment, not a string.",
+    ar: "علامات التنصيص الثلاثية (`\"\"\"...\"\"\"` أو `'''...'''`) تسمح بنص يمتد على عدة أسطر. أما `#` فتبدأ تعليقًا لا نصًا."
+  } },
+{ id: "py-256", src: "Lecture 2 – Print, Variables and Errors assessment Q27", lesson: "L2",
+  text: "int(\"42\") gives 42, but int(\"hello\") raises an error. Why?",
+  options: ["Words can be converted only with float()", "int() accepts only text written in single quotes", "The text must be stored in a variable first", "The text \"hello\" is not a whole number"],
+  answer: 3,
+  explanation: {
+    en: "`int()` can only convert text that looks like a whole number. `\"hello\"` is not one, so Python raises a ValueError.",
+    ar: "`int()` تحوّل فقط النص الذي يمثل عددًا صحيحًا، و`\"hello\"` ليس كذلك فيظهر ValueError."
+  } },
+{ id: "py-257", src: "Lecture 2 – Print, Variables and Errors assessment Q28", lesson: "L2",
+  text: "What does this code print?",
+  code: "print(10 / 2 == 5)",
+  options: ["True", "False", "An error is raised", "5.0"],
+  answer: 0,
+  explanation: {
+    en: "`10 / 2` gives the float `5.0`, and `5.0 == 5` is `True`: equal values compare equal even if one is float and one is int.",
+    ar: "`10 / 2` تعطي `5.0`، و`5.0 == 5` تساوي `True`: القيم المتساوية تتطابق حتى لو كانت إحداهما float والأخرى int."
+  } },
+{ id: "py-258", src: "Lecture 2 – Print, Variables and Errors assessment Q29", lesson: "L2",
+  text: "What does this code print?",
+  code: "score = 90\nbonus = 5\nscore = score + bonus\nbonus = 10\nprint(score)",
+  options: ["100", "90", "95", "105"],
+  answer: 2,
+  explanation: {
+    en: "Line 3 computes `90 + 5 = 95` and stores it. Changing `bonus` afterwards does not recalculate `score`, so it stays 95.",
+    ar: "السطر الثالث يحسب `90 + 5 = 95` ويخزنها. تغيير `bonus` بعد ذلك لا يعيد حساب `score` فتبقى 95."
+  } },
+{ id: "py-259", src: "Lecture 2 – Print, Variables and Errors assessment Q30", lesson: "L2",
+  text: "What does this code print?",
+  code: "print(type(\"20\"))",
+  options: ["<class 'str'>", "<class 'int'>", "<class 'float'>", "20"],
+  answer: 0,
+  explanation: {
+    en: "`\"20\"` is in quotes, so it is a string: `<class 'str'>`, even though it contains digits.",
+    ar: "`\"20\"` بين علامتي تنصيص فهي نص: `<class 'str'>` حتى لو كانت أرقامًا."
+  } },
+{ id: "py-260", src: "Lecture 2 – Print, Variables and Errors assessment Q31", lesson: "L2",
+  text: "What does this code print?",
+  code: "word = \"python\"\nprint(word[3])",
+  options: ["o", "t", "n", "h"],
+  answer: 3,
+  explanation: {
+    en: "Counting from 0: p(0) y(1) t(2) **h(3)** o(4) n(5). So `word[3]` is `h`.",
+    ar: "العد يبدأ من 0: p(0) y(1) t(2) **h(3)** o(4) n(5). إذن `word[3]` هو `h`."
+  } },
+{ id: "py-261", src: "Lecture 2 – Print, Variables and Errors assessment Q32", lesson: "L2",
+  text: "Strings in Python are immutable. What does this mean?",
+  options: ["A single character inside a string cannot be changed", "Strings cannot be joined together with +", "A variable that holds a string can never get a new value", "String methods such as upper() cannot be used"],
+  answer: 0,
+  explanation: {
+    en: "Immutable means a string cannot be changed in place: `word[0] = \"J\"` raises a TypeError. You can still build new strings and reassign the variable.",
+    ar: "غير قابل للتعديل يعني أن النص لا يتغير في مكانه: `word[0] = \"J\"` تعطي TypeError. لكن يمكنك إنشاء نص جديد وإسناده للمتغير."
+  } },
 { id: "py-021", src: "p21", lesson: "L3",
   text: "What happens when this code runs?",
   code: "grades = {\"Aisha\": 88, \"Omar\": 92}\nprint(grades[0])",
@@ -823,6 +1231,176 @@ window.QUESTION_BANK["python"] = {
     en: "Tuples are immutable: `t[0] = 5` raises a TypeError. (A list *inside* a tuple can still change, but the tuple itself — which objects it holds — cannot.)",
     ar: "الـ tuple غير قابل للتعديل: `t[0] = 5` تعطي TypeError. (القائمة *داخل* الـ tuple يمكن تعديلها، لكن الـ tuple نفسه لا يتغير.)"
   } },
+{ id: "py-262", src: "Lecture 3 – Containers assessment Q1", lesson: "L3",
+  text: "Which line sorts the list scores from largest to smallest, changing scores itself?",
+  options: ["scores = scores.sort(reverse=True)", "scores.sort(reverse=True)", "sorted(scores)", "scores.sort()"],
+  answer: 1,
+  explanation: {
+    en: "`sort(reverse=True)` sorts in place from largest to smallest. Assigning its result (A) would store `None`, `sorted()` (C) makes a new list, and plain `sort()` (D) is ascending.",
+    ar: "`sort(reverse=True)` ترتب القائمة نفسها من الأكبر للأصغر. إسناد ناتجها (A) يخزن `None`، و`sorted()` (C) تنشئ قائمة جديدة، و`sort()` (D) تصاعدية."
+  } },
+{ id: "py-263", src: "Lecture 3 – Containers assessment Q2", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "x, y = (1, 2, 3)\nprint(x, y)",
+  options: ["It prints (1, 2, 3) None", "It prints 1 (2, 3)", "It prints 1 2, and the extra value 3 is ignored", "An error is raised: 3 values but only 2 names"],
+  answer: 3,
+  explanation: {
+    en: "Unpacking needs exactly one name per value. Three values into two names raises `ValueError: too many values to unpack`.",
+    ar: "فك القيم يحتاج اسمًا لكل قيمة بالضبط. ثلاث قيم في اسمين تعطي `ValueError: too many values to unpack`."
+  } },
+{ id: "py-264", src: "Lecture 3 – Containers assessment Q3", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "s = {\"KSA\", \"Egypt\"}\ns.add(\"Jordan\")\ns.discard(\"Oman\")\ns.remove(\"Oman\")",
+  options: ["Line 4 raises a ValueError", "Line 4 raises a KeyError", "No error; s ends with 3 items", "Line 3 raises a KeyError"],
+  answer: 1,
+  explanation: {
+    en: "`discard` ignores a missing item, but `remove` raises a KeyError when the item is not in the set — so line 4 fails.",
+    ar: "`discard` تتجاهل العنصر غير الموجود، أما `remove` فتعطي KeyError إذا لم يكن العنصر في المجموعة — فيفشل السطر 4."
+  } },
+{ id: "py-265", src: "Lecture 3 – Containers assessment Q4", lesson: "L3",
+  text: "Which statement about the list methods append and insert is correct?",
+  options: ["They return a new list and leave the original unchanged", "They change the list in place and return None", "They change the list in place and return the updated list", "append changes it in place; insert returns a new list"],
+  answer: 1,
+  explanation: {
+    en: "`append` and `insert` modify the list itself and return `None`, so `x = lst.append(5)` would store `None`.",
+    ar: "`append` و`insert` تعدلان القائمة نفسها وترجعان `None`، فـ `x = lst.append(5)` تخزن `None`."
+  } },
+{ id: "py-266", src: "Lecture 3 – Containers assessment Q5", lesson: "L3",
+  text: "For grades = {\"Aisha\": 88, \"Omar\": 92}, what does grades.items() give?",
+  options: ["One tuple: ('Aisha', 'Omar', 88, 92)", "Only the keys of the dictionary: 'Aisha' and 'Omar'", "The values only: 88 and 92", "Two pairs: ('Aisha', 88) and ('Omar', 92)"],
+  answer: 3,
+  explanation: {
+    en: "`items()` gives the key–value pairs as tuples: `('Aisha', 88)` and `('Omar', 92)` (inside a `dict_items` view).",
+    ar: "`items()` تعطي أزواج المفتاح والقيمة كـ tuple: `('Aisha', 88)` و`('Omar', 92)` (داخل كائن `dict_items`)."
+  } },
+{ id: "py-267", src: "Lecture 3 – Containers assessment Q6", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "grades = {\"Aisha\": 88, \"Omar\": 92}\ndel grades[\"Aisha\"]\ndel grades[\"Sara\"]\nprint(grades)",
+  options: ["Line 3 raises a ValueError", "Line 3 raises a KeyError", "It prints {'Omar': 92}; a missing key is skipped", "Line 3 raises an IndexError"],
+  answer: 1,
+  explanation: {
+    en: "Line 2 works, but `del` on a key that is not in the dictionary raises a KeyError, so line 3 fails and nothing is printed.",
+    ar: "السطر 2 يعمل، لكن `del` على مفتاح غير موجود تعطي KeyError، فيفشل السطر 3 ولا يُطبع شيء."
+  } },
+{ id: "py-268", src: "Lecture 3 – Containers assessment Q7", lesson: "L3",
+  text: "What does this code print?",
+  code: "scores = [88, 92, 75, 96, 81]\nprint(scores[3], scores[-1])",
+  options: ["75 81", "75 96", "96 88", "96 81"],
+  answer: 3,
+  explanation: {
+    en: "Index 3 is the fourth item, 96; index `-1` is the last item, 81.",
+    ar: "الفهرس 3 هو العنصر الرابع 96، والفهرس `-1` هو آخر عنصر 81."
+  } },
+{ id: "py-269", src: "Lecture 3 – Containers assessment Q8", lesson: "L3",
+  text: "What does this code print?",
+  code: "scores = [88, 92]\nscores.append(75)\nscores.insert(0, 100)\nprint(scores)",
+  options: ["[88, 92, 75, 100]", "[88, 100, 92, 75]", "[100, 88, 92, 75]", "[100, 92, 75]"],
+  answer: 2,
+  explanation: {
+    en: "`append(75)` adds to the end → [88, 92, 75]; `insert(0, 100)` puts 100 at the front → [100, 88, 92, 75].",
+    ar: "`append(75)` تضيف في النهاية ← [88, 92, 75]، و`insert(0, 100)` تضع 100 في البداية ← [100, 88, 92, 75]."
+  } },
+{ id: "py-270", src: "Lecture 3 – Containers assessment Q9", lesson: "L3",
+  text: "Which statement correctly compares grades.pop(\"Omar\") and del grades[\"Omar\"]?",
+  options: ["pop removes only the value and keeps the key \"Omar\"", "Both remove the key \"Omar\"; only del returns its value", "del deletes the whole dictionary, not just one key", "Both remove the key \"Omar\"; only pop returns its value"],
+  answer: 3,
+  explanation: {
+    en: "Both remove the key and its value. `pop` also returns the removed value (e.g. `g = grades.pop(\"Omar\")`), while `del` returns nothing.",
+    ar: "كلاهما يحذف المفتاح وقيمته، لكن `pop` ترجع القيمة المحذوفة (مثل `g = grades.pop(\"Omar\")`) أما `del` فلا ترجع شيئًا."
+  } },
+{ id: "py-271", src: "Lecture 3 – Containers assessment Q12", lesson: "L3",
+  text: "What does this code print?",
+  code: "scores = [88, 92, 75, 96, 81]\nprint(scores[0:3])",
+  options: ["[88, 92, 75, 96]", "[88, 92, 75]", "[88, 92]", "[92, 75, 96]"],
+  answer: 1,
+  explanation: {
+    en: "`[0:3]` takes indices 0, 1, 2 — the stop index 3 is excluded: [88, 92, 75].",
+    ar: "`[0:3]` تأخذ الفهارس 0 و1 و2 — ونهاية المدى 3 غير داخلة: [88, 92, 75]."
+  } },
+{ id: "py-272", src: "Lecture 3 – Containers assessment Q13", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "point = (3, 7)\nprint(point[0], len(point))\npoint[0] = 5",
+  options: ["It prints 3 2, then line 3 raises a TypeError", "It prints 3 2, and point becomes (5, 7)", "Line 2 raises an error, because tuples cannot be indexed", "It prints 3 2, then line 3 raises an IndexError"],
+  answer: 0,
+  explanation: {
+    en: "Reading a tuple works: `point[0]` is 3 and `len(point)` is 2. Assigning to an item fails with a TypeError because tuples are immutable.",
+    ar: "القراءة من الـ tuple تعمل: `point[0]` يساوي 3 و`len(point)` يساوي 2. أما تعديل عنصر فيعطي TypeError لأن الـ tuple غير قابل للتعديل."
+  } },
+{ id: "py-273", src: "Lecture 3 – Containers assessment Q16", lesson: "L3",
+  text: "Dictionaries have no append method. Which line adds the key \"Sara\" with the value 81 to the dictionary grades?",
+  options: ["grades.append(\"Sara\", 81)", "grades.add(\"Sara\", 81)", "grades.insert(\"Sara\", 81)", "grades[\"Sara\"] = 81"],
+  answer: 3,
+  explanation: {
+    en: "Dictionaries add or update an entry by assignment: `grades[\"Sara\"] = 81`. They have no `append`, `add` or `insert` method.",
+    ar: "القاموس يضيف أو يحدّث عنصرًا بالإسناد: `grades[\"Sara\"] = 81`. ولا يملك `append` أو `add` أو `insert`."
+  } },
+{ id: "py-274", src: "Lecture 3 – Containers assessment Q18", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "scores = [88, 92, 75]\nprint(scores[3])",
+  options: ["It prints None", "A KeyError is raised", "It prints 75", "An IndexError is raised"],
+  answer: 3,
+  explanation: {
+    en: "The list has indices 0–2 only, so `scores[3]` raises an IndexError. (KeyError is for missing dictionary keys.)",
+    ar: "القائمة فهارسها من 0 إلى 2 فقط، فـ `scores[3]` تعطي IndexError. (KeyError خاص بمفاتيح القاموس.)"
+  } },
+{ id: "py-275", src: "Lecture 3 – Containers assessment Q20", lesson: "L3",
+  text: "Which statement about mixed = [7, 2.5, \"hi\", True, None] is correct?",
+  options: ["It is a valid list of 5 items; lists can mix value types", "It is valid, but Python turns every item into a string", "It raises a TypeError, because all items in a list must share one type", "It is valid, but None is not stored, so it has 4 items"],
+  answer: 0,
+  explanation: {
+    en: "A list can hold values of different types, including `None`. This list has 5 items, each kept as it is.",
+    ar: "القائمة يمكن أن تحتوي أنواعًا مختلفة بما فيها `None`. هذه القائمة فيها 5 عناصر، كل منها كما هو."
+  } },
+{ id: "py-276", src: "Lecture 3 – Containers assessment Q21", lesson: "L3",
+  text: "Given t = (3, 7, 9), which line runs without an error?",
+  options: ["t.append(11)", "t.sort()", "t[0] = 5", "x = t[1:]"],
+  answer: 3,
+  explanation: {
+    en: "Slicing only reads, so `t[1:]` works and gives `(7, 9)`. Tuples are immutable: no `append`, no `sort`, no item assignment.",
+    ar: "التقطيع قراءة فقط، فـ `t[1:]` تعمل وتعطي `(7, 9)`. الـ tuple غير قابل للتعديل: لا `append` ولا `sort` ولا تعديل عناصر."
+  } },
+{ id: "py-277", src: "Lecture 3 – Containers assessment Q23", lesson: "L3",
+  text: "Which statement about sorted(scores) and scores.sort() is correct?",
+  options: ["Both change scores in place, and both return None", "sorted(scores) changes scores; scores.sort() returns a new list", "sorted(scores) returns a new list; scores.sort() returns None", "Both return a new sorted list and leave scores unchanged"],
+  answer: 2,
+  explanation: {
+    en: "`sorted(scores)` returns a new sorted list and leaves `scores` unchanged; `scores.sort()` sorts `scores` itself and returns `None`.",
+    ar: "`sorted(scores)` ترجع قائمة جديدة مرتبة وتترك `scores` كما هي، أما `scores.sort()` فترتب `scores` نفسها وترجع `None`."
+  } },
+{ id: "py-278", src: "Lecture 3 – Containers assessment Q24", lesson: "L3",
+  text: "A program checks, many times, whether a visitor’s ID is in a collection of banned IDs. Each ID is stored once and the order does not matter. Which container fits best?",
+  options: ["A set", "A list", "A tuple", "A dictionary"],
+  answer: 0,
+  explanation: {
+    en: "A set stores each value once, ignores order, and checks membership (`id in banned`) very fast — exactly what this task needs.",
+    ar: "الـ set تحفظ كل قيمة مرة واحدة، ولا يهمها الترتيب، والتحقق من الوجود (`id in banned`) فيها سريع جدًا — وهذا ما تحتاجه المهمة."
+  } },
+{ id: "py-279", src: "Lecture 3 – Containers assessment Q25", lesson: "L3",
+  text: "What does this code print?",
+  code: "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[0:5:2])",
+  options: ["[10, 20, 30, 40, 50]", "[10, 30, 50]", "[20, 40]", "[10, 30]"],
+  answer: 1,
+  explanation: {
+    en: "`[0:5:2]` starts at index 0, stops before 5, and steps by 2: indices 0, 2, 4 → [10, 30, 50].",
+    ar: "`[0:5:2]` تبدأ من الفهرس 0 وتتوقف قبل 5 بخطوة 2: الفهارس 0 و2 و4 ← [10, 30, 50]."
+  } },
+{ id: "py-280", src: "Lecture 3 – Containers assessment Q30", lesson: "L3",
+  text: "A program keeps names = [\"Aisha\", \"Omar\", \"Laya\"] and grades = [88, 92, 75] as two separate lists, then sorts only grades. What problem would a dictionary that maps each name to its grade have avoided?",
+  options: ["Sorting grades raises an error while names exists", "The grades no longer match the right student names", "Python sorts names as well, so the names change order", "Two lists in one program cannot mix strings and integers"],
+  answer: 1,
+  explanation: {
+    en: "Sorting only `grades` reorders the numbers but not the names, so the two lists no longer line up. A dictionary keeps each name tied to its grade.",
+    ar: "ترتيب `grades` وحدها يغيّر ترتيب الأرقام دون الأسماء فتختل المطابقة بين القائمتين. القاموس يربط كل اسم بدرجته دائمًا."
+  } },
+{ id: "py-281", src: "Lecture 3 – Containers assessment Q31", lesson: "L3",
+  text: "What happens when this code runs?",
+  code: "nums = [5, 3, 5, 9]\nprint(nums.count(7))\nprint(nums.index(7))",
+  options: ["Line 2 raises a ValueError, so nothing is printed", "It prints 0, then it prints None", "It prints 0, then it prints -1", "It prints 0, then line 3 raises a ValueError"],
+  answer: 3,
+  explanation: {
+    en: "`count(7)` returns 0 when 7 is absent. `index(7)` raises a ValueError instead of returning `-1` or `None`.",
+    ar: "`count(7)` ترجع 0 إذا لم يوجد 7. أما `index(7)` فتعطي ValueError بدل أن ترجع `-1` أو `None`."
+  } },
 { id: "py-031", src: "p31", lesson: "L4",
   text: "What does this code print?",
   code: "x = 5\nif 1 < x < 3:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
@@ -984,6 +1562,158 @@ window.QUESTION_BANK["python"] = {
     en: "Zero (`0`, `0.0`) is falsy, so `bool(0)` is `False`. Every other number is `True`.",
     ar: "الصفر (`0` و`0.0`) يُعتبر False، فـ `bool(0)` يساوي `False`، وأي عدد آخر `True`."
   } },
+{ id: "py-282", src: "Lecture 4 – Conditions assessment Q2", lesson: "L4",
+  text: "What happens when this code runs?",
+  code: "x = 5\nif x = 5:\n    print(\"five\")",
+  options: ["It raises a SyntaxError", "It prints `five`", "It raises a NameError", "It prints nothing"],
+  answer: 0,
+  explanation: {
+    en: "A condition needs `==` (comparison). A single `=` is assignment and is not allowed in an `if` condition, so Python raises a SyntaxError before running anything.",
+    ar: "الشرط يحتاج `==` (مقارنة). أما `=` فهي إسناد ولا تُسمح في شرط `if`، فتعطي بايثون SyntaxError قبل تشغيل أي شيء."
+  } },
+{ id: "py-283", src: "Lecture 4 – Conditions assessment Q3", lesson: "L4",
+  text: "For which value does `if value:` skip its indented block?",
+  options: ["`value = \"0\"`", "`value = {}`", "`value = [0]`", "`value = -1`"],
+  answer: 1,
+  explanation: {
+    en: "An empty dictionary `{}` is falsy, so the block is skipped. `\"0\"` is a non-empty string, `[0]` a non-empty list and `-1` a non-zero number — all truthy.",
+    ar: "القاموس الفارغ `{}` يُعتبر False فيُتخطى الجزء. أما `\"0\"` فنص غير فارغ، و`[0]` قائمة غير فارغة، و`-1` عدد غير صفري — كلها True."
+  } },
+{ id: "py-284", src: "Lecture 4 – Conditions assessment Q4", lesson: "L4",
+  text: "What does short-circuit evaluation mean for `and` and `or`?",
+  options: ["Python always evaluates every part and then combines them", "Python checks the parts of the condition from right to left", "Python evaluates the shortest part of the condition first", "Python goes left to right and stops once the result is certain"],
+  answer: 3,
+  explanation: {
+    en: "Python evaluates left to right and stops as soon as the answer is known: `False and ...` is already False, `True or ...` is already True.",
+    ar: "بايثون تقيّم من اليسار لليمين وتتوقف بمجرد معرفة النتيجة: `False and ...` خاطئ مسبقًا، و`True or ...` صحيح مسبقًا."
+  } },
+{ id: "py-285", src: "Lecture 4 – Conditions assessment Q5", lesson: "L4",
+  text: "`results` is a list. Which condition is True exactly when `results` has at least one item?",
+  options: ["`if results == True:`", "`if not results:`", "`if results != None:`", "`if results:`"],
+  answer: 3,
+  explanation: {
+    en: "A list is truthy exactly when it is non-empty, so `if results:` is the idiom. `results == True` is never True for a list, and an empty list is still `!= None`.",
+    ar: "القائمة تُعتبر True فقط إذا لم تكن فارغة، فالأسلوب الصحيح `if results:`. أما `results == True` فلا تتحقق للقائمة أبدًا، والقائمة الفارغة تبقى `!= None`."
+  } },
+{ id: "py-286", src: "Lecture 4 – Conditions assessment Q8", lesson: "L4",
+  text: "What does this code print?",
+  code: "age = 20\nhas_card = False\nif age >= 18 and has_card:\n    print(\"Can borrow books\")\nelse:\n    print(\"Cannot borrow books\")",
+  options: ["`Cannot borrow books`", "`Can borrow books`", "A TypeError is raised", "`Can borrow books` and then `Cannot borrow books`"],
+  answer: 0,
+  explanation: {
+    en: "`age >= 18` is True but `has_card` is False, and `and` needs both, so the `else` branch prints `Cannot borrow books`.",
+    ar: "`age >= 18` صحيح لكن `has_card` خاطئ، و`and` تحتاج الاثنين، فيُنفَّذ `else` ويطبع `Cannot borrow books`."
+  } },
+{ id: "py-287", src: "Lecture 4 – Conditions assessment Q9", lesson: "L4",
+  text: "What does this code print?",
+  code: "age = 12\nif age < 12 or age > 65:\n    print(\"Reduced fee\")\nelse:\n    print(\"Full fee\")",
+  options: ["Nothing is printed", "`Full fee`", "`Reduced fee` and then `Full fee`", "`Reduced fee`"],
+  answer: 1,
+  explanation: {
+    en: "`12 < 12` is False and `12 > 65` is False, so the `or` condition is False and `Full fee` is printed.",
+    ar: "`12 < 12` خاطئ و`12 > 65` خاطئ، فشرط `or` خاطئ ويُطبع `Full fee`."
+  } },
+{ id: "py-288", src: "Lecture 4 – Conditions assessment Q13", lesson: "L4",
+  text: "The user types `20` and presses Enter. What does this code print?",
+  code: "age = input(\"Enter your age: \")\nif age == 20:\n    print(\"Twenty\")\nelse:\n    print(\"Not twenty\")",
+  options: ["`Not twenty`", "A TypeError is raised", "Nothing is printed", "`Twenty`"],
+  answer: 0,
+  explanation: {
+    en: "`input()` returns the string `\"20\"`, which is not equal to the integer `20`, so the `else` branch runs. Comparing different types with `==` gives False, not an error.",
+    ar: "`input()` ترجع النص `\"20\"` وهو لا يساوي العدد `20`، فيُنفَّذ `else`. والمقارنة بـ `==` بين نوعين مختلفين تعطي False وليس خطأ."
+  } },
+{ id: "py-289", src: "Lecture 4 – Conditions assessment Q14", lesson: "L4",
+  text: "A program needs a third outcome between `if` and `else`. Which line is valid Python?",
+  options: ["`elseif score >= 70:`", "`else if score >= 70:`", "`elsif score >= 70:`", "`elif score >= 70:`"],
+  answer: 3,
+  explanation: {
+    en: "Python's keyword is `elif`. `elseif`, `else if` and `elsif` come from other languages and are syntax errors here.",
+    ar: "الكلمة في بايثون هي `elif`. أما `elseif` و`else if` و`elsif` فمن لغات أخرى وتعطي خطأ صياغة هنا."
+  } },
+{ id: "py-290", src: "Lecture 4 – Conditions assessment Q15", lesson: "L4",
+  text: "`a` and `b` are each True or False. Which statement is correct?",
+  options: ["`a or b` is False when at least one of them is False", "`a or b` is False only when both of them are False", "`a and b` is False only when both of them are False", "`a and b` is True when at least one of them is True"],
+  answer: 1,
+  explanation: {
+    en: "`or` is True if at least one side is True, so it is False only when both are False. `and` is True only when both are True.",
+    ar: "`or` تكون True إذا كان أحد الطرفين True، فتكون False فقط عندما يكون الاثنان False. أما `and` فتكون True فقط عندما يكون الاثنان True."
+  } },
+{ id: "py-291", src: "Lecture 4 – Conditions assessment Q17", lesson: "L4",
+  text: "An if/elif chain has overlapping conditions in the wrong order: a looser condition comes before a stricter one. What happens when it runs?",
+  options: ["Every branch whose condition is True runs, one after another", "Python reorders the conditions so the strictest is checked first", "It runs with no error, but some values land in the wrong branch", "Python raises a SyntaxError that points at the misplaced elif"],
+  answer: 2,
+  explanation: {
+    en: "Python checks conditions in order and runs only the first True branch. A looser condition placed first catches values meant for later branches — a logic bug with no error.",
+    ar: "بايثون تفحص الشروط بالترتيب وتنفذ أول فرع صحيح فقط. الشرط الأوسع إذا جاء أولًا يلتقط قيمًا مخصصة لفروع لاحقة — خطأ منطقي بلا رسالة خطأ."
+  } },
+{ id: "py-292", src: "Lecture 4 – Conditions assessment Q18", lesson: "L4",
+  text: "What does this code print?",
+  code: "magnitude = 7.1\nif magnitude > 4.5:\n    print(\"Light\")\nelif magnitude >= 7:\n    print(\"Major\")\nelif magnitude >= 8:\n    print(\"Severe\")",
+  options: ["`Light` and then `Major`", "`Major`", "`Severe`", "`Light`"],
+  answer: 3,
+  explanation: {
+    en: "7.1 > 4.5 is True, so the first branch prints `Light` and the rest of the chain is skipped. The conditions are in the wrong order (loosest first).",
+    ar: "7.1 > 4.5 صحيح، فيطبع الفرع الأول `Light` وتُتخطى بقية السلسلة. الشروط مرتبة بشكل خاطئ (الأوسع أولًا)."
+  } },
+{ id: "py-293", src: "Lecture 4 – Conditions assessment Q19", lesson: "L4",
+  text: "In a flowchart of an if/else, what does the diamond shape stand for?",
+  options: ["The condition, with a True path and a False path", "A print statement that shows output on the screen", "A variable being given a new value by assignment", "The point where the program starts or where it ends"],
+  answer: 0,
+  explanation: {
+    en: "In a flowchart, a diamond is a decision: it holds the condition, with one arrow for True and one for False.",
+    ar: "في المخطط الانسيابي، المعيّن يمثل القرار: يحمل الشرط وله مسار لـ True ومسار لـ False."
+  } },
+{ id: "py-294", src: "Lecture 4 – Conditions assessment Q20", lesson: "L4",
+  text: "A student earns one badge for attendance of at least 90 and another badge for a score of at least 90, and can earn both. Which structure prints every badge the student earns?",
+  options: ["Two separate `if` statements, one for each badge", "An `if` for attendance and an `elif` for the score", "An `if` for attendance and an `else` for the score", "One `if` that joins both checks with `and`"],
+  answer: 0,
+  explanation: {
+    en: "The two badges are independent, so each needs its own `if`. With `elif`/`else` at most one would print; with `and` a student with one badge gets none.",
+    ar: "الشارتان مستقلتان فكل واحدة تحتاج `if` خاصة بها. مع `elif` أو `else` تُطبع واحدة فقط على الأكثر، ومع `and` لا يحصل صاحب الشارة الواحدة على شيء."
+  } },
+{ id: "py-295", src: "Lecture 4 – Conditions assessment Q21", lesson: "L4",
+  text: "Which statement about `else` in an if/else is correct?",
+  options: ["It needs its own condition, as in `else score < 60:`", "It has no condition and runs only when the if condition is False", "It is indented one level deeper than its matching `if`", "Its block also runs after the if block when the condition is True"],
+  answer: 1,
+  explanation: {
+    en: "`else:` takes no condition, sits at the same indentation as its `if`, and runs only when the `if` condition is False.",
+    ar: "`else:` لا تأخذ شرطًا، وتكون بنفس إزاحة `if`، وتُنفَّذ فقط عندما يكون شرط `if` خاطئًا."
+  } },
+{ id: "py-296", src: "Lecture 4 – Conditions assessment Q26", lesson: "L4",
+  text: "Which condition is True exactly when `day` is `\"Friday\"` or `\"Saturday\"`?",
+  options: ["`day == \"Friday\" or day == \"Saturday\"`", "`day == \"Friday\" or \"Saturday\"`", "`day == \"Friday\" and day == \"Saturday\"`", "`day == (\"Friday\" or \"Saturday\")`"],
+  answer: 0,
+  explanation: {
+    en: "Each comparison must be written out in full. B is always truthy (`\"Saturday\"` is a non-empty string), C can never be True, and D compares `day` to `\"Friday\"` only.",
+    ar: "كل مقارنة يجب أن تُكتب كاملة. الخيار B دائمًا صحيح (`\"Saturday\"` نص غير فارغ)، وC لا يتحقق أبدًا، وD يقارن `day` بـ `\"Friday\"` فقط."
+  } },
+{ id: "py-297", src: "Lecture 4 – Conditions assessment Q27", lesson: "L4",
+  text: "What does this code print?",
+  code: "age = 25\nhas_card = False\nif age >= 18:\n    if has_card:\n        print(\"Full membership\")\n    else:\n        print(\"Register for a card\")\nelse:\n    print(\"Junior membership\")",
+  options: ["`Junior membership`", "`Register for a card` and then `Junior membership`", "`Full membership`", "`Register for a card`"],
+  answer: 3,
+  explanation: {
+    en: "`age >= 18` is True, so we enter the outer block; `has_card` is False, so the inner `else` prints `Register for a card`. The outer `else` is skipped.",
+    ar: "`age >= 18` صحيح فندخل الجزء الخارجي، و`has_card` خاطئ فيطبع `else` الداخلي `Register for a card`، ويُتخطى `else` الخارجي."
+  } },
+{ id: "py-298", src: "Lecture 4 – Conditions assessment Q28", lesson: "L4",
+  text: "The rule: under 18 gets junior membership; 18 or older without a card is asked to register; 18 or older with a card gets full membership. `has_card` is True or False. Which condition goes in the blank?",
+  code: "if age < 18:\n    print(\"Junior membership\")\nelif ____:\n    print(\"Register for a card\")\nelse:\n    print(\"Full membership\")",
+  options: ["`age < 18 and not has_card`", "`age >= 18 and has_card`", "`has_card`", "`not has_card`"],
+  answer: 3,
+  explanation: {
+    en: "By the `elif`, we already know `age >= 18` (the `if` failed). So the only remaining check for \"register\" is `not has_card`; everyone else falls to `else` (full membership).",
+    ar: "عند الوصول إلى `elif` نعرف أن `age >= 18` (لأن `if` فشل). فيكفي فحص `not has_card` لطلب التسجيل، والباقي يذهب إلى `else` (عضوية كاملة)."
+  } },
+{ id: "py-299", src: "Lecture 4 – Conditions assessment Q30", lesson: "L4",
+  text: "The user types `20` and presses Enter. What does this code print?",
+  code: "age = input(\"Enter your age: \")\nprint(type(age))",
+  options: ["`<class 'str'>`", "`<class 'bool'>`", "`<class 'int'>`", "`<class 'float'>`"],
+  answer: 0,
+  explanation: {
+    en: "`input()` always returns a string, even when the user types digits: `<class 'str'>`.",
+    ar: "`input()` ترجع نصًا دائمًا حتى لو كتب المستخدم أرقامًا: `<class 'str'>`."
+  } },
 { id: "py-041", src: "p42", lesson: "L5",
   text: "What does this code print?",
   code: "total = 0\ntotal += 5\ntotal += 3\ntotal -= 2\nprint(total)",
@@ -1141,6 +1871,186 @@ window.QUESTION_BANK["python"] = {
     en: "`range(n)` starts at 0 and stops **before** n: 0, 1, 2 (three numbers).",
     ar: "`range(n)` تبدأ من 0 وتتوقف **قبل** n: ‏0 و1 و2 (ثلاثة أرقام)."
   } },
+{ id: "py-300", src: "Lecture 5 – Loops assessment Q1", lesson: "L5",
+  text: "What does this code print?",
+  code: "numbers = [1, 2, 3, 4]\nsquares = []\nfor n in numbers:\n    squares.append(n * n)\nprint(squares)",
+  options: ["[2, 4, 6, 8]", "[1, 2, 3, 4]", "[16]", "[1, 4, 9, 16]"],
+  answer: 3,
+  explanation: {
+    en: "The loop appends `n * n` for each number: 1, 4, 9, 16.",
+    ar: "الحلقة تضيف `n * n` لكل رقم: 1 و4 و9 و16."
+  } },
+{ id: "py-301", src: "Lecture 5 – Loops assessment Q2", lesson: "L5",
+  text: "A student loops with for i in range(len(items)): and reads items[i] inside the loop. Why is for i, item in enumerate(items): the preferred way?",
+  options: ["It makes the index start at 1 unless you say otherwise", "It gives index and value together, so the code is clearer", "It sorts the items first, so the indexes come out in order", "It is the only way in Python to get the index of an element"],
+  answer: 1,
+  explanation: {
+    en: "`enumerate` hands you the index and the item together, so you do not need `range(len(...))` and `items[i]`. It starts at 0 unless you pass `start=`.",
+    ar: "`enumerate` تعطيك الفهرس والعنصر معًا فلا تحتاج `range(len(...))` و`items[i]`. وتبدأ من 0 ما لم تحدد `start=`."
+  } },
+{ id: "py-302", src: "Lecture 5 – Loops assessment Q3", lesson: "L5",
+  text: "What does this code print?",
+  code: "scores = [88, 45, 92, 67, 30, 99, 71]\nhighest = scores[0]\nupdates = 0\nfor score in scores:\n    if score > highest:\n        highest = score\n        updates += 1\nprint(highest, updates)",
+  options: ["99 7", "99 3", "99 2", "71 2"],
+  answer: 2,
+  explanation: {
+    en: "`highest` starts at 88. It is updated at 92 (1st update) and at 99 (2nd update); no other score beats the current highest. Output: `99 2`.",
+    ar: "`highest` تبدأ بـ 88، وتتحدث عند 92 (المرة الأولى) وعند 99 (المرة الثانية)، ولا يتفوق غيرهما. الناتج: `99 2`."
+  } },
+{ id: "py-303", src: "Lecture 5 – Loops assessment Q6", lesson: "L5",
+  text: "What does this code print (one number per line)?",
+  code: "numbers = [3, 0, 5, 0, 2]\nfor n in numbers:\n    if n == 0:\n        continue\n    print(n)",
+  options: ["3 only", "0 and 0", "3, 5 and 2", "3, 0, 5, 0 and 2"],
+  answer: 2,
+  explanation: {
+    en: "`continue` skips the rest of the iteration for each 0, so only 3, 5 and 2 are printed.",
+    ar: "`continue` تتخطى بقية الدورة عند كل 0، فيُطبع 3 و5 و2 فقط."
+  } },
+{ id: "py-304", src: "Lecture 5 – Loops assessment Q7", lesson: "L5",
+  text: "You want to know whether any student in a list scored exactly 100, and you want to stop looking as soon as you find one. Which loop pattern fits?",
+  options: ["Sum: add every score to a total that starts at 0", "Build a new list: append every score to an empty list", "Search: set a flag to True and break when found", "Count: add 1 to a counter for every score in the list"],
+  answer: 2,
+  explanation: {
+    en: "This is the search pattern: start with `found = False`, set it to True when you find a 100, and `break` to stop looking.",
+    ar: "هذا نمط البحث: نبدأ بـ `found = False` ونجعلها True عند إيجاد 100، ثم `break` لإيقاف البحث."
+  } },
+{ id: "py-305", src: "Lecture 5 – Loops assessment Q8", lesson: "L5",
+  text: "What does the last line, print(name), print?",
+  code: "names = [\"Omar\", \"Sara\", \"Yousef\"]\nfor name in names:\n    print(\"Hi\", name)\nprint(name)",
+  options: ["['Omar', 'Sara', 'Yousef']", "An error, since name exists only inside the loop", "Omar", "Yousef"],
+  answer: 3,
+  explanation: {
+    en: "After a for loop ends, the loop variable keeps its last value. `name` is still `\"Yousef\"`.",
+    ar: "بعد انتهاء الحلقة يحتفظ متغيرها بآخر قيمة، فتبقى `name` تساوي `\"Yousef\"`."
+  } },
+{ id: "py-306", src: "Lecture 5 – Loops assessment Q10", lesson: "L5",
+  text: "Which condition, placed in the blank of Loop 2, makes it print exactly what Loop 1 prints, for any list numbers?",
+  code: "# Loop 1\nfor n in numbers:\n    if n < 0:\n        continue\n    print(n)\n# Loop 2\nfor n in numbers:\n    if ______:\n        print(n)",
+  options: ["n >= 0", "n <= 0", "n < 0", "n > 0"],
+  answer: 0,
+  explanation: {
+    en: "Loop 1 skips negatives and prints everything else, i.e. every `n >= 0` (including 0). `n > 0` would miss zeros.",
+    ar: "الحلقة الأولى تتخطى السالب وتطبع الباقي، أي كل `n >= 0` (بما فيها الصفر). أما `n > 0` فتفوّت الأصفار."
+  } },
+{ id: "py-307", src: "Lecture 5 – Loops assessment Q11", lesson: "L5",
+  text: "What happens when this code is run?",
+  code: "for i in range(3)\n    print(i)",
+  options: ["0 1 2 is printed, one number per line", "A SyntaxError, and nothing is printed", "0 1 2 3 is printed, one number per line", "It prints 0, then stops with an error"],
+  answer: 1,
+  explanation: {
+    en: "The `for` line is missing its colon. That is a SyntaxError, found before the program runs, so nothing is printed.",
+    ar: "سطر `for` تنقصه النقطتان (:)، وهذا SyntaxError يُكتشف قبل التشغيل فلا يُطبع شيء."
+  } },
+{ id: "py-308", src: "Lecture 5 – Loops assessment Q12", lesson: "L5",
+  text: "What does this line print?",
+  code: "print(list(range(0, 10, 2)))",
+  options: ["[2, 4, 6, 8, 10]", "[1, 3, 5, 7, 9]", "[0, 2, 4, 6, 8, 10]", "[0, 2, 4, 6, 8]"],
+  answer: 3,
+  explanation: {
+    en: "`range(0, 10, 2)` starts at 0, steps by 2 and stops before 10: [0, 2, 4, 6, 8].",
+    ar: "`range(0, 10, 2)` تبدأ من 0 بخطوة 2 وتتوقف قبل 10: [0, 2, 4, 6, 8]."
+  } },
+{ id: "py-309", src: "Lecture 5 – Loops assessment Q14", lesson: "L5",
+  text: "This code is meant to keep only the odd numbers. What does it print?",
+  code: "nums = [1, 2, 4, 6, 7]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
+  options: ["[1, 7]", "[1, 2, 4, 6, 7]", "[1, 4, 7]", "An error is raised"],
+  answer: 2,
+  explanation: {
+    en: "Removing items while looping shifts the list, so the loop skips elements. After removing 2, the list is [1, 4, 6, 7] and the loop jumps over 4; after removing 6 the loop ends. Result: [1, 4, 7].",
+    ar: "الحذف أثناء المرور على القائمة يزيح العناصر فتُتخطى بعضها. بعد حذف 2 تصبح [1, 4, 6, 7] وتقفز الحلقة فوق 4، وبعد حذف 6 تنتهي. الناتج: [1, 4, 7]."
+  } },
+{ id: "py-310", src: "Lecture 5 – Loops assessment Q16", lesson: "L5",
+  text: "When is it better to write an explicit for loop instead of a comprehension?",
+  options: ["When the logic is too complex to read in one line", "Whenever the result is a list rather than a single value", "When the new list will have more than ten elements", "Whenever the loop goes over a range() of numbers"],
+  answer: 0,
+  explanation: {
+    en: "Comprehensions are for short, simple transformations. When the logic needs several steps or conditions, a regular loop is easier to read.",
+    ar: "الـ comprehension للتحويلات القصيرة البسيطة. عندما يحتاج المنطق عدة خطوات أو شروط تكون الحلقة العادية أوضح."
+  } },
+{ id: "py-311", src: "Lecture 5 – Loops assessment Q17", lesson: "L5",
+  text: "A program must keep asking for a password until the user types the correct one. Which loop fits this task best?",
+  options: ["A nested for loop, one level per attempt", "A for loop over the characters of the password", "A while loop, since the number of tries is not known", "A for loop over range(3), one pass per attempt"],
+  answer: 2,
+  explanation: {
+    en: "A `while` loop repeats until a condition changes, which suits an unknown number of attempts. A `for` loop is for a known sequence.",
+    ar: "حلقة `while` تتكرر حتى يتغير شرط، وهذا يناسب عدد محاولات غير معروف. أما `for` فلتسلسل معروف."
+  } },
+{ id: "py-312", src: "Lecture 5 – Loops assessment Q18", lesson: "L5",
+  text: "What does this code print?",
+  code: "balance = 1000\nyears = 0\nwhile balance < 2000:\n    balance = balance + 300\n    years = years + 1\nprint(years, balance)",
+  options: ["4 2000", "4 2200", "3 1900", "3 2200"],
+  answer: 1,
+  explanation: {
+    en: "1000 → 1300 → 1600 → 1900 → 2200: four passes. At 1900 the condition is still True, so it adds once more. Output: `4 2200`.",
+    ar: "1000 ← 1300 ← 1600 ← 1900 ← 2200: أربع دورات. عند 1900 الشرط ما زال صحيحًا فيضيف مرة أخرى. الناتج: `4 2200`."
+  } },
+{ id: "py-313", src: "Lecture 5 – Loops assessment Q19", lesson: "L5",
+  text: "Which statement about break and continue is correct?",
+  options: ["continue leaves the loop; break skips only the current iteration", "break leaves the loop; continue skips only the current iteration", "Both end the loop, but continue also prints a message", "continue goes back to the first element and starts again"],
+  answer: 1,
+  explanation: {
+    en: "`break` exits the loop completely; `continue` skips to the next iteration.",
+    ar: "`break` تخرج من الحلقة نهائيًا، و`continue` تنتقل إلى الدورة التالية."
+  } },
+{ id: "py-314", src: "Lecture 5 – Loops assessment Q20", lesson: "L5",
+  text: "A for loop can go over many kinds of values. Which of these raises an error when it is placed after in, as in for x in ___:?",
+  options: ["The dictionary {\"a\": 1}", "The string \"KAUST\"", "The tuple (1, 2, 3)", "The integer 5"],
+  answer: 3,
+  explanation: {
+    en: "A for loop needs an iterable. Dictionaries (keys), strings (characters) and tuples work; an integer is not iterable → TypeError. Use `range(5)` instead.",
+    ar: "حلقة for تحتاج شيئًا قابلًا للتكرار. القاموس (المفاتيح) والنص (الحروف) والـ tuple تعمل، أما العدد الصحيح فلا ← TypeError. استخدم `range(5)` بدلًا منه."
+  } },
+{ id: "py-315", src: "Lecture 5 – Loops assessment Q21", lesson: "L5",
+  text: "You want only the odd numbers from a list nums. Which approach is the safe one?",
+  options: ["Loop over nums and break right after each nums.remove(n)", "Loop over nums and call nums.remove(n) for each even n", "Loop over nums and append each odd n to a new empty list", "Loop over nums and use continue to drop each even n"],
+  answer: 2,
+  explanation: {
+    en: "Building a new list leaves the list you are looping over untouched, so no items are skipped. Removing from `nums` during the loop shifts items and skips some.",
+    ar: "بناء قائمة جديدة يترك القائمة التي نمر عليها كما هي فلا يُتخطى شيء. أما الحذف من `nums` أثناء الحلقة فيزيح العناصر ويتخطى بعضها."
+  } },
+{ id: "py-316", src: "Lecture 5 – Loops assessment Q22", lesson: "L5",
+  text: "What does this code print (one pair per line)?",
+  code: "items = [\"pen\", \"book\", \"lamp\", \"cup\"]\nfor pos, item in enumerate(items, start=1):\n    if pos % 2 == 0:\n        print(pos, item)",
+  options: ["1 pen and 3 lamp", "2 book and 4 cup", "0 pen and 2 lamp", "2 lamp only"],
+  answer: 1,
+  explanation: {
+    en: "With `start=1` the positions are 1, 2, 3, 4. Only even positions print: `2 book` and `4 cup`.",
+    ar: "مع `start=1` تكون المواقع 1 و2 و3 و4، ويُطبع الزوجي فقط: `2 book` و`4 cup`."
+  } },
+{ id: "py-317", src: "Lecture 5 – Loops assessment Q23", lesson: "L5",
+  text: "Writing total = 0 inside a loop instead of before it is called a silent mistake. Why?",
+  options: ["Python fixes the line by itself, so nothing is reported", "Python shows a small warning that is easy to miss", "It runs with no error message, but the result is wrong", "The error only appears when the list is very long"],
+  answer: 2,
+  explanation: {
+    en: "The code is valid, so Python reports nothing, but resetting `total` each pass throws away the running sum and the answer is wrong.",
+    ar: "الكود صحيح الصياغة فلا تظهر رسالة خطأ، لكن تصفير `total` في كل دورة يضيع المجموع فتكون النتيجة خاطئة."
+  } },
+{ id: "py-318", src: "Lecture 5 – Loops assessment Q24", lesson: "L5",
+  text: "This is the whole program, run on its own. What happens?",
+  code: "names = []\nfor name in names:\n    print(name)\nprint(\"Last:\", name)",
+  options: ["It prints Last: None, as nothing was set", "It prints Last: [], the empty list", "An error, since name never got a value", "It prints Last: followed by nothing"],
+  answer: 2,
+  explanation: {
+    en: "The list is empty, so the loop body never runs and `name` is never created. Using it afterwards raises a NameError.",
+    ar: "القائمة فارغة فلا يُنفَّذ جسم الحلقة ولا يُنشأ `name` أبدًا، واستخدامه بعدها يعطي NameError."
+  } },
+{ id: "py-319", src: "Lecture 5 – Loops assessment Q26", lesson: "L5",
+  text: "What is printed by the last line?",
+  code: "count = 1\nwhile count <= 5:\n    count = count + 2\nprint(count)",
+  options: ["6", "5", "7", "3"],
+  answer: 2,
+  explanation: {
+    en: "count goes 1 → 3 → 5 → 7. At 5 the condition `<= 5` is still True, so it becomes 7; then the loop stops.",
+    ar: "القيم: 1 ← 3 ← 5 ← 7. عند 5 الشرط `<= 5` ما زال صحيحًا فتصبح 7، ثم تتوقف الحلقة."
+  } },
+{ id: "py-320", src: "Lecture 5 – Loops assessment Q27", lesson: "L5",
+  text: "A for loop goes over a set. Which statement is correct?",
+  options: ["The loop raises an error, because sets have no index", "The elements come out in the order they were typed", "The elements always come out sorted from small to large", "Each element is visited once, in no guaranteed order"],
+  answer: 3,
+  explanation: {
+    en: "Looping over a set works and visits each element once, but sets have no order, so the order is not guaranteed.",
+    ar: "المرور على الـ set يعمل ويزور كل عنصر مرة واحدة، لكن المجموعة بلا ترتيب فلا يوجد ترتيب مضمون."
+  } },
 { id: "py-051", src: "p53", lesson: "L6",
   text: "In this recursive function, what is the job of the lines `if n == 1:` and `return 1`?",
   code: "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
@@ -1279,6 +2189,187 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "`return value` ends the function and hands `value` back to the caller. Without it, the function returns `None`.",
     ar: "`return value` تنهي الدالة وترجع القيمة لمن استدعاها، وبدونها ترجع الدالة `None`."
+  } },
+{ id: "py-321", src: "Lecture 6 – Functions assessment Q1", lesson: "L6",
+  text: "What does this code print?",
+  code: "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(4))",
+  options: ["`10`", "`4`", "`24`", "`12`"],
+  answer: 2,
+  explanation: {
+    en: "The function calls itself until `n == 1`: $4 \\times 3 \\times 2 \\times 1 = 24$.",
+    ar: "الدالة تستدعي نفسها حتى `n == 1`: $4 \\times 3 \\times 2 \\times 1 = 24$."
+  } },
+{ id: "py-322", src: "Lecture 6 – Functions assessment Q2", lesson: "L6",
+  text: "Which definition makes `result = greet(\"Aisha\")` store the string `\"Hello Aisha\"` in `result`?",
+  options: ["```\ndef greet(name):\n    return \"Hello \" + name\n```", "```\ndef greet(name):\n    print(\"Hello \" + name)\n```", "```\ndef greet(name):\n    print(\"Hello \" + name)\n    return\n```", "```\ndef greet(name):\n    \"Hello \" + name\n```"],
+  answer: 0,
+  explanation: {
+    en: "Only `return` sends a value back to the caller. Printing shows text but the function still returns `None`, and an expression on its own line is computed and thrown away.",
+    ar: "`return` فقط ترجع قيمة لمن استدعى الدالة. الطباعة تعرض النص لكن الدالة ترجع `None`، والتعبير وحده في سطر يُحسب ثم يُهمل."
+  } },
+{ id: "py-323", src: "Lecture 6 – Functions assessment Q3", lesson: "L6",
+  text: "This function is meant to add up a list. What does the code print?",
+  code: "def total(nums):\n    s = 0\n    for n in nums:\n        s = s + n\n        return s\nprint(total([1, 2, 3]))",
+  options: ["`6`", "`None`", "`3`", "`1`"],
+  answer: 3,
+  explanation: {
+    en: "`return s` is indented inside the loop, so the function returns after the first item: `s` is 1. Moving `return` out of the loop would give 6.",
+    ar: "`return s` داخل الحلقة بسبب الإزاحة، فترجع الدالة بعد أول عنصر و`s` تساوي 1. نقل `return` خارج الحلقة يعطي 6."
+  } },
+{ id: "py-324", src: "Lecture 6 – Functions assessment Q4", lesson: "L6",
+  text: "What does a function return when its body has no `return` statement?",
+  options: ["The value of the last line in its body", "The value `None`", "The number `0`", "An empty string `\"\"`"],
+  answer: 1,
+  explanation: {
+    en: "A function without `return` (or with a bare `return`) returns `None`.",
+    ar: "الدالة التي لا تحتوي `return` (أو فيها `return` بدون قيمة) ترجع `None`."
+  } },
+{ id: "py-325", src: "Lecture 6 – Functions assessment Q5", lesson: "L6",
+  text: "What does this code print?",
+  code: "def first_negative(nums):\n    for n in nums:\n        if n < 0:\n            return n\n    return 0\nprint(first_negative([3, -1, -5]))",
+  options: ["`-1`", "`[-1, -5]`", "`-5`", "`0`"],
+  answer: 0,
+  explanation: {
+    en: "`return` ends the function immediately, so the first negative number, `-1`, is returned and `-5` is never reached.",
+    ar: "`return` تنهي الدالة فورًا، فترجع أول عدد سالب `-1` ولا يُوصل إلى `-5`."
+  } },
+{ id: "py-326", src: "Lecture 6 – Functions assessment Q6", lesson: "L6",
+  text: "Variables created inside a function are local to that function. Why is this useful?",
+  options: ["It lets Python call the function before it is defined", "It lets the function change any variable in the program", "Its names cannot clash with names in the calling code", "Local variables keep their values from one call to the next"],
+  answer: 2,
+  explanation: {
+    en: "Local names exist only during the call, so a function's helper variables cannot overwrite or clash with variables of the same name elsewhere.",
+    ar: "الأسماء المحلية موجودة فقط أثناء الاستدعاء، فلا تتعارض متغيرات الدالة مع متغيرات بنفس الاسم في مكان آخر ولا تكتب فوقها."
+  } },
+{ id: "py-327", src: "Lecture 6 – Functions assessment Q8", lesson: "L6",
+  text: "In a Colab notebook, cell 1 defines a function `total` and cell 2 calls it. In a fresh session, a student runs only cell 2. What happens?",
+  options: ["Cell 2 raises a `NameError`", "Cell 2 runs but prints `None`", "Colab runs cell 1 first on its own, then cell 2", "Cell 2 works, because cell 1 is above it in the notebook"],
+  answer: 0,
+  explanation: {
+    en: "A notebook only knows what has been run in this session. Cell 1 never ran, so `total` is not defined and cell 2 raises a NameError.",
+    ar: "الـ notebook يعرف فقط ما تم تشغيله في الجلسة الحالية. الخلية 1 لم تُشغَّل فلا يوجد `total` وتعطي الخلية 2 NameError."
+  } },
+{ id: "py-328", src: "Lecture 6 – Functions assessment Q9", lesson: "L6",
+  text: "Which definition does the same job as `double = lambda n: n * 2`?",
+  options: ["```\ndef double():\n    return n * 2\n```", "```\ndef double(n):\n    return n * 2\n```", "```\ndef double(n):\n    print(n * 2)\n```", "```\ndef double(n):\n    n * 2\n```"],
+  answer: 1,
+  explanation: {
+    en: "A lambda takes the parameters before `:` and returns the expression after it, so it equals `def double(n): return n * 2`.",
+    ar: "الـ lambda تأخذ المعاملات قبل `:` وترجع التعبير بعدها، فهي تعادل `def double(n): return n * 2`."
+  } },
+{ id: "py-329", src: "Lecture 6 – Functions assessment Q10", lesson: "L6",
+  text: "What does this code print?",
+  code: "def total(scores):\n    s = 0\n    for x in scores:\n        s = s + x\n    return s\ndef average(scores):\n    return total(scores) / len(scores)\ndef main():\n    print(\"Average:\", average([80, 90, 100]))\nmain()",
+  options: ["`Average: 90.0`", "It raises a `NameError`", "Nothing is printed", "`Average: 270`"],
+  answer: 0,
+  explanation: {
+    en: "`total` gives 270, and `average` divides by 3 with `/`, which always gives a float: 90.0. `main()` prints `Average: 90.0`.",
+    ar: "`total` تعطي 270، و`average` تقسم على 3 بـ `/` التي تعطي دائمًا float: ‏90.0. ثم تطبع `main()` النص `Average: 90.0`."
+  } },
+{ id: "py-330", src: "Lecture 6 – Functions assessment Q12", lesson: "L6",
+  text: "What does this code print?",
+  code: "def average(a, b, c):\n    return (a + b + c) / 3\nprint(round(average(88, 92, 79), 1))",
+  options: ["`86.3`", "`259`", "`86.33`", "`86`"],
+  answer: 0,
+  explanation: {
+    en: "$(88 + 92 + 79) / 3 = 259 / 3 \\approx 86.333$, and `round(..., 1)` keeps one decimal: 86.3.",
+    ar: "$(88 + 92 + 79) / 3 = 259 / 3 \\approx 86.333$، و`round(..., 1)` تُبقي منزلة عشرية واحدة: 86.3."
+  } },
+{ id: "py-331", src: "Lecture 6 – Functions assessment Q14", lesson: "L6",
+  text: "What happens when this code runs?",
+  code: "def introduce(name, city):\n    print(name, \"lives in\", city)\nintroduce(\"Aisha\")",
+  options: ["It raises a `TypeError`", "It prints `Aisha lives in`", "It prints `Aisha lives in None`", "It raises a `NameError`"],
+  answer: 0,
+  explanation: {
+    en: "`introduce` needs two arguments but gets one, so Python raises `TypeError: missing 1 required positional argument: 'city'`.",
+    ar: "`introduce` تحتاج معاملين لكنها أخذت واحدًا، فتعطي بايثون `TypeError: missing 1 required positional argument: 'city'`."
+  } },
+{ id: "py-332", src: "Lecture 6 – Functions assessment Q15", lesson: "L6",
+  text: "What happens when this code runs?",
+  code: "def low_high(nums):\n    return min(nums), max(nums)\na, b, c = low_high([4, 9, 2])\nprint(c)",
+  options: ["It raises a `ValueError`", "It prints `(2, 9)`", "It prints `9`", "It prints `None`"],
+  answer: 0,
+  explanation: {
+    en: "The function returns a tuple of 2 values, but the line unpacks into 3 names, so Python raises `ValueError: not enough values to unpack`.",
+    ar: "الدالة ترجع tuple من قيمتين، لكن السطر يفكها في 3 أسماء، فتعطي بايثون `ValueError: not enough values to unpack`."
+  } },
+{ id: "py-333", src: "Lecture 6 – Functions assessment Q16", lesson: "L6",
+  text: "Which line correctly starts the definition of a function named `cube_volume` with one parameter called `side`?",
+  options: ["`def cube_volume(side)`", "`define cube_volume(side):`", "`def cube_volume side:`", "`def cube_volume(side):`"],
+  answer: 3,
+  explanation: {
+    en: "A definition is `def`, the name, parameters in parentheses, and a colon: `def cube_volume(side):`.",
+    ar: "تعريف الدالة: `def` ثم الاسم ثم المعاملات بين أقواس ثم نقطتان: `def cube_volume(side):`."
+  } },
+{ id: "py-334", src: "Lecture 6 – Functions assessment Q17", lesson: "L6",
+  text: "A program finds the average of three numbers by copying the same lines for every new group of numbers, and one copy divides by 2 instead of 3 by mistake. What is the main benefit of moving this calculation into a function?",
+  options: ["Code inside a function always runs faster than copied code", "The program no longer needs variables to hold the numbers", "Python checks that the function divides by the correct number", "The steps are written once, so a bug is fixed in one place"],
+  answer: 3,
+  explanation: {
+    en: "A function writes the logic once and reuses it. Fixing a bug in that one place fixes it for every call; copied code has to be fixed copy by copy.",
+    ar: "الدالة تكتب المنطق مرة واحدة وتعيد استخدامه، فإصلاح الخطأ فيها يصلحه في كل استدعاء، أما الكود المنسوخ فيحتاج إصلاح كل نسخة."
+  } },
+{ id: "py-335", src: "Lecture 6 – Functions assessment Q18", lesson: "L6",
+  text: "What does this code print?",
+  code: "def low_high(nums):\n    return min(nums), max(nums)\npair = low_high([4, 9, 2])\nprint(pair)",
+  options: ["`[2, 9]`", "`2`", "`2 9`", "`(2, 9)`"],
+  answer: 3,
+  explanation: {
+    en: "`return min(nums), max(nums)` returns one tuple, printed as `(2, 9)`.",
+    ar: "`return min(nums), max(nums)` ترجع tuple واحدًا يُطبع هكذا `(2, 9)`."
+  } },
+{ id: "py-336", src: "Lecture 6 – Functions assessment Q19", lesson: "L6",
+  text: "In `print`, `sep` and `end` are keyword arguments. What does this code print?",
+  code: "print(\"A\", \"B\", sep=\"-\", end=\"!\")\nprint(\"C\")",
+  options: ["`A-B!`, then `C` on the next line", "`A B!C`", "`A-B-C!`", "`A-B!C`"],
+  answer: 3,
+  explanation: {
+    en: "`sep=\"-\"` joins A and B with a dash, and `end=\"!\"` replaces the newline with `!`, so `C` continues on the same line: `A-B!C`.",
+    ar: "`sep=\"-\"` تربط A وB بشرطة، و`end=\"!\"` تستبدل السطر الجديد بـ `!`، فتكمل `C` على نفس السطر: `A-B!C`."
+  } },
+{ id: "py-337", src: "Lecture 6 – Functions assessment Q20", lesson: "L6",
+  text: "What does this code print?",
+  code: "def introduce(name, city):\n    print(name, \"lives in\", city)\nintroduce(\"Thuwal\", \"Aisha\")",
+  options: ["`Thuwal lives in Aisha`", "`Aisha lives in Thuwal`", "It raises a `TypeError`", "`Thuwal, lives in, Aisha`"],
+  answer: 0,
+  explanation: {
+    en: "Positional arguments fill parameters in order: `name = \"Thuwal\"`, `city = \"Aisha\"`. Python does not check meaning, so it prints `Thuwal lives in Aisha`.",
+    ar: "المعاملات الموضعية تُملأ بالترتيب: `name = \"Thuwal\"` و`city = \"Aisha\"`. بايثون لا تفحص المعنى فتطبع `Thuwal lives in Aisha`."
+  } },
+{ id: "py-338", src: "Lecture 6 – Functions assessment Q21", lesson: "L6",
+  text: "What does this code print?",
+  code: "def low_high(nums):\n    return min(nums), max(nums)\nlow, high = low_high([4, 9, 2])\nprint(high - low)",
+  options: ["`5`", "It raises an error", "`-7`", "`7`"],
+  answer: 3,
+  explanation: {
+    en: "The returned tuple `(2, 9)` is unpacked into `low = 2` and `high = 9`, so `high - low` is 7.",
+    ar: "الـ tuple المرجع `(2, 9)` يُفك إلى `low = 2` و`high = 9`، فيكون `high - low` يساوي 7."
+  } },
+{ id: "py-339", src: "Lecture 6 – Functions assessment Q24", lesson: "L6",
+  text: "What happens when this script runs?",
+  code: "greet()\ndef greet():\n    print(\"Hello\")",
+  options: ["It prints `Hello`", "It runs and prints nothing", "It raises a `NameError`", "It raises a `SyntaxError`"],
+  answer: 2,
+  explanation: {
+    en: "Python runs top to bottom. `greet()` is called before the `def` line has run, so the name does not exist yet: NameError.",
+    ar: "بايثون تنفذ من الأعلى للأسفل. `greet()` تُستدعى قبل تنفيذ سطر `def` فالاسم غير موجود بعد: NameError."
+  } },
+{ id: "py-340", src: "Lecture 6 – Functions assessment Q26", lesson: "L6",
+  text: "What happens when this code runs?",
+  code: "def calculate():\n    result = 42\n    return result\nprint(calculate())\nprint(result)",
+  options: ["It prints `42`, then raises a `NameError`", "It prints `42`, then `42` on the next line", "It prints `42`, then `None` on the next line", "It raises a `NameError` before printing anything"],
+  answer: 0,
+  explanation: {
+    en: "The first print shows 42. `result` is local to `calculate`, so outside the function it does not exist and the second print raises a NameError.",
+    ar: "الطباعة الأولى تعرض 42. لكن `result` محلي داخل `calculate` فلا يوجد خارجها، والطباعة الثانية تعطي NameError."
+  } },
+{ id: "py-341", src: "Lecture 6 – Functions assessment Q28", lesson: "L6",
+  text: "Which definition has a correctly placed docstring?",
+  options: ["```\ndef count_items(items):\n    # Return how many items the list has.\n    return len(items)\n```", "```\n\"\"\"Return how many items the list has.\"\"\"\ndef count_items(items):\n    return len(items)\n```", "```\ndef count_items(items):\n    \"\"\"Return how many items the list has.\"\"\"\n    return len(items)\n```", "```\ndef count_items(items):\n    return len(items)\n    \"\"\"Return how many items the list has.\"\"\"\n```"],
+  answer: 2,
+  explanation: {
+    en: "A docstring is a string literal placed as the **first** statement inside the function body. A `#` comment is not a docstring, and a string before `def` or after `return` is not attached to the function.",
+    ar: "الـ docstring نص يُكتب كأول سطر **داخل** جسم الدالة. التعليق بـ `#` ليس docstring، والنص قبل `def` أو بعد `return` لا يرتبط بالدالة."
   } },
 { id: "py-061", src: "p64", lesson: "L7",
   text: "What does this code print?",
@@ -1555,6 +2646,175 @@ window.QUESTION_BANK["python"] = {
     en: "In Python, the constructor is `__init__`: it runs automatically when an object is created and sets its starting attributes.",
     ar: "المُنشئ (constructor) في بايثون هو `__init__`: يُنفَّذ تلقائيًا عند إنشاء الكائن ويضبط خصائصه الأولية."
   } },
+{ id: "py-342", src: "Lecture 7 – Object-Oriented Programming assessment Q2", lesson: "L7",
+  text: "Each person is stored as a dictionary with a \"role\" key, and a long if/elif chain prints contact details differently for each role. What does the lecture suggest instead?",
+  options: ["Move the whole chain into __init__ so that it runs once for each object", "Replace the chain with a while loop that checks the role on every pass", "Give each role its own class with a contact() method and loop", "Store the roles in a set so that the chain can look each role up faster"],
+  answer: 2,
+  explanation: {
+    en: "Instead of branching on a \"role\" string, give each role its own class with its own `contact()` method, then loop and call `p.contact()` — polymorphism picks the right version.",
+    ar: "بدل التفرع حسب نص \"role\"، نعطي كل دور صنفًا خاصًا فيه دالة `contact()` خاصة به، ثم نمر عليهم ونستدعي `p.contact()` — وتعدد الأشكال يختار النسخة المناسبة."
+  } },
+{ id: "py-343", src: "Lecture 7 – Object-Oriented Programming assessment Q4", lesson: "L7",
+  text: "What happens when this code runs?",
+  code: "class Student:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        print(self.name)\na = Student(\"Aisha\")\nprint(a)",
+  options: ["It prints Aisha and then None on the next line", "It prints Aisha, then raises a TypeError (__str__ returned None)", "It prints the default text with the class name and a memory address", "It prints Aisha once and nothing else"],
+  answer: 1,
+  explanation: {
+    en: "`print(a)` calls `__str__`, which prints `Aisha` but returns `None`. `__str__` must return a string, so Python then raises `TypeError: __str__ returned non-string`.",
+    ar: "`print(a)` تستدعي `__str__` التي تطبع `Aisha` لكنها ترجع `None`. ويجب أن ترجع `__str__` نصًا، فتعطي بايثون بعدها `TypeError: __str__ returned non-string`."
+  } },
+{ id: "py-344", src: "Lecture 7 – Object-Oriented Programming assessment Q5", lesson: "L7",
+  text: "What is a docstring, and how can someone read the docstring of a class Student?",
+  options: ["A triple-quoted string first in the class body, shown by help(Student)", "A string returned by __init__, shown each time a new object of the class is created", "A string stored in self.doc, shown by printing a.doc for an object a", "A # comment written just above the class, shown by print(Student)"],
+  answer: 0,
+  explanation: {
+    en: "A docstring is a triple-quoted string written as the first statement of the class (or function). `help(Student)` displays it (it is also in `Student.__doc__`).",
+    ar: "الـ docstring نص بعلامات تنصيص ثلاثية يُكتب كأول سطر في الصنف (أو الدالة)، و`help(Student)` تعرضه (وهو أيضًا في `Student.__doc__`)."
+  } },
+{ id: "py-345", src: "Lecture 7 – Object-Oriented Programming assessment Q6", lesson: "L7",
+  text: "Which statement about __str__ and __repr__ is correct?",
+  options: ["print(a) uses __str__, or __repr__ if there is no __str__", "__str__ is meant for debugging output, and __repr__ for end users", "print(a) always uses __repr__; __str__ is used only by help(a)", "A class must define both of them, or print(a) raises a TypeError"],
+  answer: 0,
+  explanation: {
+    en: "`print` and `str()` use `__str__` (the readable form for users); if it is missing, Python falls back to `__repr__` (the developer form). Neither is required.",
+    ar: "`print` و`str()` تستخدمان `__str__` (الشكل المقروء للمستخدم)، وإن لم توجد تستخدم بايثون `__repr__` (شكل المطورين). ولا يلزم تعريف أي منهما."
+  } },
+{ id: "py-346", src: "Lecture 7 – Object-Oriented Programming assessment Q7", lesson: "L7",
+  text: "By the lecture’s test for whether a class is needed at all, which of these is the weakest case for writing a class?",
+  options: ["A Course that holds students and supports both len() and indexing", "A Student with a name, a list of scores and an average() method", "A Rectangle with a width, a height and a read-only area property", "A Calculator class with one add(a, b) method and no data of its own"],
+  answer: 3,
+  explanation: {
+    en: "A class is worth it when it bundles data with behaviour. A Calculator with one method and no data is just a function wrapped in a class.",
+    ar: "الصنف مفيد عندما يجمع البيانات مع السلوك. أما Calculator بدالة واحدة وبلا بيانات فهو مجرد دالة داخل صنف."
+  } },
+{ id: "py-347", src: "Lecture 7 – Object-Oriented Programming assessment Q8", lesson: "L7",
+  text: "You write a dunder method and Python decides when to call it. Which pairing of ordinary code and the dunder method Python calls for it is correct?",
+  options: ["a == b calls __lt__", "print(a) calls __str__", "a + b calls __len__", "len(c) calls __getitem__"],
+  answer: 1,
+  explanation: {
+    en: "`print(a)` calls `a.__str__()`. The others are `==` → `__eq__`, `+` → `__add__`, and `len(c)` → `__len__`.",
+    ar: "`print(a)` تستدعي `a.__str__()`. أما البقية فـ `==` ← `__eq__`، و`+` ← `__add__`، و`len(c)` ← `__len__`."
+  } },
+{ id: "py-348", src: "Lecture 7 – Object-Oriented Programming assessment Q9", lesson: "L7",
+  text: "A class is meant to provide area() but its author forgets to write it. Which statement compares duck typing with an abstract base class (ABC) correctly?",
+  options: ["Duck typing gives an AttributeError when area() is called; an ABC gives a TypeError when the object is created", "Both give a TypeError as soon as anyone tries to create an object of the incomplete class", "Duck typing gives a TypeError when the object is created; an ABC gives an AttributeError when area() is called", "Both give an AttributeError, but only at the moment area() is finally called on the object"],
+  answer: 0,
+  explanation: {
+    en: "With duck typing nothing is checked until `area()` is called, which then raises AttributeError. An ABC with an `@abstractmethod` refuses to create the object at all (TypeError), so the mistake shows up earlier.",
+    ar: "مع duck typing لا يُفحص شيء حتى استدعاء `area()` فيظهر AttributeError. أما الـ ABC مع `@abstractmethod` فترفض إنشاء الكائن أصلًا (TypeError)، فيظهر الخطأ مبكرًا."
+  } },
+{ id: "py-349", src: "Lecture 7 – Object-Oriented Programming assessment Q10", lesson: "L7",
+  text: "In the lecture, aisha.average() replaces average(students[\"Aisha\"][\"scores\"]). Which object- oriented idea does this show?",
+  options: ["Abstraction: average() is an abstract method that each student overrides", "Polymorphism: average() gives the same result for objects of every class", "Inheritance: Student takes average() from Python’s built-in list class", "Encapsulation: the data and the code that works on it live in the object"],
+  answer: 3,
+  explanation: {
+    en: "Encapsulation: the scores and the `average()` method that uses them are kept together inside the Student object.",
+    ar: "التغليف (Encapsulation): الدرجات ودالة `average()` التي تستخدمها محفوظة معًا داخل كائن Student."
+  } },
+{ id: "py-350", src: "Lecture 7 – Object-Oriented Programming assessment Q11", lesson: "L7",
+  text: "Student has a method def greet(self): that prints a greeting, and a = Student(\"Aisha\"). Which call does exactly the same thing as a.greet()?",
+  options: ["Student.greet()", "greet(a)", "Student.greet(a)", "a.greet(Student)"],
+  answer: 2,
+  explanation: {
+    en: "`a.greet()` is shorthand for `Student.greet(a)`: Python passes the object as `self`.",
+    ar: "`a.greet()` اختصار لـ `Student.greet(a)`: بايثون تمرر الكائن على أنه `self`."
+  } },
+{ id: "py-351", src: "Lecture 7 – Object-Oriented Programming assessment Q12", lesson: "L7",
+  text: "What does this code print?",
+  code: "class Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    def average(self):\n        return sum(self.scores) / len(self.scores)\na = Student(\"Aisha\", [88, 92, 79])\nprint(round(a.average(), 1))",
+  options: ["A TypeError, because the scores were not passed to average()", "86.33", "259", "86.3"],
+  answer: 3,
+  explanation: {
+    en: "`average()` uses `self.scores`: $259 / 3 \\approx 86.33$, and `round(..., 1)` gives 86.3.",
+    ar: "`average()` تستخدم `self.scores`: ‏$259 / 3 \\approx 86.33$، و`round(..., 1)` تعطي 86.3."
+  } },
+{ id: "py-352", src: "Lecture 7 – Object-Oriented Programming assessment Q13", lesson: "L7",
+  text: "What happens when this code runs?",
+  code: "class Student:\n    def __init__(self, name, scores):\n        self.name = name\n        self.scores = scores\n    def average(self):\n        return sum(self.scores) / len(self.scores)\n    def grade(self):\n        if average() >= 85:\n            return \"A\"\n        return \"B\"\nprint(Student(\"Aisha\", [88, 92, 79]).grade())",
+  options: ["It prints A", "A TypeError: average() is missing the argument self", "A NameError: the name average is not defined", "It prints B"],
+  answer: 2,
+  explanation: {
+    en: "Inside a method, other methods must be called through the object: `self.average()`. Plain `average()` looks for a global function that does not exist → NameError.",
+    ar: "داخل الدالة يجب استدعاء الدوال الأخرى عبر الكائن: `self.average()`. أما `average()` وحدها فتبحث عن دالة عامة غير موجودة ← NameError."
+  } },
+{ id: "py-353", src: "Lecture 7 – Object-Oriented Programming assessment Q15", lesson: "L7",
+  text: "Students were first kept in nested dictionaries: students[\"Aisha\"][\"scores\"]. Which problem does a Student class solve?",
+  options: ["Objects keep the data outside the computer's memory, so the program needs a lot less RAM to run", "Objects sort each student's scores automatically whenever a new score is added to the list", "All Student objects have the same attributes, so one cannot use grade while others use scores", "Objects turn every mistyped name into a warning, so the program keeps running instead of stopping"],
+  answer: 2,
+  explanation: {
+    en: "With a class, `__init__` gives every Student the same attributes, so you cannot have one record using `grade` and another using `scores` by accident.",
+    ar: "مع الصنف، `__init__` تعطي كل Student نفس الخصائص، فلا يمكن أن يستخدم سجل `grade` وآخر `scores` بالخطأ."
+  } },
+{ id: "py-354", src: "Lecture 7 – Object-Oriented Programming assessment Q16", lesson: "L7",
+  text: "What happens when this code runs?",
+  code: "from math import sqrt\nprint(sqrt(16))\nprint(math.sqrt(25))",
+  options: ["It prints 4.0, then raises a NameError for math", "It prints 4.0 and then 5.0", "It prints 4 and then 5", "An ImportError on the first line, before anything is printed"],
+  answer: 0,
+  explanation: {
+    en: "`from math import sqrt` imports only the name `sqrt`, so `sqrt(16)` prints 4.0. The name `math` itself was never imported → NameError.",
+    ar: "`from math import sqrt` تستورد الاسم `sqrt` فقط، فتطبع `sqrt(16)` القيمة 4.0. أما الاسم `math` نفسه فلم يُستورد ← NameError."
+  } },
+{ id: "py-355", src: "Lecture 7 – Object-Oriented Programming assessment Q19", lesson: "L7",
+  text: "What does this code print?",
+  code: "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n    def __eq__(self, other):\n        return self.name == other.name\na = Student(\"Aisha\", 88)\nb = Student(\"Aisha\", 95)\nc = Student(\"Omar\", 88)\nprint(a == b, a == c)",
+  options: ["False False", "False True", "True False", "True True"],
+  answer: 2,
+  explanation: {
+    en: "`__eq__` compares names only. `a` and `b` are both \"Aisha\" → True; `a` and `c` have different names → False (scores are ignored).",
+    ar: "`__eq__` تقارن الأسماء فقط. `a` و`b` كلاهما \"Aisha\" ← True، و`a` و`c` اسماهما مختلفان ← False (الدرجات مُهملة)."
+  } },
+{ id: "py-356", src: "Lecture 7 – Object-Oriented Programming assessment Q20", lesson: "L7",
+  text: "What happens when this code runs?",
+  code: "def set_score(score):\n    if score < 0 or score > 100:\n        raise ValueError(\"score must be between 0 and 100\")\n    return score\nprint(set_score(88))\nprint(set_score(-40))\nprint(\"done\")",
+  options: ["A ValueError is raised at once, before anything is printed", "It prints 88, then a ValueError stops it; done never prints", "It prints 88, -40 and done, each on its own line", "It prints 88, then the message as normal text, then done"],
+  answer: 1,
+  explanation: {
+    en: "`set_score(88)` returns 88, which is printed. `set_score(-40)` raises ValueError; nothing catches it, so the program stops and `done` never prints.",
+    ar: "`set_score(88)` ترجع 88 فتُطبع. أما `set_score(-40)` فتطلق ValueError ولا شيء يلتقطه، فيتوقف البرنامج ولا تُطبع `done`."
+  } },
+{ id: "py-357", src: "Lecture 7 – Object-Oriented Programming assessment Q22", lesson: "L7",
+  text: "What does this code print?",
+  code: "class Student:\n    def __init__(self, name, year=1):\n        self.name = name\n        self.year = year\nstudents = [Student(\"Aisha\"), Student(\"Omar\", 2),\n            Student(\"Laila\", year=3)]\nprint([s.year for s in students])",
+  options: ["A TypeError for Student(\"Aisha\"), because year is missing", "[1, 1, 1]", "[None, 2, 3]", "[1, 2, 3]"],
+  answer: 3,
+  explanation: {
+    en: "`year` has a default of 1, used for Aisha. Omar passes 2 by position and Laila passes 3 by keyword: `[1, 2, 3]`.",
+    ar: "`year` قيمتها الافتراضية 1 وتُستخدم لعائشة. عمر يمرر 2 موضعيًا وليلى تمرر 3 بالاسم: `[1, 2, 3]`."
+  } },
+{ id: "py-358", src: "Lecture 7 – Object-Oriented Programming assessment Q23", lesson: "L7",
+  text: "What does this code print?",
+  code: "class Person:\n    def __init__(self, name):\n        self.name = name\n    def contact(self):\n        print(self.name)\nclass Student(Person):\n    pass\nclass Instructor(Person):\n    def contact(self):\n        print(\"Prof.\", self.name)\nfor p in [Student(\"Aisha\"), Instructor(\"Omar\")]:\n    p.contact()",
+  options: ["Two lines: Aisha and Prof. Omar", "Three lines: Aisha, Omar and Prof. Omar", "Two lines: Aisha and Omar", "Two lines: Prof. Aisha and Prof. Omar"],
+  answer: 0,
+  explanation: {
+    en: "Student inherits `contact()` from Person and prints `Aisha`; Instructor overrides it and prints `Prof. Omar`. One call per object → two lines.",
+    ar: "Student ترث `contact()` من Person فتطبع `Aisha`، وInstructor تعيد تعريفها فتطبع `Prof. Omar`. استدعاء واحد لكل كائن ← سطران."
+  } },
+{ id: "py-359", src: "Lecture 7 – Object-Oriented Programming assessment Q25", lesson: "L7",
+  text: "A Student class needs a helper is_passing(score) that only checks whether a number is at least 50. It uses no data from any particular student and does not build objects. Which kind of method fits best?",
+  options: ["A @property, so that it can be read without parentheses", "A @classmethod, because it receives the class as cls", "A dunder method, so that Python calls it automatically", "A @staticmethod, because it needs neither self nor cls"],
+  answer: 3,
+  explanation: {
+    en: "The helper needs no instance data (`self`) and no class (`cls`), so a `@staticmethod` is the right fit.",
+    ar: "الدالة لا تحتاج بيانات كائن (`self`) ولا الصنف (`cls`)، فالأنسب `@staticmethod`."
+  } },
+{ id: "py-360", src: "Lecture 7 – Object-Oriented Programming assessment Q26", lesson: "L7",
+  text: "Someone writes class Course(list): so that a course can hold its students. Why does the lecture prefer composition, such as self.students = [], here?",
+  options: ["Composition runs faster, because Python copies the list of students less often", "A course has students but is not a list, yet it would get every list method", "Inheriting from list is a syntax error, because list is built into Python", "Inheriting from list makes all Course objects share one list of students"],
+  answer: 1,
+  explanation: {
+    en: "\"A course **has** students\" — not \"a course **is** a list\". Inheriting from `list` would also give Course every list method (`sort`, `pop`, `+`…), which makes no sense for a course.",
+    ar: "\"الدورة **لديها** طلاب\" وليست \"الدورة **هي** قائمة\". الوراثة من `list` تعطي Course كل دوال القائمة (`sort` و`pop` و`+`…) وهذا لا معنى له للدورة."
+  } },
+{ id: "py-361", src: "Lecture 7 – Object-Oriented Programming assessment Q27", lesson: "L7",
+  text: "What does this code print?",
+  code: "class Student:\n    def __init__(self, name):\n        self.name = name\n    @classmethod\n    def from_text(cls, text):\n        return cls(text.strip().upper())\ns = Student.from_text(\"  aisha \")\nprint(s.name + \"!\")",
+  options: ["An error, because cls(...) cannot be called inside the class", "An AttributeError: the class Student has no attribute name", "AISHA!", "A TypeError: from_text() is missing the argument cls"],
+  answer: 2,
+  explanation: {
+    en: "A classmethod receives the class as `cls`, so `cls(...)` builds a Student. The text is cleaned to `\"AISHA\"`, and the print gives `AISHA!`.",
+    ar: "الـ classmethod تستقبل الصنف كـ `cls`، فـ `cls(...)` تنشئ Student. النص يُنظَّف إلى `\"AISHA\"` وتطبع `AISHA!`."
+  } },
 { id: "py-071", src: "p77", lesson: "L8",
   text: "`np.clip(np.array([-5, 50, 120]), 0, 100)` returns an array holding 0, 50 and 100. Why does the lecture warn against using `np.clip` as a general way to clean data?",
   options: ["It silently turns bad values into plausible ones, hiding the problem", "It raises an error whenever a value falls outside the range", "It removes out-of-range values, so the array becomes shorter", "It always converts the array to floats, changing its dtype"],
@@ -1826,6 +3086,127 @@ window.QUESTION_BANK["python"] = {
     en: "`import numpy as np` is the standard convention, giving the short alias `np`. `include` (C) and `using` (C#) are not Python. `from numpy import *` also runs, but it dumps every name into your namespace and is discouraged.",
     ar: "`import numpy as np` هي الطريقة المعتادة وتعطي الاسم المختصر `np`. أما `include` (من C) و`using` (من C#) فليستا من بايثون. و`from numpy import *` تعمل أيضًا لكنها تضيف كل الأسماء دفعة واحدة ولا يُنصح بها."
   },
-  flag: "Option (d) `from numpy import *` is also valid Python. (b) is the standard answer and matches the answer key." }
+  flag: "Option (d) `from numpy import *` is also valid Python. (b) is the standard answer and matches the answer key." },
+{ id: "py-362", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q1", lesson: "L8",
+  text: "What does this print?",
+  code: "import numpy as np\nnames = np.array([\"Aisha\", \"Omar\", \"Leila\", \"Yousef\"])\navg = np.array([86.3, 73.0, 94.7, 61.0])\norder = np.argsort(avg)[::-1]\nprint(order, names[order][0])",
+  options: ["`[0 3 1 2]` Aisha", "`[3 1 0 2]` Yousef", "`[2 0 1 3]` Leila", "An `IndexError` is raised by `names[order]`"],
+  answer: 2,
+  explanation: {
+    en: "`argsort` gives the indices from smallest to largest: `[3 1 0 2]`. Reversing with `[::-1]` gives `[2 0 1 3]` (highest first), and `names[2]` is Leila.",
+    ar: "`argsort` تعطي الفهارس من الأصغر للأكبر: `[3 1 0 2]`. والعكس بـ `[::-1]` يعطي `[2 0 1 3]` (الأعلى أولًا)، و`names[2]` هي Leila."
+  } },
+{ id: "py-363", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q4", lesson: "L8",
+  text: "What does this print?",
+  code: "import numpy as np\na = np.array([10, 20, 30, 40, 50])\nprint(a[a > 25])",
+  options: ["`[False False True True True]`", "`[2 3 4]`", "`[30 40 50]`", "`[ 0 0 30 40 50]`"],
+  answer: 2,
+  explanation: {
+    en: "`a > 25` is a boolean mask; using it as an index keeps only the values where it is True: `[30 40 50]`.",
+    ar: "`a > 25` قناع منطقي، واستخدامه كفهرس يُبقي القيم التي يكون عندها True فقط: `[30 40 50]`."
+  } },
+{ id: "py-364", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q6", lesson: "L8",
+  text: "In this lecture, what does vectorization mean?",
+  options: ["Rewriting a `for` loop as a list comprehension so it fits on one line", "Turning each list into a list of lists before looping over it", "Splitting an array into small vectors and looping over each one", "Applying one operation to a whole array in one line; NumPy runs the loop in C"],
+  answer: 3,
+  explanation: {
+    en: "Vectorization means writing one operation on the whole array (e.g. `a * 2`); NumPy runs the loop internally in fast C code.",
+    ar: "الـ vectorization تعني كتابة عملية واحدة على المصفوفة كلها (مثل `a * 2`)، وNumPy تنفذ الحلقة داخليًا بكود C سريع."
+  } },
+{ id: "py-365", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q9", lesson: "L8",
+  text: "What happens when this runs?",
+  code: "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([1, 2])\nprint(a + b)",
+  options: ["A `ValueError` is raised", "`[2 4]` is printed", "`[1 2 3 1 2]` is printed", "`[2 4 3]` is printed"],
+  answer: 0,
+  explanation: {
+    en: "Shapes `(3,)` and `(2,)` are not equal and neither is 1, so broadcasting fails with `ValueError: operands could not be broadcast together`.",
+    ar: "الشكلان `(3,)` و`(2,)` غير متساويين وليس أي منهما 1، فيفشل الـ broadcasting ويظهر `ValueError: operands could not be broadcast together`."
+  } },
+{ id: "py-366", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q10", lesson: "L8",
+  text: "Each row is one student and each column one subject. The goal is to divide each mark by that student’s own best mark. What does this code actually do?",
+  code: "import numpy as np\nscores = np.array([[50, 100],\n    [20, 40]])\nbest = scores.max(axis=1)\nprint(scores / best)",
+  options: ["It runs, but column `j` is divided by the best mark of student `j`", "It divides every mark by the single largest mark, 100", "It raises a `ValueError`, since `(2, 2)` and `(2,)` differ", "It works: each row is divided by that student’s best mark"],
+  answer: 0,
+  explanation: {
+    en: "`best` is `[100, 40]` with shape `(2,)`, which broadcasts along each **row** — so column 0 is divided by 100 and column 1 by 40. It runs but is wrong; `keepdims=True` (shape `(2, 1)`) would divide each row correctly.",
+    ar: "`best` تساوي `[100, 40]` بالشكل `(2,)` فتُوزَّع على كل **صف**، فيُقسم العمود 0 على 100 والعمود 1 على 40. الكود يعمل لكنه خاطئ؛ و`keepdims=True` (الشكل `(2, 1)`) يقسم كل صف بشكل صحيح."
+  } },
+{ id: "py-367", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q11", lesson: "L8",
+  text: "Data read from a file has one value stored as text. What does this print?",
+  code: "import numpy as np\na = np.array([1, \"2\", 3])\nprint(a)",
+  options: ["`[1 '2' 3]`", "A `ValueError` is raised for mixed types", "`['1' '2' '3']`", "`[1 2 3]`"],
+  answer: 2,
+  explanation: {
+    en: "A NumPy array has one type for all items. With a string present, NumPy converts everything to strings: `['1' '2' '3']`.",
+    ar: "مصفوفة NumPy لها نوع واحد لكل العناصر. مع وجود نص تحوّل NumPy الكل إلى نصوص: `['1' '2' '3']`."
+  } },
+{ id: "py-368", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q12", lesson: "L8",
+  text: "The parentheses around each condition are missing. What happens when this runs?",
+  code: "import numpy as np\na = np.array([10, 20, 30, 40, 50])\nprint(a[a > 15 & a < 45])",
+  options: ["`[10 20 30 40 50]` is printed", "A `ValueError` is raised", "`[20 30 40]` is printed", "`[]` is printed (an empty array)"],
+  answer: 1,
+  explanation: {
+    en: "`&` binds tighter than `>` and `<`, so Python reads a chained comparison `a > (15 & a) < 45`. A chained comparison needs one True/False from an array → ValueError (truth value is ambiguous).",
+    ar: "`&` أولويتها أعلى من `>` و`<`، فتقرأ بايثون مقارنة متسلسلة `a > (15 & a) < 45`، وهذه تحتاج True/False واحدة من مصفوفة ← ValueError (القيمة المنطقية غامضة)."
+  } },
+{ id: "py-369", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q13", lesson: "L8",
+  text: "What does this print?",
+  code: "import numpy as np\na = np.arange(0, 10, 2)\nb = np.linspace(0, 1, 5)\nprint(len(a), a[-1], len(b), b[-1])",
+  options: ["`5 8 5 1.0`", "`5 8 1 0.0`", "`5 8 5 0.8`", "`6 10 5 1.0`"],
+  answer: 0,
+  explanation: {
+    en: "`arange(0, 10, 2)` excludes 10: `[0 2 4 6 8]` (5 items, last 8). `linspace(0, 1, 5)` includes both ends: 5 points ending at 1.0.",
+    ar: "`arange(0, 10, 2)` لا تشمل 10: `[0 2 4 6 8]` (5 عناصر وآخرها 8). أما `linspace(0, 1, 5)` فتشمل الطرفين: 5 نقاط آخرها 1.0."
+  } },
+{ id: "py-370", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q15", lesson: "L8",
+  text: "For `x = 0.1 + 0.2`, why does the lecture recommend `np.allclose(x, 0.3)` rather than `x == 0.3`?",
+  options: ["`x` is stored as about 0.30000000000000004, so `==` gives False", "`==` works only on integers and raises an error for floats", "`np.allclose` rounds both values to whole numbers first", "`==` compares where the floats sit in memory, not their values"],
+  answer: 0,
+  explanation: {
+    en: "Floats are stored in binary, so 0.1 + 0.2 is about 0.30000000000000004 and `==` is False. `np.allclose` checks that values are equal within a small tolerance.",
+    ar: "الأعداد العشرية تُخزن بالثنائي، فـ 0.1 + 0.2 تساوي تقريبًا 0.30000000000000004 و`==` تعطي False. أما `np.allclose` فتتحقق من التساوي ضمن هامش صغير."
+  } },
+{ id: "py-371", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q17", lesson: "L8",
+  text: "What does this print?",
+  code: "import numpy as np\nd = np.array([88.0, np.nan, 95.0])\nprint(d.sum(), np.nansum(d))\nprint((d == np.nan).sum(), d[~np.isnan(d)].size)",
+  options: ["`nan 183.0` then `1 2`", "`183.0 183.0` then `1 2`", "`nan nan` then `0 3`", "`nan 183.0` then `0 2`"],
+  answer: 3,
+  explanation: {
+    en: "Any sum with NaN is NaN, but `np.nansum` skips it: 183.0. NaN is never equal to anything (even NaN), so `d == np.nan` counts 0; use `np.isnan`, which leaves 2 real values.",
+    ar: "أي مجموع فيه NaN يكون NaN، لكن `np.nansum` تتجاهله: 183.0. وNaN لا يساوي أي شيء (حتى NaN)، فـ `d == np.nan` تعد 0؛ والصحيح `np.isnan` ويتبقى قيمتان حقيقيتان."
+  } },
+{ id: "py-372", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q18", lesson: "L8",
+  text: "Doubling one million numbers takes far less time with a NumPy array than with a list comprehension over a list. What is the main reason?",
+  options: ["The array keeps a separate pointer to every number, so each one can be found directly", "Its numbers share one type and sit side by side in memory, run over by one C loop", "NumPy splits the Python loop across all CPU cores without being told to", "The array compresses its numbers, so there is less data to read and process"],
+  answer: 1,
+  explanation: {
+    en: "An array stores numbers of one type packed side by side in memory, so NumPy runs one fast C loop over them. A list holds pointers to separate Python objects, handled one by one.",
+    ar: "المصفوفة تخزن أرقامًا من نوع واحد متجاورة في الذاكرة، فتنفذ NumPy حلقة C سريعة واحدة عليها. أما القائمة فتحمل مؤشرات لكائنات بايثون منفصلة تُعالج واحدًا واحدًا."
+  } },
+{ id: "py-373", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q21", lesson: "L8",
+  text: "Which data is a better fit for a Python list than for a NumPy array?",
+  options: ["One million sensor readings that all need rescaling", "A table of exam marks to be averaged per subject", "A 1000 by 1000 grid of pixel brightness values", "A record holding a name, an email address and an age"],
+  answer: 3,
+  explanation: {
+    en: "NumPy arrays are for large amounts of same-type numbers. A record of a name, an email and an age mixes types and has no maths to vectorize — a list (or dict) fits better.",
+    ar: "مصفوفات NumPy مناسبة للكميات الكبيرة من الأرقام من نفس النوع. أما سجل فيه اسم وبريد وعمر فيخلط الأنواع ولا يحتاج حسابات — فالقائمة (أو القاموس) أنسب."
+  } },
+{ id: "py-374", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q25", lesson: "L8",
+  text: "A model stores 10 million weights as floats. When the extra precision is not needed, why does the lecture suggest `float32` over `float64`?",
+  options: ["It can hold larger numbers than `float64` without overflow", "It stores decimals exactly, so no rounding errors occur", "It uses half the memory and is the standard type on GPUs", "It allows the array to grow with `append` later on"],
+  answer: 2,
+  explanation: {
+    en: "`float32` uses 4 bytes instead of 8 — half the memory — and is the usual type for GPU computation. It is less precise and has a smaller range than `float64`.",
+    ar: "`float32` تستخدم 4 بايت بدل 8 — نصف الذاكرة — وهي النوع المعتاد في حسابات GPU، لكنها أقل دقة ومداها أصغر من `float64`."
+  } },
+{ id: "py-375", src: "Lecture 8 – NumPy and Vectorized Computing assessment Q26", lesson: "L8",
+  text: "What does this print?",
+  code: "import numpy as np\ns = np.array([88, 61, 95, 73])\nprint(s.max(), s.argmax(), (s >= 70).sum())",
+  options: ["`2 95 3`", "`95 2 256`", "`95 2 3`", "`95 3 3`"],
+  answer: 2,
+  explanation: {
+    en: "`max()` is 95, `argmax()` is its index 2, and `(s >= 70).sum()` counts the True values (88, 95, 73): 3.",
+    ar: "`max()` تساوي 95، و`argmax()` فهرسها 2، و`(s >= 70).sum()` تعد قيم True (88 و95 و73): 3."
+  } }
   ]
 };
