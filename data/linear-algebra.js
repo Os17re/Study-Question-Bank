@@ -5,6 +5,7 @@
  *   id          unique, never reuse (progress & bookmarks are stored by id)
  *   src         where the question came from
  *   lesson      lesson id from the "lessons" list below (e.g. "2.1")
+ *   isCompilation  (optional) true = shows under the تجميعات filter (compilation question)
  *   text        question text. Supports `inline code`, **bold**, $math$
  *   code        (optional) code block shown under the question; indentation is kept
  *   options     answer choices, in the original order
@@ -113,7 +114,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$c(1,2) = (c, 2c)$. Matching entries: $c = 3$ from the first, but then $2c = 6 \\ne 5$. The two equations contradict each other, so **no** scalar works — $(3,5)$ is not on the line spanned by $(1,2)$.",
     ar: "$c(1,2) = (c, 2c)$. بالمقارنة: من المكوّن الأول $c = 3$، لكن حينها $2c = 6 \\ne 5$. المعادلتان متناقضتان، فلا يوجد أي عدد يحقق ذلك — النقطة $(3,5)$ ليست على الخط الذي يولّده $(1,2)$."
   } },
-{ id: "la-130", src: "Old exams (KAUST test bank) p.10", lesson: "1.1",
+{ id: "la-130", src: "Old exams (KAUST test bank) p.10", lesson: "1.1", isCompilation: true,
   text: "We write $\\begin{bmatrix} 4 \\\\ 2 \\end{bmatrix}$ as a linear combination of $\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$ and $\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}$. The coefficients of the linear combination are:",
   options: ["$2$ and $3$", "$-1$ and $1$", "$6$ and $-2$", "$3$ and $0$", "none of the answers"],
   answer: 2,
@@ -121,7 +122,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Solve $c_1(1,1) + c_2(1,2) = (4,2)$:\n1. $c_1 + c_2 = 4$\n2. $c_1 + 2c_2 = 2$\n3. Subtract: $c_2 = -2$, so $c_1 = 6$.\nCheck: $6(1,1) - 2(1,2) = (4, 2)$ ✓",
     ar: "نحل $c_1(1,1) + c_2(1,2) = (4,2)$:\n1. $c_1 + c_2 = 4$\n2. $c_1 + 2c_2 = 2$\n3. بالطرح: $c_2 = -2$ ثم $c_1 = 6$.\nتحقق: $6(1,1) - 2(1,2) = (4, 2)$ ✓"
   } },
-{ id: "la-131", src: "SEVENTEEN test bank (LA) Q1", lesson: "1.1",
+{ id: "la-131", src: "SEVENTEEN test bank (LA) Q1", lesson: "1.1", isCompilation: true,
   text: "Given $\\mathbf{u} = (2, -1, 4)$ and $\\mathbf{v} = (1, 3, -2)$, what is $2\\mathbf{u} - \\mathbf{v}$?",
   options: ["$(3, -5, 10)$", "$(3, 1, 6)$", "$(5, 1, 6)$", "$(3, -5, 6)$"],
   answer: 0,
@@ -130,7 +131,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     ar: "1. $2\\mathbf{u} = (4, -2, 8)$\n2. $2\\mathbf{u} - \\mathbf{v} = (4-1,\\; -2-3,\\; 8-(-2)) = (3, -5, 10)$\nالمكوّن الثالث $8 + 2 = 10$ (طرح $-2$ يعني إضافة 2)."
   },
   flag: "The source answer key says (d) $(3,-5,6)$, but the calculation gives $(3,-5,10)$, option (a). Please double-check with your instructor." },
-{ id: "la-132", src: "SEVENTEEN test bank (LA) Q2", lesson: "1.1",
+{ id: "la-132", src: "SEVENTEEN test bank (LA) Q2", lesson: "1.1", isCompilation: true,
   text: "Which of the following represents a linear combination of $\\mathbf{u} = (1, 0, 1)$ and $\\mathbf{v} = (0, 1, 2)$?",
   options: ["$\\mathbf{w} = (3, 1, 5)$", "$\\mathbf{w} = (3, 1, 4)$", "$\\mathbf{w} = (1, 1, 1)$", "$\\mathbf{w} = (2, 2, 3)$"],
   answer: 0,
@@ -138,7 +139,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$a\\mathbf{u} + b\\mathbf{v} = (a,\\; b,\\; a + 2b)$. The first two entries fix $a$ and $b$; the third must equal $a + 2b$.\n- $(3,1,5)$: $3 + 2(1) = 5$ ✓\n- $(3,1,4)$: needs 5 ✗; $(1,1,1)$: needs 3 ✗; $(2,2,3)$: needs 6 ✗",
     ar: "$a\\mathbf{u} + b\\mathbf{v} = (a,\\; b,\\; a + 2b)$. المكوّنان الأول والثاني يحددان $a$ و$b$، والثالث يجب أن يساوي $a + 2b$.\n- $(3,1,5)$: ‏$3 + 2 = 5$ ✓\n- البقية: $(3,1,4)$ تحتاج 5، و$(1,1,1)$ تحتاج 3، و$(2,2,3)$ تحتاج 6 ✗"
   } },
-{ id: "la-133", src: "SEVENTEEN test bank (LA) Q3", lesson: "1.1",
+{ id: "la-133", src: "SEVENTEEN test bank (LA) Q3", lesson: "1.1", isCompilation: true,
   text: "Let $\\mathbf{u}$ and $\\mathbf{v}$ be two nonzero vectors in $\\mathbb{R}^3$ that do not lie on the same line through the origin. What does $\\text{span}(\\mathbf{u}, \\mathbf{v})$ represent geometrically?",
   options: ["All of $\\mathbb{R}^3$", "A line passing through the origin", "A plane passing through the origin", "A line segment connecting the tips of $\\mathbf{u}$ and $\\mathbf{v}$"],
   answer: 2,
@@ -258,7 +259,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{v} - \\mathbf{u} = (-1)(\\mathbf{u} - \\mathbf{v})$, and $\\|c\\mathbf{x}\\| = |c|\\,\\|\\mathbf{x}\\|$, so $\\|\\mathbf{v} - \\mathbf{u}\\| = |-1|\\,\\|\\mathbf{u} - \\mathbf{v}\\| = \\|\\mathbf{u} - \\mathbf{v}\\|$. Distance is symmetric and never negative.",
     ar: "$\\mathbf{v} - \\mathbf{u} = (-1)(\\mathbf{u} - \\mathbf{v})$، و$\\|c\\mathbf{x}\\| = |c|\\,\\|\\mathbf{x}\\|$، إذن $\\|\\mathbf{v} - \\mathbf{u}\\| = \\|\\mathbf{u} - \\mathbf{v}\\|$. المسافة متماثلة ولا تكون سالبة أبدًا."
   } },
-{ id: "la-015", src: "p30", lesson: "1.2",
+{ id: "la-015", src: "p30", lesson: "1.2", isCompilation: true,
   text: "For $\\mathbf{u} = \\begin{bmatrix} -1 \\\\ 4 \\\\ 2 \\end{bmatrix}$ and $\\mathbf{v} = \\begin{bmatrix} 3 \\\\ 1 \\\\ -2 \\end{bmatrix}$, what is $\\mathbf{u}^{\\mathsf T}\\mathbf{v}$?",
   options: ["$\\begin{bmatrix} -3 & 4 & -4 \\end{bmatrix}$", "$-3$", "$3$", "$11$"],
   answer: 1,
@@ -282,7 +283,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "One side of a triangle is never longer than the other two together: $\\|\\mathbf{u} + \\mathbf{v}\\| \\le \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$. Equality holds only when the vectors point the same way. Example against the product form: $\\mathbf{u} = \\mathbf{v} = (0.1, 0)$ gives $0.2 \\not\\le 0.01$.",
     ar: "ضلع المثلث لا يكون أطول من مجموع الضلعين الآخرين: $\\|\\mathbf{u} + \\mathbf{v}\\| \\le \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$. والمساواة فقط عندما يكون المتجهان في نفس الاتجاه. مثال ينفي صيغة الضرب: $\\mathbf{u} = \\mathbf{v} = (0.1, 0)$ يعطي $0.2 \\not\\le 0.01$."
   } },
-{ id: "la-018", src: "p33", lesson: "1.2",
+{ id: "la-018", src: "p33", lesson: "1.2", isCompilation: true,
   text: "What is $\\|\\mathbf{u}\\|$ for $\\mathbf{u} = (1, -2, 2)$?",
   options: ["$\\sqrt{5}$", "$9$", "$3$", "$1$"],
   answer: 2,
@@ -378,7 +379,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\|c\\mathbf{u}\\| = |c|\\,\\|\\mathbf{u}\\| = 3|c| = 6 \\Rightarrow |c| = 2 \\Rightarrow c = 2$ or $c = -2$. A negative scale flips direction but keeps the length.",
     ar: "$\\|c\\mathbf{u}\\| = |c|\\,\\|\\mathbf{u}\\| = 3|c| = 6 \\Rightarrow |c| = 2 \\Rightarrow c = 2$ أو $c = -2$. الضرب في عدد سالب يعكس الاتجاه لكنه يحافظ على الطول."
   } },
-{ id: "la-134", src: "Old exams (KAUST test bank) p.15", lesson: "1.2",
+{ id: "la-134", src: "Old exams (KAUST test bank) p.15", lesson: "1.2", isCompilation: true,
   text: "The value of $\\lambda$ for which $\\mathbf{u} = \\begin{bmatrix} 3 \\\\ -2 \\\\ 1 \\end{bmatrix}$ and $\\mathbf{v} = \\begin{bmatrix} 4 \\\\ 3 \\\\ -\\lambda \\end{bmatrix}$ are orthogonal (perpendicular) is:",
   options: ["$12$", "$-6$", "$6$", "$-12$", "none of the answers"],
   answer: 2,
@@ -386,7 +387,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Orthogonal ⇔ $\\mathbf{u}\\cdot\\mathbf{v} = 0$:\n$$3(4) + (-2)(3) + 1(-\\lambda) = 12 - 6 - \\lambda = 6 - \\lambda = 0 \\Rightarrow \\lambda = 6$$",
     ar: "التعامد ⇔ $\\mathbf{u}\\cdot\\mathbf{v} = 0$:\n$$12 - 6 - \\lambda = 0 \\Rightarrow \\lambda = 6$$"
   } },
-{ id: "la-135", src: "Old exams (KAUST test bank) p.39 Q2", lesson: "1.2",
+{ id: "la-135", src: "Old exams (KAUST test bank) p.39 Q2", lesson: "1.2", isCompilation: true,
   text: "The expression $\\|\\mathbf{u} + \\mathbf{v}\\|^2 + \\|\\mathbf{u} - \\mathbf{v}\\|^2 =$",
   options: ["$2\\|\\mathbf{u}\\|^2 - 2\\|\\mathbf{v}\\|^2$", "$2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2$", "$2\\|\\mathbf{u}\\|^2 - 4\\|\\mathbf{u}\\|\\|\\mathbf{v}\\| + 2\\|\\mathbf{v}\\|^2$", "$2\\|\\mathbf{u}\\|^2 + 4\\|\\mathbf{u}\\|\\|\\mathbf{v}\\| + 2\\|\\mathbf{v}\\|^2$", "none of the answers"],
   answer: 1,
@@ -394,7 +395,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Expand with $\\|\\mathbf{x}\\|^2 = \\mathbf{x}\\cdot\\mathbf{x}$:\n1. $\\|\\mathbf{u}+\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 + 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2$\n2. $\\|\\mathbf{u}-\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 - 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2$\n3. Add: the $\\pm 2\\,\\mathbf{u}\\cdot\\mathbf{v}$ terms cancel → $2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2$ (the parallelogram law).",
     ar: "نفك باستخدام $\\|\\mathbf{x}\\|^2 = \\mathbf{x}\\cdot\\mathbf{x}$:\n1. $\\|\\mathbf{u}+\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 + 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2$\n2. $\\|\\mathbf{u}-\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 - 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2$\n3. بالجمع تختفي الحدود $\\pm 2\\,\\mathbf{u}\\cdot\\mathbf{v}$ ← $2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2$ (قانون متوازي الأضلاع)."
   } },
-{ id: "la-136", src: "Old exams (KAUST test bank) p.40 Q4", lesson: "1.2",
+{ id: "la-136", src: "Old exams (KAUST test bank) p.40 Q4", lesson: "1.2", isCompilation: true,
   text: "Let $\\mathbf{u} = \\begin{bmatrix} -3 \\\\ 1 \\end{bmatrix}$ and $\\mathbf{v} = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}$, then the triangle inequality is:",
   options: ["$\\sqrt2 \\le 2\\sqrt{10}$", "$2\\sqrt2 \\le \\sqrt{10}$", "$1 \\le \\sqrt5$", "$\\sqrt2 \\le \\sqrt5$", "none of the answers"],
   answer: 2,
@@ -411,7 +412,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{v}\\cdot\\mathbf{u} = 1(2) + (-1)(2) + 3(0) = 0$, so $\\cos\\theta = 0$ and $\\theta = \\pi/2$ ($90^\\circ$): the vectors are orthogonal.",
     ar: "$\\mathbf{v}\\cdot\\mathbf{u} = 2 - 2 + 0 = 0$، إذن $\\cos\\theta = 0$ و$\\theta = \\pi/2$ ($90^\\circ$): المتجهان متعامدان."
   } },
-{ id: "la-138", src: "SEVENTEEN test bank (LA) Q5", lesson: "1.2",
+{ id: "la-138", src: "SEVENTEEN test bank (LA) Q5", lesson: "1.2", isCompilation: true,
   text: "If a vector $\\mathbf{u}$ has $\\|\\mathbf{u}\\| = 4$, what is the value of $\\|-3\\mathbf{u}\\|$?",
   options: ["$-12$", "$12$", "$36$", "$4$"],
   answer: 1,
@@ -419,7 +420,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\|c\\mathbf{u}\\| = |c|\\,\\|\\mathbf{u}\\| = |-3| \\cdot 4 = 12$. A norm is never negative; the minus sign only reverses the direction.",
     ar: "$\\|c\\mathbf{u}\\| = |c|\\,\\|\\mathbf{u}\\| = 3 \\cdot 4 = 12$. الطول لا يكون سالبًا، والإشارة السالبة تعكس الاتجاه فقط."
   } },
-{ id: "la-139", src: "SEVENTEEN test bank (LA) Q6", lesson: "1.2",
+{ id: "la-139", src: "SEVENTEEN test bank (LA) Q6", lesson: "1.2", isCompilation: true,
   text: "What is the normalized unit vector $\\hat{\\mathbf{x}} = \\mathbf{x} / \\|\\mathbf{x}\\|$ for $\\mathbf{x} = (3, 4)$?",
   options: ["$(0.6, 0.8)$", "$(3/7, 4/7)$", "$(0.3, 0.4)$", "$(5/3, 5/4)$"],
   answer: 0,
@@ -427,7 +428,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\|\\mathbf{x}\\| = \\sqrt{9 + 16} = 5$, so $\\hat{\\mathbf{x}} = (3/5, 4/5) = (0.6, 0.8)$. Check: $0.36 + 0.64 = 1$ ✓. Dividing by $3 + 4 = 7$ is wrong — that is not the norm.",
     ar: "$\\|\\mathbf{x}\\| = \\sqrt{9 + 16} = 5$، إذن $\\hat{\\mathbf{x}} = (0.6, 0.8)$. تحقق: $0.36 + 0.64 = 1$ ✓. القسمة على $3 + 4 = 7$ خطأ لأنها ليست الطول."
   } },
-{ id: "la-140", src: "SEVENTEEN test bank (LA) Q7", lesson: "1.2",
+{ id: "la-140", src: "SEVENTEEN test bank (LA) Q7", lesson: "1.2", isCompilation: true,
   text: "What is the Euclidean distance $\\|\\mathbf{u} - \\mathbf{v}\\|$ between $\\mathbf{u} = (2, -1, 3)$ and $\\mathbf{v} = (0, 1, 2)$?",
   options: ["$\\sqrt{29}$", "$9$", "$3$", "$5$"],
   answer: 2,
@@ -435,7 +436,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $\\mathbf{u} - \\mathbf{v} = (2, -2, 1)$\n2. $\\|\\mathbf{u}-\\mathbf{v}\\| = \\sqrt{4 + 4 + 1} = \\sqrt9 = 3$",
     ar: "1. $\\mathbf{u} - \\mathbf{v} = (2, -2, 1)$\n2. $\\|\\mathbf{u}-\\mathbf{v}\\| = \\sqrt{4 + 4 + 1} = 3$"
   } },
-{ id: "la-141", src: "SEVENTEEN test bank (LA) Q9", lesson: "1.2",
+{ id: "la-141", src: "SEVENTEEN test bank (LA) Q9", lesson: "1.2", isCompilation: true,
   text: "Two vectors $\\mathbf{u}$ and $\\mathbf{v}$ are orthogonal (perpendicular) if and only if:",
   options: ["$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = 1$", "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = -1$", "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = 0$", "$\\|\\mathbf{u} - \\mathbf{v}\\| = 0$"],
   answer: 2,
@@ -443,7 +444,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta$, and $\\cos 90^\\circ = 0$. So perpendicular ⇔ dot product $= 0$. $\\|\\mathbf{u}-\\mathbf{v}\\| = 0$ means the vectors are equal.",
     ar: "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta$ و$\\cos 90^\\circ = 0$، إذن التعامد ⇔ الضرب النقطي $= 0$. أما $\\|\\mathbf{u}-\\mathbf{v}\\| = 0$ فيعني أن المتجهين متساويان."
   } },
-{ id: "la-142", src: "SEVENTEEN test bank (LA) Q10", lesson: "1.2",
+{ id: "la-142", src: "SEVENTEEN test bank (LA) Q10", lesson: "1.2", isCompilation: true,
   text: "Vectors $\\mathbf{u}$ and $\\mathbf{v}$ have $\\|\\mathbf{u}\\| = 2$, $\\|\\mathbf{v}\\| = 3$, and the angle between them is $120^\\circ$ ($\\cos 120^\\circ = -0.5$). What is $\\mathbf{u}^{\\mathsf T}\\mathbf{v}$?",
   options: ["$3$", "$-3$", "$6$", "$-6$"],
   answer: 1,
@@ -451,7 +452,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta = 2 \\cdot 3 \\cdot (-0.5) = -3$. An obtuse angle always gives a negative dot product.",
     ar: "$\\mathbf{u}^{\\mathsf T}\\mathbf{v} = 2 \\cdot 3 \\cdot (-0.5) = -3$. الزاوية المنفرجة تعطي دائمًا ضربًا نقطيًا سالبًا."
   } },
-{ id: "la-143", src: "SEVENTEEN test bank (LA) Q11", lesson: "1.2",
+{ id: "la-143", src: "SEVENTEEN test bank (LA) Q11", lesson: "1.2", isCompilation: true,
   text: "What is the cosine similarity between $\\mathbf{q} = (1, 1)$ and $\\mathbf{a} = (2, 0)$?",
   options: ["$1$", "$1/2$", "$1/\\sqrt2$", "$0$"],
   answer: 2,
@@ -459,7 +460,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\dfrac{\\mathbf{q}\\cdot\\mathbf{a}}{\\|\\mathbf{q}\\|\\|\\mathbf{a}\\|} = \\dfrac{2}{\\sqrt2 \\cdot 2} = \\dfrac{1}{\\sqrt2} \\approx 0.71$ (an angle of $45^\\circ$).",
     ar: "$\\dfrac{\\mathbf{q}\\cdot\\mathbf{a}}{\\|\\mathbf{q}\\|\\|\\mathbf{a}\\|} = \\dfrac{2}{\\sqrt2 \\cdot 2} = \\dfrac{1}{\\sqrt2}$ (زاوية $45^\\circ$)."
   } },
-{ id: "la-144", src: "SEVENTEEN test bank (LA) Q12", lesson: "1.2",
+{ id: "la-144", src: "SEVENTEEN test bank (LA) Q12", lesson: "1.2", isCompilation: true,
   text: "A query vector is $\\mathbf{q} = (1, 2)$. Which candidate vector has the highest cosine similarity with $\\mathbf{q}$?",
   options: ["$(2, 4)$", "$(6, 3)$", "$(1, 3)$", "$(-2, -4)$"],
   answer: 0,
@@ -467,7 +468,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$(2, 4) = 2\\mathbf{q}$ points in exactly the same direction, so its cosine similarity is $1$, the maximum. Others: $(1,3) \\approx 0.99$, $(6,3) = 0.8$, $(-2,-4) = -1$ (opposite).",
     ar: "$(2, 4) = 2\\mathbf{q}$ في نفس الاتجاه تمامًا، فتشابهه الجيبي $1$ وهو الأعلى. البقية: $(1,3) \\approx 0.99$ و$(6,3) = 0.8$ و$(-2,-4) = -1$ (معاكس)."
   } },
-{ id: "la-145", src: "SEVENTEEN test bank (LA) Q13", lesson: "1.2",
+{ id: "la-145", src: "SEVENTEEN test bank (LA) Q13", lesson: "1.2", isCompilation: true,
   text: "Which statement accurately contrasts Euclidean distance and cosine similarity?",
   options: ["Both measure distance, only on different numerical scales", "Euclidean distance compares locations (magnitudes); cosine similarity compares directions", "Cosine similarity is always 1 when the Euclidean distance is small", "Euclidean distance compares directions; cosine similarity compares locations"],
   answer: 1,
@@ -475,7 +476,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Distance $\\|\\mathbf{u}-\\mathbf{v}\\|$ depends on where the vectors end (length matters). Cosine similarity uses only the angle, so $\\mathbf{x}$ and $10\\mathbf{x}$ have similarity 1 even though they are far apart.",
     ar: "المسافة $\\|\\mathbf{u}-\\mathbf{v}\\|$ تعتمد على موقع نهاية المتجهين (الطول مهم). أما التشابه الجيبي فيعتمد على الزاوية فقط، لذا $\\mathbf{x}$ و$10\\mathbf{x}$ تشابههما 1 رغم بعدهما."
   } },
-{ id: "la-146", src: "SEVENTEEN test bank (LA) Q14", lesson: "1.2",
+{ id: "la-146", src: "SEVENTEEN test bank (LA) Q14", lesson: "1.2", isCompilation: true,
   text: "A house price model (in thousands of SAR) uses $\\hat{y} = \\mathbf{w}^{\\mathsf T}\\mathbf{x} + b$, where $\\mathbf{x} = (\\text{area in m}^2, \\text{bedrooms})$, weights $\\mathbf{w} = (2, 10)$, and bias $b = 50$. What is the predicted price for $\\mathbf{x} = (120, 3)$?",
   options: ["$270$", "$290$", "$320$", "$340$"],
   answer: 2,
@@ -483,7 +484,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 2(120) + 10(3) + 50 = 240 + 30 + 50 = 320$ (thousand SAR).",
     ar: "$\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 240 + 30 + 50 = 320$ (ألف ريال)."
   } },
-{ id: "la-147", src: "Collections questions Q114", lesson: "1.2",
+{ id: "la-147", src: "Collections questions Q114", lesson: "1.2", isCompilation: true,
   text: "What is the geometric interpretation of the dot product of two vectors being zero?",
   options: ["They are parallel", "They are perpendicular (orthogonal)", "They are equal", "They are opposite"],
   answer: 1,
@@ -555,6 +556,14 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\|\\mathbf{u}\\| = \\sqrt{u_1^2 + \\dots + u_n^2}$ is a sum of squares, so it is never negative, and it is 0 only if every entry is 0. E.g. $(1, -1)$ sums to 0 but has norm $\\sqrt2$.",
     ar: "$\\|\\mathbf{u}\\| = \\sqrt{u_1^2 + \\dots + u_n^2}$ مجموع مربعات فلا يكون سالبًا، ويساوي 0 فقط إذا كانت كل العناصر أصفارًا. مثلًا $(1, -1)$ مجموعه 0 لكن طوله $\\sqrt2$."
   } },
+{ id: "la-456", src: "KA AI Mock Placement Exam Q54", lesson: "1.2", isCompilation: true,
+  text: "For a perceptron with sigmoid activation, if the input is $\\mathbf{x} = [1, 2]$, weights are $\\mathbf{w} = [0.5, -0.3]$, and bias is $b = 0.1$, what is the output before activation?",
+  options: ["0.0", "0.5", "1.0", "1.5"],
+  answer: 0,
+  explanation: {
+    en: "Before activation the output is $\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 0.5(1) - 0.3(2) + 0.1 = 0.5 - 0.6 + 0.1 = 0$.",
+    ar: "قبل دالة التفعيل يكون الناتج $\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 0.5 - 0.6 + 0.1 = 0$."
+  } },
 { id: "la-030", src: "p46", lesson: "2.1",
   text: "A matrix has 24 entries arranged in 6 columns. What is its size?",
   options: ["$24 \\times 6$", "$6 \\times 4$", "$18 \\times 6$", "$4 \\times 6$"],
@@ -619,7 +628,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $2\\mathbf{X} = \\mathbf{B} - \\mathbf{A} = \\begin{bmatrix} 5-1 & -1-3 \\\\ 4+2 & 6-0 \\end{bmatrix} = \\begin{bmatrix} 4 & -4 \\\\ 6 & 6 \\end{bmatrix}$\n2. $\\mathbf{X} = \\tfrac12 \\begin{bmatrix} 4 & -4 \\\\ 6 & 6 \\end{bmatrix} = \\begin{bmatrix} 2 & -2 \\\\ 3 & 3 \\end{bmatrix}$",
     ar: "1. $2\\mathbf{X} = \\mathbf{B} - \\mathbf{A} = \\begin{bmatrix} 4 & -4 \\\\ 6 & 6 \\end{bmatrix}$\n2. نقسم على 2: $\\mathbf{X} = \\begin{bmatrix} 2 & -2 \\\\ 3 & 3 \\end{bmatrix}$"
   } },
-{ id: "la-038", src: "p55", lesson: "2.1",
+{ id: "la-038", src: "p55", lesson: "2.1", isCompilation: true,
   text: "A matrix $\\mathbf{A}$ is symmetric when:",
   options: ["$\\mathbf{A}$ is square", "$\\mathbf{A}^{\\mathsf T}$ has the same size as $\\mathbf{A}$", "the first row of $\\mathbf{A}$ equals its first column", "$\\mathbf{A}^{\\mathsf T} = \\mathbf{A}$"],
   answer: 3,
@@ -635,7 +644,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "The main diagonal is $a_{11}, a_{22}, a_{33}$ (top-left to bottom-right): $4, -2, 6$. $(1,-2,3)$ is the anti-diagonal, $(4,7,1)$ the first row, $(4,0,3)$ the first column.",
     ar: "القطر الرئيسي هو $a_{11}, a_{22}, a_{33}$ (من أعلى اليسار إلى أسفل اليمين): $4, -2, 6$. أما $(1,-2,3)$ فهو القطر المعاكس، و$(4,7,1)$ الصف الأول، و$(4,0,3)$ العمود الأول."
   } },
-{ id: "la-148", src: "SEVENTEEN test bank (LA) Q15", lesson: "2.1",
+{ id: "la-148", src: "SEVENTEEN test bank (LA) Q15", lesson: "2.1", isCompilation: true,
   text: "A grayscale image is 480 pixels high and 640 pixels wide, stored with one entry per pixel (each row of the matrix is a row of pixels). What is the size of this matrix?",
   options: ["$640 \\times 480$", "$480 \\times 640$", "$1120 \\times 1$", "$480 \\times 480$"],
   answer: 1,
@@ -643,7 +652,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Size is rows × columns. Each row is a row of pixels, so there are 480 rows (the height), each with 640 entries (the width): $480 \\times 640$.",
     ar: "الحجم = صفوف × أعمدة. كل صف هو صف بكسلات، فعدد الصفوف 480 (الارتفاع) وكل صف فيه 640 عنصرًا (العرض): $480 \\times 640$."
   } },
-{ id: "la-149", src: "SEVENTEEN test bank (LA) Q16", lesson: "2.1",
+{ id: "la-149", src: "SEVENTEEN test bank (LA) Q16", lesson: "2.1", isCompilation: true,
   text: "Given $\\mathbf{A} = \\begin{bmatrix} 1.5 & -1 & 0 & 4 \\\\ 2 & 0.5 & 3.2 & -3 \\\\ -2 & 6 & 1 & 2.2 \\end{bmatrix}$, what is the entry $a_{24}$?",
   options: ["$6$", "$-3$", "$3.2$", "$2.2$"],
   answer: 1,
@@ -651,7 +660,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$a_{24}$ = row 2, column 4. Row 2 is $(2,\\; 0.5,\\; 3.2,\\; -3)$, and its 4th entry is $-3$. ($6$ is $a_{32}$.)",
     ar: "$a_{24}$ = الصف 2 والعمود 4. الصف 2 هو $(2,\\; 0.5,\\; 3.2,\\; -3)$ وعنصره الرابع $-3$. (العدد $6$ هو $a_{32}$.)"
   } },
-{ id: "la-150", src: "SEVENTEEN test bank (LA) Q17", lesson: "2.1",
+{ id: "la-150", src: "SEVENTEEN test bank (LA) Q17", lesson: "2.1", isCompilation: true,
   text: "In a $4 \\times 4$ lower triangular matrix, how many entries above the main diagonal are required to be 0?",
   options: ["$4$", "$6$", "$10$", "$12$"],
   answer: 1,
@@ -659,7 +668,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Entries above the diagonal have $i < j$: row 1 has 3, row 2 has 2, row 3 has 1, row 4 has 0. Total $3 + 2 + 1 = 6$ (= $(16 - 4)/2$).",
     ar: "العناصر فوق القطر تحقق $i < j$: الصف 1 فيه 3، والصف 2 فيه 2، والصف 3 فيه 1. المجموع $3 + 2 + 1 = 6$."
   } },
-{ id: "la-151", src: "SEVENTEEN test bank (LA) Q18", lesson: "2.1",
+{ id: "la-151", src: "SEVENTEEN test bank (LA) Q18", lesson: "2.1", isCompilation: true,
   text: "How many entries in a $50 \\times 50$ identity matrix $\\mathbf{I}_{50}$ are equal to 0?",
   options: ["$50$", "$2500$", "$2450$", "$1225$"],
   answer: 2,
@@ -667,7 +676,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "There are $50 \\times 50 = 2500$ entries. Only the 50 diagonal entries are 1, so $2500 - 50 = 2450$ are 0.",
     ar: "عدد العناصر $2500$، منها 50 فقط على القطر قيمتها 1، إذن $2500 - 50 = 2450$ صفرًا."
   } },
-{ id: "la-152", src: "SEVENTEEN test bank (LA) Q19", lesson: "2.1",
+{ id: "la-152", src: "SEVENTEEN test bank (LA) Q19", lesson: "2.1", isCompilation: true,
   text: "Let $\\mathbf{A} = \\begin{bmatrix} 3 & 1 \\\\ 4 & 2 \\end{bmatrix}$ and $\\mathbf{I}$ be the $2 \\times 2$ identity matrix. What is $\\mathbf{A} - 3\\mathbf{I}$?",
   options: ["$\\begin{bmatrix} 0 & 1 \\\\ 4 & -1 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & -2 \\\\ 1 & -1 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 1 \\\\ 4 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & 0 \\\\ 0 & -1 \\end{bmatrix}$"],
   answer: 0,
@@ -675,7 +684,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$3\\mathbf{I}$ has 3 only on the diagonal, so subtract 3 from the diagonal entries only:\n$$\\begin{bmatrix} 3-3 & 1 \\\\ 4 & 2-3 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ 4 & -1 \\end{bmatrix}$$",
     ar: "$3\\mathbf{I}$ فيها 3 على القطر فقط، لذا نطرح 3 من عناصر القطر فقط:\n$$\\begin{bmatrix} 0 & 1 \\\\ 4 & -1 \\end{bmatrix}$$"
   } },
-{ id: "la-153", src: "SEVENTEEN test bank (LA) Q20", lesson: "2.1",
+{ id: "la-153", src: "SEVENTEEN test bank (LA) Q20", lesson: "2.1", isCompilation: true,
   text: "If $\\mathbf{A}$ is a $4 \\times 3$ matrix with $a_{32} = 7$, which statement about its transpose $\\mathbf{A}^{\\mathsf T}$ is true?",
   options: ["$\\mathbf{A}^{\\mathsf T}$ is $4 \\times 3$ and its $(2, 3)$ entry is 7", "$\\mathbf{A}^{\\mathsf T}$ is $3 \\times 4$ and its $(3, 2)$ entry is 7", "$\\mathbf{A}^{\\mathsf T}$ is $3 \\times 4$ and its $(2, 3)$ entry is 7", "$\\mathbf{A}^{\\mathsf T}$ is $4 \\times 3$ and its $(3, 2)$ entry is 7"],
   answer: 2,
@@ -683,7 +692,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Transposing swaps rows and columns: the size becomes $3 \\times 4$, and entry $(i, j)$ moves to $(j, i)$. So $a_{32} = 7$ becomes the $(2, 3)$ entry of $\\mathbf{A}^{\\mathsf T}$.",
     ar: "المنقول يبدّل الصفوف بالأعمدة: الحجم يصبح $3 \\times 4$، والعنصر $(i, j)$ ينتقل إلى $(j, i)$. إذن $a_{32} = 7$ يصبح العنصر $(2, 3)$ في $\\mathbf{A}^{\\mathsf T}$."
   } },
-{ id: "la-154", src: "Collections questions Q67", lesson: "2.1",
+{ id: "la-154", src: "Collections questions Q67", lesson: "2.1", isCompilation: true,
   text: "What is the Transpose of a matrix?",
   options: ["Swapping rows and columns", "Multiplying by -1", "Finding the inverse", "Rotating 90 degrees"],
   answer: 0,
@@ -691,7 +700,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{A}^{\\mathsf T}$ turns each row into a column: $(\\mathbf{A}^{\\mathsf T})_{ij} = a_{ji}$. It is not a rotation (a rotation would also reverse the order).",
     ar: "$\\mathbf{A}^{\\mathsf T}$ يحوّل كل صف إلى عمود: $(\\mathbf{A}^{\\mathsf T})_{ij} = a_{ji}$. وهو ليس دورانًا (الدوران يعكس الترتيب أيضًا)."
   } },
-{ id: "la-155", src: "Collections questions Q89", lesson: "2.1",
+{ id: "la-155", src: "Collections questions Q89", lesson: "2.1", isCompilation: true,
   text: "The identity matrix has:",
   options: ["1s everywhere", "1s on the diagonal, 0s elsewhere", "0s on the diagonal, 1s elsewhere", "Random numbers"],
   answer: 1,
@@ -699,7 +708,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{I}$ is square with 1s on the main diagonal and 0s elsewhere, so $\\mathbf{A}\\mathbf{I} = \\mathbf{I}\\mathbf{A} = \\mathbf{A}$.",
     ar: "$\\mathbf{I}$ مصفوفة مربعة فيها 1 على القطر الرئيسي و0 في الباقي، لذلك $\\mathbf{A}\\mathbf{I} = \\mathbf{I}\\mathbf{A} = \\mathbf{A}$."
   } },
-{ id: "la-156", src: "Collections questions Q98", lesson: "2.1",
+{ id: "la-156", src: "Collections questions Q98", lesson: "2.1", isCompilation: true,
   text: "If $\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$, what is $2\\mathbf{A}$?",
   options: ["Adds 2 to all elements", "Multiplies every element by 2", "Squares the matrix", "Adds a row of 2s"],
   answer: 1,
@@ -707,7 +716,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Scalar multiplication multiplies each entry: $2\\mathbf{A} = \\begin{bmatrix} 2 & 4 \\\\ 6 & 8 \\end{bmatrix}$. Squaring would be $\\mathbf{A}\\mathbf{A}$.",
     ar: "الضرب في عدد يضرب كل عنصر: $2\\mathbf{A} = \\begin{bmatrix} 2 & 4 \\\\ 6 & 8 \\end{bmatrix}$. أما التربيع فهو $\\mathbf{A}\\mathbf{A}$."
   } },
-{ id: "la-157", src: "Collections questions Q143", lesson: "2.1",
+{ id: "la-157", src: "Collections questions Q143", lesson: "2.1", isCompilation: true,
   text: "If a matrix $\\mathbf{A}$ is $2 \\times 3$, what is the size of $\\mathbf{A}^{\\mathsf T}$?",
   options: ["$2 \\times 3$", "$3 \\times 2$", "$2 \\times 2$", "$3 \\times 3$"],
   answer: 1,
@@ -932,7 +941,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "This is the definition of the inverse: $\\mathbf{B} = \\mathbf{A}^{-1}$ undoes $\\mathbf{A}$ from both sides, giving the identity $\\mathbf{I}$ (the matrix version of $a \\cdot \\tfrac1a = 1$).",
     ar: "هذا تعريف المعكوس: $\\mathbf{B} = \\mathbf{A}^{-1}$ تلغي أثر $\\mathbf{A}$ من الجهتين فتعطي مصفوفة الوحدة $\\mathbf{I}$ (نظير $a \\cdot \\tfrac1a = 1$ للأعداد)."
   } },
-{ id: "la-048", src: "p66", lesson: "2.2",
+{ id: "la-048", src: "p66", lesson: "2.2", isCompilation: true,
   text: "A neural-network layer maps a row input $\\mathbf{x}$ to $\\mathbf{x}\\mathbf{W} + \\mathbf{b}$, where\n$$\\mathbf{x} = \\begin{bmatrix} 1 & 2 & -1 \\end{bmatrix},\\quad \\mathbf{W} = \\begin{bmatrix} 1 & 0 \\\\ 2 & -1 \\\\ 0 & 3 \\end{bmatrix},\\quad \\mathbf{b} = \\begin{bmatrix} 1 & -2 \\end{bmatrix}.$$\nWhat is $\\mathbf{x}\\mathbf{W} + \\mathbf{b}$?",
   options: ["$\\begin{bmatrix} 6 & -7 \\end{bmatrix}$", "$\\begin{bmatrix} 6 & -1 \\end{bmatrix}$", "$\\begin{bmatrix} 4 & -3 \\end{bmatrix}$", "$\\begin{bmatrix} 5 & -5 \\end{bmatrix}$"],
   answer: 0,
@@ -948,7 +957,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{u}\\mathbf{v}^{\\mathsf T}$ is $(2\\times1)(1\\times2) = 2\\times2$ (outer product), with entries $u_i v_j$:\n$$\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\begin{bmatrix} 3 & -1 \\end{bmatrix} = \\begin{bmatrix} 1\\cdot3 & 1\\cdot(-1) \\\\ 2\\cdot3 & 2\\cdot(-1) \\end{bmatrix} = \\begin{bmatrix} 3 & -1 \\\\ 6 & -2 \\end{bmatrix}$$\nThe number 1 is $\\mathbf{u}^{\\mathsf T}\\mathbf{v}$ (inner product); option A is the transpose of the answer.",
     ar: "$\\mathbf{u}\\mathbf{v}^{\\mathsf T}$ حجمها $(2\\times1)(1\\times2) = 2\\times2$ (الضرب الخارجي) وعناصرها $u_i v_j$:\n$$\\begin{bmatrix} 3 & -1 \\\\ 6 & -2 \\end{bmatrix}$$\nأما العدد 1 فهو $\\mathbf{u}^{\\mathsf T}\\mathbf{v}$ (الضرب الداخلي)، والخيار A هو مدوّر الإجابة."
   } },
-{ id: "la-160", src: "Old exams (KAUST test bank) p.13", lesson: "2.2",
+{ id: "la-160", src: "Old exams (KAUST test bank) p.13", lesson: "2.2", isCompilation: true,
   text: "Let $\\mathbf{A} = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$ and $\\mathbf{B} = \\begin{bmatrix} 3 & x \\\\ x & 1 \\end{bmatrix}$. The value of $x$ that makes $\\mathbf{AB} = \\mathbf{BA}$ is:",
   options: ["$x = 3$", "$x = 2$", "$x = 1$", "$x = 0$", "None of the answers"],
   answer: 1,
@@ -956,7 +965,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $\\mathbf{AB} = \\begin{bmatrix} 6 + x & 2x + 1 \\\\ 3 + x & x + 1 \\end{bmatrix}$\n2. $\\mathbf{BA} = \\begin{bmatrix} 6 + x & 3 + x \\\\ 2x + 1 & x + 1 \\end{bmatrix}$\n3. They match when $2x + 1 = 3 + x \\Rightarrow x = 2$.",
     ar: "1. $\\mathbf{AB} = \\begin{bmatrix} 6 + x & 2x + 1 \\\\ 3 + x & x + 1 \\end{bmatrix}$\n2. $\\mathbf{BA} = \\begin{bmatrix} 6 + x & 3 + x \\\\ 2x + 1 & x + 1 \\end{bmatrix}$\n3. يتساويان عندما $2x + 1 = 3 + x \\Rightarrow x = 2$."
   } },
-{ id: "la-161", src: "Old exams (KAUST test bank) p.39 Q1", lesson: "2.2",
+{ id: "la-161", src: "Old exams (KAUST test bank) p.39 Q1", lesson: "2.2", isCompilation: true,
   text: "If $\\mathbf{A} = \\begin{bmatrix} 0 & 1 \\\\ 2 & 1 \\end{bmatrix}$ then $2\\mathbf{A}^{-1} + \\mathbf{A}^{\\mathsf T} =$",
   options: ["$\\begin{bmatrix} -1 & 5 \\\\ 4 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} -1 & 3 \\\\ 3 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} -1/2 & 5 \\\\ 1 & 5/2 \\end{bmatrix}$", "$\\begin{bmatrix} 9/2 & 3/2 \\\\ 1 & 0 \\end{bmatrix}$", "none of the answers"],
   answer: 1,
@@ -964,7 +973,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $\\det\\mathbf{A} = 0\\cdot1 - 1\\cdot2 = -2$\n2. $\\mathbf{A}^{-1} = \\dfrac{1}{-2}\\begin{bmatrix} 1 & -1 \\\\ -2 & 0 \\end{bmatrix} = \\begin{bmatrix} -\\tfrac12 & \\tfrac12 \\\\ 1 & 0 \\end{bmatrix}$, so $2\\mathbf{A}^{-1} = \\begin{bmatrix} -1 & 1 \\\\ 2 & 0 \\end{bmatrix}$\n3. $\\mathbf{A}^{\\mathsf T} = \\begin{bmatrix} 0 & 2 \\\\ 1 & 1 \\end{bmatrix}$\n4. Sum $= \\begin{bmatrix} -1 & 3 \\\\ 3 & 1 \\end{bmatrix}$",
     ar: "1. $\\det\\mathbf{A} = -2$\n2. $\\mathbf{A}^{-1} = \\begin{bmatrix} -\\tfrac12 & \\tfrac12 \\\\ 1 & 0 \\end{bmatrix}$ إذن $2\\mathbf{A}^{-1} = \\begin{bmatrix} -1 & 1 \\\\ 2 & 0 \\end{bmatrix}$\n3. $\\mathbf{A}^{\\mathsf T} = \\begin{bmatrix} 0 & 2 \\\\ 1 & 1 \\end{bmatrix}$\n4. المجموع $= \\begin{bmatrix} -1 & 3 \\\\ 3 & 1 \\end{bmatrix}$"
   } },
-{ id: "la-162", src: "Old exams (KAUST test bank) p.40 Q6", lesson: "2.2",
+{ id: "la-162", src: "Old exams (KAUST test bank) p.40 Q6", lesson: "2.2", isCompilation: true,
   text: "Let $\\mathbf{A}$ and $\\mathbf{B}$ be two square matrices, then $(\\mathbf{A} - \\mathbf{B})(\\mathbf{A} + \\mathbf{B}) - (\\mathbf{A} + \\mathbf{B})^2$ is equal to:",
   options: ["$-2(\\mathbf{BA} + \\mathbf{AB})$", "$-2(\\mathbf{BA} + \\mathbf{B}^2)$", "$-2\\mathbf{AB}$", "$-2\\mathbf{BA}$", "none of the answers"],
   answer: 1,
@@ -980,7 +989,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Multiplying by $(1,1,1)$ adds up each row:\n1. $1 + 1 + 0 = 2$\n2. $1 + 0 + 2 = 3$\n3. $0 + 2 - 3 = -1$",
     ar: "الضرب في $(1,1,1)$ يجمع عناصر كل صف:\n1. $1 + 1 + 0 = 2$\n2. $1 + 0 + 2 = 3$\n3. $0 + 2 - 3 = -1$"
   } },
-{ id: "la-164", src: "SEVENTEEN test bank (LA) Q22", lesson: "2.2",
+{ id: "la-164", src: "SEVENTEEN test bank (LA) Q22", lesson: "2.2", isCompilation: true,
   text: "If $\\mathbf{A}$ is a $2 \\times 3$ matrix and $\\mathbf{B}$ is a $3 \\times 4$ matrix, what is the size of the product $\\mathbf{AB}$?",
   options: ["$3 \\times 3$", "$2 \\times 4$", "$4 \\times 2$", "Undefined"],
   answer: 1,
@@ -988,7 +997,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$(2 \\times \\underline{3})(\\underline{3} \\times 4)$: inner sizes match, and the result takes the outer sizes, $2 \\times 4$.",
     ar: "$(2 \\times \\underline{3})(\\underline{3} \\times 4)$: البعدان الداخليان متساويان، والناتج يأخذ الخارجيين: $2 \\times 4$."
   } },
-{ id: "la-165", src: "SEVENTEEN test bank (LA) Q23", lesson: "2.2",
+{ id: "la-165", src: "SEVENTEEN test bank (LA) Q23", lesson: "2.2", isCompilation: true,
   text: "Let $\\mathbf{A} = \\begin{bmatrix} 1 & 0 & 2 \\\\ -1 & 3 & 1 \\end{bmatrix}$ and $\\mathbf{B} = \\begin{bmatrix} 2 & -1 \\\\ 1 & 4 \\\\ 0 & 5 \\end{bmatrix}$. What is the $(2, 1)$ entry of $\\mathbf{AB}$?",
   options: ["$1$", "$-1$", "$2$", "$18$"],
   answer: 0,
@@ -996,7 +1005,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Entry $(2,1)$ = row 2 of $\\mathbf{A}$ · column 1 of $\\mathbf{B}$:\n$$(-1)(2) + 3(1) + 1(0) = -2 + 3 + 0 = 1$$",
     ar: "العنصر $(2,1)$ = الصف 2 من $\\mathbf{A}$ · العمود 1 من $\\mathbf{B}$:\n$$-2 + 3 + 0 = 1$$"
   } },
-{ id: "la-166", src: "SEVENTEEN test bank (LA) Q24", lesson: "2.2",
+{ id: "la-166", src: "SEVENTEEN test bank (LA) Q24", lesson: "2.2", isCompilation: true,
   text: "Let $\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ and $\\mathbf{B} = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$. What is $\\mathbf{AB}$?",
   options: ["$\\begin{bmatrix} 3 & 4 \\\\ 1 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & 2 \\\\ 3 & 0 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$"],
   answer: 1,
@@ -1004,7 +1013,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. Row 1: $(1\\cdot0 + 2\\cdot1,\\; 1\\cdot1 + 2\\cdot0) = (2, 1)$\n2. Row 2: $(3\\cdot0 + 4\\cdot1,\\; 3\\cdot1 + 4\\cdot0) = (4, 3)$\nMultiplying by $\\mathbf{B}$ on the **right** swaps the columns. ($\\mathbf{BA}$ would swap the rows — option A.)",
     ar: "1. الصف 1: $(0 + 2,\\; 1 + 0) = (2, 1)$\n2. الصف 2: $(0 + 4,\\; 3 + 0) = (4, 3)$\nالضرب في $\\mathbf{B}$ من **اليمين** يبدّل الأعمدة. ($\\mathbf{BA}$ تبدّل الصفوف — الخيار A.)"
   } },
-{ id: "la-167", src: "SEVENTEEN test bank (LA) Q26", lesson: "2.2",
+{ id: "la-167", src: "SEVENTEEN test bank (LA) Q26", lesson: "2.2", isCompilation: true,
   text: "What is the determinant $(ad - bc)$ of the matrix $\\mathbf{A} = \\begin{bmatrix} 3 & -2 \\\\ 4 & 1 \\end{bmatrix}$?",
   options: ["$-5$", "$11$", "$-11$", "$5$"],
   answer: 1,
@@ -1012,7 +1021,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$ad - bc = 3(1) - (-2)(4) = 3 + 8 = 11$. Watch the sign: subtracting $-8$ adds 8.",
     ar: "$ad - bc = 3 - (-8) = 11$. انتبه للإشارة: طرح $-8$ يعني إضافة 8."
   } },
-{ id: "la-168", src: "SEVENTEEN test bank (LA) Q27", lesson: "2.2",
+{ id: "la-168", src: "SEVENTEEN test bank (LA) Q27", lesson: "2.2", isCompilation: true,
   text: "Which of the following nonzero $2 \\times 2$ matrices is singular (has no inverse)?",
   options: ["$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$", "$\\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix}$"],
   answer: 2,
@@ -1020,7 +1029,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Singular ⇔ $\\det = 0$. For $\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$: $4 - 4 = 0$ (row 2 = 2 × row 1). The others have determinants $-1$, $1$ and $9$.",
     ar: "المنفردة ⇔ المحدد $= 0$. للمصفوفة $\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$: ‏$4 - 4 = 0$ (الصف 2 = ضعف الصف 1). محددات البقية $-1$ و$1$ و$9$."
   } },
-{ id: "la-169", src: "SEVENTEEN test bank (LA) Q28", lesson: "2.2",
+{ id: "la-169", src: "SEVENTEEN test bank (LA) Q28", lesson: "2.2", isCompilation: true,
   text: "Given $\\mathbf{A} = \\begin{bmatrix} 4 & 7 \\\\ 2 & 6 \\end{bmatrix}$, what is $\\mathbf{A}^{-1}$?",
   options: ["$\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$", "$\\tfrac{1}{10}\\begin{bmatrix} 4 & -7 \\\\ -2 & 6 \\end{bmatrix}$", "$\\tfrac{1}{38}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$", "$\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$"],
   answer: 0,
@@ -1028,7 +1037,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$: $\\mathbf{A}^{-1} = \\dfrac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$.\n1. $\\det = 4\\cdot6 - 7\\cdot2 = 24 - 14 = 10$\n2. Swap $a, d$ and negate $b, c$: $\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$",
     ar: "للمصفوفة $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$: ‏$\\mathbf{A}^{-1} = \\dfrac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$.\n1. المحدد $= 24 - 14 = 10$\n2. نبدّل $a, d$ ونعكس إشارة $b, c$: ‏$\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$"
   } },
-{ id: "la-170", src: "Collections questions Q65", lesson: "2.2",
+{ id: "la-170", src: "Collections questions Q65", lesson: "2.2", isCompilation: true,
   text: "What is the result of multiplying a $3 \\times 2$ matrix by a $2 \\times 4$ matrix?",
   options: ["$3 \\times 2$", "$2 \\times 4$", "$3 \\times 4$", "Error"],
   answer: 2,
@@ -1036,7 +1045,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$(3 \\times \\underline{2})(\\underline{2} \\times 4)$: inner sizes match (2 = 2), result is $3 \\times 4$.",
     ar: "$(3 \\times \\underline{2})(\\underline{2} \\times 4)$: البعدان الداخليان متساويان، والناتج $3 \\times 4$."
   } },
-{ id: "la-171", src: "Collections questions Q66", lesson: "2.2",
+{ id: "la-171", src: "Collections questions Q66", lesson: "2.2", isCompilation: true,
   text: "What is the determinant of a singular matrix?",
   options: ["1", "0", "Negative", "Undefined"],
   answer: 1,
@@ -1044,7 +1053,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "A matrix is singular (not invertible) exactly when $\\det\\mathbf{A} = 0$; the inverse formula would divide by zero.",
     ar: "المصفوفة منفردة (غير قابلة للعكس) تمامًا عندما $\\det\\mathbf{A} = 0$، لأن صيغة المعكوس ستقسم على صفر."
   } },
-{ id: "la-172", src: "Collections questions Q88", lesson: "2.2",
+{ id: "la-172", src: "Collections questions Q88", lesson: "2.2", isCompilation: true,
   text: "If the determinant of a matrix is non-zero, the matrix is:",
   options: ["Singular", "Invertible", "Zero matrix", "Identity matrix"],
   answer: 1,
@@ -1052,7 +1061,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\det\\mathbf{A} \\ne 0$ ⇔ $\\mathbf{A}$ is invertible (non-singular). It need not be the identity — e.g. $\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}$.",
     ar: "$\\det\\mathbf{A} \\ne 0$ ⇔ $\\mathbf{A}$ قابلة للعكس. ولا يلزم أن تكون مصفوفة الوحدة — مثل $\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}$."
   } },
-{ id: "la-173", src: "Collections questions Q105", lesson: "2.2",
+{ id: "la-173", src: "Collections questions Q105", lesson: "2.2", isCompilation: true,
   text: "Which matrix operation is generally NOT commutative ($\\mathbf{AB} \\ne \\mathbf{BA}$)?",
   options: ["Matrix Addition", "Matrix Multiplication", "Scalar Multiplication", "None"],
   answer: 1,
@@ -1060,7 +1069,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{A} + \\mathbf{B} = \\mathbf{B} + \\mathbf{A}$ and $c\\mathbf{A} = \\mathbf{A}c$ always, but $\\mathbf{AB}$ and $\\mathbf{BA}$ usually differ (and one may not even be defined).",
     ar: "الجمع والضرب في عدد تبديليان دائمًا، أما $\\mathbf{AB}$ و$\\mathbf{BA}$ فيختلفان غالبًا (وقد لا يكون أحدهما معرّفًا أصلًا)."
   } },
-{ id: "la-174", src: "Collections questions Q119", lesson: "2.2",
+{ id: "la-174", src: "Collections questions Q119", lesson: "2.2", isCompilation: true,
   text: "What is the inverse of a matrix $\\mathbf{A}$ denoted as?",
   options: ["$\\mathbf{A}^{\\mathsf T}$", "$\\mathbf{A}^{-1}$", "$|\\mathbf{A}|$", "$1/\\mathbf{A}$"],
   answer: 1,
@@ -1092,7 +1101,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Transpose and inverse can be swapped: $\\mathbf{A}^{\\mathsf T}(\\mathbf{A}^{-1})^{\\mathsf T} = (\\mathbf{A}^{-1}\\mathbf{A})^{\\mathsf T} = \\mathbf{I}^{\\mathsf T} = \\mathbf{I}$, so $(\\mathbf{A}^{\\mathsf T})^{-1} = (\\mathbf{A}^{-1})^{\\mathsf T}$.",
     ar: "يمكن تبديل ترتيب المنقول والمعكوس: $\\mathbf{A}^{\\mathsf T}(\\mathbf{A}^{-1})^{\\mathsf T} = (\\mathbf{A}^{-1}\\mathbf{A})^{\\mathsf T} = \\mathbf{I}$، إذن $(\\mathbf{A}^{\\mathsf T})^{-1} = (\\mathbf{A}^{-1})^{\\mathsf T}$."
   } },
-{ id: "la-178", src: "Review PDF (slides-matched), LA Q6", lesson: "2.2",
+{ id: "la-178", src: "Review PDF (slides-matched), LA Q6", lesson: "2.2", isCompilation: true,
   text: "A machine learning model uses transformation matrix $\\mathbf{T} =$ `[[1,2],[2,4]]` to map input features. Why might this cause numerical instability?",
   options: ["The matrix has large values", "The matrix is singular (det = 0)", "The trace is too large", "The matrix is not symmetric"],
   answer: 1,
@@ -1236,6 +1245,22 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Row × column:\n1. Row 1: $(0 - 1 + 0,\\; -4 + 0 + 0) = (-1, -4)$\n2. Row 2: $(0 - 1 + 1,\\; -2 + 0 - 1) = (0, -3)$",
     ar: "صف × عمود:\n1. الصف 1: $(0 - 1 + 0,\\; -4 + 0 + 0) = (-1, -4)$\n2. الصف 2: $(0 - 1 + 1,\\; -2 + 0 - 1) = (0, -3)$"
   } },
+{ id: "la-457", src: "KA AI Mock Placement Exam Q34", lesson: "2.2", isCompilation: true,
+  text: "For a matrix $\\mathbf{A} = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, what is the determinant?",
+  options: ["1", "2", "3", "4"],
+  answer: 2,
+  explanation: {
+    en: "$\\det\\mathbf{A} = ad - bc = 2 \\cdot 2 - 1 \\cdot 1 = 3$.",
+    ar: "$\\det\\mathbf{A} = ad - bc = 2 \\cdot 2 - 1 \\cdot 1 = 3$."
+  } },
+{ id: "la-458", src: "KA AI Mock Placement Exam Q60", lesson: "2.2", isCompilation: true,
+  text: "For a matrix $\\mathbf{A} = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$, what is $\\mathbf{A}^{-1}$?",
+  options: ["$\\begin{bmatrix} 1 & -2 & 5 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 2 & -5 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & -2 & -5 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$"],
+  answer: 0,
+  explanation: {
+    en: "Check by multiplying: row 1 of $\\mathbf{A}$ times column 3 of option A is $1(5) + 2(-4) + 3(1) = 0$, and every other entry of $\\mathbf{AA}^{-1}$ also matches $\\mathbf{I}$. Option C fails there: $-5 - 8 + 3 = -10 \\ne 0$.",
+    ar: "نتحقق بالضرب: الصف 1 من $\\mathbf{A}$ في العمود 3 من الخيار A يعطي $5 - 8 + 3 = 0$، وبقية عناصر $\\mathbf{AA}^{-1}$ تطابق $\\mathbf{I}$ أيضًا. أما الخيار C فيفشل: $-5 - 8 + 3 = -10 \\ne 0$."
+  } },
 { id: "la-050", src: "p68", lesson: "3.1",
   text: "In 3D space, each of the equations $x_1 + x_2 = 1$ and $x_2 + x_3 = 2$ describes a plane. Their common solutions $(t - 1, 2 - t, t)$, $t \\in \\mathbb{R}$, form which set?",
   options: ["all of $\\mathbb{R}^3$", "a single point", "a line", "a plane"],
@@ -1316,7 +1341,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Check $(2, 1)$: $2 + 2(1) = 4$ ✓ and $3(2) - 1 = 5$ ✓. Each other point satisfies at most one equation (e.g. $(4,0)$ is on the first line only).",
     ar: "نتحقق من $(2, 1)$: ‏$2 + 2 = 4$ ✓ و$6 - 1 = 5$ ✓. كل نقطة أخرى تحقق معادلة واحدة على الأكثر (مثلًا $(4,0)$ على الخط الأول فقط)."
   } },
-{ id: "la-179", src: "Old exams (KAUST test bank) p.12", lesson: "3.1",
+{ id: "la-179", src: "Old exams (KAUST test bank) p.12", lesson: "3.1", isCompilation: true,
   text: "Let $\\mathbf{x} = \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix}$ and $\\mathbf{b} = \\begin{bmatrix} -x_1 + x_2 \\\\ -x_2 + x_3 \\end{bmatrix}$, then the matrix $\\mathbf{A}$ that gives $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ is:",
   options: ["$\\mathbf{A} = \\begin{bmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\end{bmatrix}$", "$\\mathbf{A} = \\begin{bmatrix} 0 & -1 & 1 \\\\ -1 & 1 & 0 \\end{bmatrix}$", "$\\mathbf{A} = \\begin{bmatrix} -1 & 1 & 0 \\\\ 0 & -1 & 1 \\end{bmatrix}$", "$\\mathbf{A} = \\begin{bmatrix} 0 & 1 & -1 \\\\ 1 & -1 & 0 \\end{bmatrix}$", "None of the answers"],
   answer: 2,
@@ -1324,7 +1349,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Each row of $\\mathbf{A}$ holds the coefficients of $x_1, x_2, x_3$ in one entry of $\\mathbf{b}$:\n1. $-x_1 + x_2 + 0x_3$ → row $(-1, 1, 0)$\n2. $0x_1 - x_2 + x_3$ → row $(0, -1, 1)$",
     ar: "كل صف في $\\mathbf{A}$ يحمل معاملات $x_1, x_2, x_3$ في أحد عناصر $\\mathbf{b}$:\n1. $-x_1 + x_2 + 0x_3$ ← الصف $(-1, 1, 0)$\n2. $0x_1 - x_2 + x_3$ ← الصف $(0, -1, 1)$"
   } },
-{ id: "la-180", src: "KAUST test questions Q13 (also review PDF LA Q8, SEVENTEEN LA Q30)", lesson: "3.1",
+{ id: "la-180", src: "KAUST test questions Q13 (also review PDF LA Q8, SEVENTEEN LA Q30)", lesson: "3.1", isCompilation: true,
   text: "Consider the following system of equations:\n$$\\begin{aligned} x^2 + y &= 4 \\\\ 2x + y &= 5 \\end{aligned}$$\nCan this system be solved using echelon form (Gaussian elimination)?",
   options: ["Yes, because both equations are linear.", "Yes, because quadratic equations can be converted to linear equations.", "No, because the second equation has no quadratic term.", "No, because echelon form can only be applied to linear systems."],
   answer: 3,
@@ -1340,7 +1365,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. Add the equations: $2x = 6 \\Rightarrow x = 3$\n2. Substitute: $3 + y = 1 \\Rightarrow y = -2$\nCheck: $3 - (-2) = 5$ ✓",
     ar: "1. بجمع المعادلتين: $2x = 6 \\Rightarrow x = 3$\n2. بالتعويض: $y = 1 - 3 = -2$\nتحقق: $3 - (-2) = 5$ ✓"
   } },
-{ id: "la-182", src: "SEVENTEEN test bank (LA) Q29", lesson: "3.1",
+{ id: "la-182", src: "SEVENTEEN test bank (LA) Q29", lesson: "3.1", isCompilation: true,
   text: "Which of the following is a linear equation in the variables $x_1, x_2, x_3$?",
   options: ["$x_1^2 + 2x_2 - x_3 = 4$", "$2x_1 - 5x_2 + x_3 = 7$", "$x_1 \\cdot x_2 + x_3 = 1$", "$\\sin(x_1) + x_2 = 0$"],
   answer: 1,
@@ -1348,7 +1373,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "A linear equation has each variable to the first power, multiplied only by constants, and no products of variables. Only $2x_1 - 5x_2 + x_3 = 7$ qualifies; the others contain $x_1^2$, $x_1x_2$ or $\\sin(x_1)$.",
     ar: "المعادلة الخطية فيها كل متغير بالقوة الأولى ومضروب في ثابت فقط، بلا ضرب بين المتغيرات. فقط $2x_1 - 5x_2 + x_3 = 7$ خطية؛ والبقية فيها $x_1^2$ أو $x_1x_2$ أو $\\sin(x_1)$."
   } },
-{ id: "la-183", src: "SEVENTEEN test bank (LA) Q31", lesson: "3.1",
+{ id: "la-183", src: "SEVENTEEN test bank (LA) Q31", lesson: "3.1", isCompilation: true,
   text: "Express the system $\\{\\, x_1 + 3x_2 + x_3 = 1 \\;;\\; 2x_1 - x_2 + x_3 = 1 \\,\\}$ in matrix form $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$. What is $\\mathbf{A}$?",
   options: ["$\\begin{bmatrix} 1 & 2 \\\\ 3 & -1 \\\\ 1 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 3 & 1 \\\\ 2 & -1 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 3 & 1 & 1 \\\\ 2 & -1 & 1 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 3 \\\\ 2 & -1 \\end{bmatrix}$"],
   answer: 1,
@@ -1356,7 +1381,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "One row per equation (2 rows), one column per unknown (3 columns), holding the coefficients only. Option C is the **augmented** matrix $[\\mathbf{A} \\mid \\mathbf{b}]$; option A is $\\mathbf{A}^{\\mathsf T}$.",
     ar: "صف لكل معادلة (صفان) وعمود لكل مجهول (3 أعمدة)، والعناصر هي المعاملات فقط. الخيار C هو المصفوفة **الموسّعة** $[\\mathbf{A} \\mid \\mathbf{b}]$، والخيار A هو $\\mathbf{A}^{\\mathsf T}$."
   } },
-{ id: "la-184", src: "SEVENTEEN test bank (LA) Q32", lesson: "3.1",
+{ id: "la-184", src: "SEVENTEEN test bank (LA) Q32", lesson: "3.1", isCompilation: true,
   text: "How many solutions does the system $\\{\\, x - y = -1 \\;;\\; 2x - 2y = -2 \\,\\}$ have?",
   options: ["No solution (inconsistent)", "A unique solution", "Infinitely many solutions", "Exactly two solutions"],
   answer: 2,
@@ -1364,7 +1389,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "The second equation is exactly $2\\times$ the first, so both describe the **same line**. Every point on it is a solution: infinitely many. (A linear system never has exactly two solutions.)",
     ar: "المعادلة الثانية = ضعف الأولى تمامًا، فكلاهما **نفس الخط**، وكل نقطة عليه حل: عدد لا نهائي من الحلول. (النظام الخطي لا يكون له حلان بالضبط أبدًا.)"
   } },
-{ id: "la-185", src: "SEVENTEEN test bank (LA) Q35", lesson: "3.1",
+{ id: "la-185", src: "SEVENTEEN test bank (LA) Q35", lesson: "3.1", isCompilation: true,
   text: "A linear system $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ has more equations than unknowns ($m > n$, tall matrix) and no exact solution. This system is called:",
   options: ["Underdetermined and consistent", "Overdetermined and inconsistent", "Square and nonsingular", "Homogeneous and consistent"],
   answer: 1,
@@ -1644,7 +1669,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$6R_1 = [6, 12, 6 \\mid 12]$, so\n$$R_3 - 6R_1 = [6-6,\\; 4-12,\\; 1-6 \\mid 8-12] = [0,\\; -8,\\; -5 \\mid -4]$$",
     ar: "$6R_1 = [6, 12, 6 \\mid 12]$، إذن\n$$R_3 - 6R_1 = [6-6,\\; 4-12,\\; 1-6 \\mid 8-12] = [0,\\; -8,\\; -5 \\mid -4]$$"
   } },
-{ id: "la-187", src: "Old exams (KAUST test bank) p.17", lesson: "3.2",
+{ id: "la-187", src: "Old exams (KAUST test bank) p.17", lesson: "3.2", isCompilation: true,
   text: "If we perform the Gaussian Elimination on $\\mathbf{A} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 2 & -10 & -9 \\\\ -1 & 6 & 5 \\end{bmatrix}$, we get",
   options: ["$\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 2 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix}$", "$\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}$", "$\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 2 \\end{bmatrix}$", "$\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 2 & -1 \\\\ 0 & 0 & 2 \\end{bmatrix}$", "none of the answers"],
   answer: 0,
@@ -1652,7 +1677,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $R_2 - 2R_1$: $(2-2,\\; -10+12,\\; -9+8) = (0, 2, -1)$\n2. $R_3 + R_1$: $(-1+1,\\; 6-6,\\; 5-4) = (0, 0, 1)$\nRow 3 already has 0 in column 2, so $\\mathbf{U}$ is reached.",
     ar: "1. $R_2 - 2R_1$: ‏$(0, 2, -1)$\n2. $R_3 + R_1$: ‏$(0, 0, 1)$\nالصف 3 فيه صفر في العمود 2 أصلًا، فوصلنا إلى $\\mathbf{U}$."
   } },
-{ id: "la-188", src: "SEVENTEEN test bank (LA) Q33", lesson: "3.2",
+{ id: "la-188", src: "SEVENTEEN test bank (LA) Q33", lesson: "3.2", isCompilation: true,
   text: "Which of the following is NOT a valid elementary row operation in Gaussian elimination?",
   options: ["Swapping two rows", "Multiplying a row by a nonzero constant", "Adding a multiple of one row to another row", "Adding a nonzero constant to every entry in a row"],
   answer: 3,
@@ -1660,7 +1685,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "The three valid operations (swap, scale by nonzero, add a multiple of another row) keep the solution set unchanged. Adding a constant to every entry changes the equation itself, e.g. $x + y = 2$ becomes $(x+1) + \\dots$ — not allowed.",
     ar: "العمليات الثلاث الصحيحة (التبديل، الضرب في عدد غير صفري، إضافة مضاعف صف آخر) تحافظ على الحلول. أما إضافة ثابت لكل عنصر فيغيّر المعادلة نفسها — غير مسموح."
   } },
-{ id: "la-189", src: "SEVENTEEN test bank (LA) Q34", lesson: "3.2",
+{ id: "la-189", src: "SEVENTEEN test bank (LA) Q34", lesson: "3.2", isCompilation: true,
   text: "After Gaussian elimination, a system reduces to $\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & -1 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -4 \\end{bmatrix}$. Using back substitution, what is $x_2$?",
   options: ["$-4$", "$3$", "$-3$", "$5$"],
   answer: 1,
@@ -1940,7 +1965,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Each row is one whole equation (coefficients **and** right-hand side). Swapping rows just lists the same equations in another order, so the solution set is unchanged. All three elementary row operations preserve solutions.",
     ar: "كل صف معادلة كاملة (المعاملات **و**الطرف الأيمن). تبديل الصفوف يعيد ترتيب نفس المعادلات فقط، فلا تتغيّر مجموعة الحلول. وكل عمليات الصفوف الأولية الثلاث تحافظ على الحلول."
   } },
-{ id: "la-190", src: "Old exams (KAUST test bank) p.14", lesson: "3.3",
+{ id: "la-190", src: "Old exams (KAUST test bank) p.14", lesson: "3.3", isCompilation: true,
   text: "The following systems of equations will only have one solution which is the zero solution when:\n$$\\begin{cases} x + 2y + 3z + 4w = 0 \\\\ 5z + 6w = 0 \\\\ az + 6w = 0 \\\\ y + 7z + 8w = 0 \\end{cases}$$",
   options: ["$a = 0$", "$a = 5$", "$a \\ne 5$", "$a \\ne 0$", "None of the answers."],
   answer: 2,
@@ -1948,7 +1973,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "A homogeneous system has only the zero solution when it has a pivot in every column. The first and last equations give pivots for $x$ and $y$; $z, w$ are decided by\n$$\\begin{bmatrix} 5 & 6 \\\\ a & 6 \\end{bmatrix}, \\quad \\det = 30 - 6a.$$\nThis is nonzero exactly when $a \\ne 5$. If $a = 5$ the two equations coincide and a free variable appears.",
     ar: "النظام المتجانس له الحل الصفري فقط عندما يوجد محور في كل عمود. المعادلتان الأولى والأخيرة تعطيان محوري $x$ و$y$، أما $z, w$ فتحددهما المصفوفة $\\begin{bmatrix} 5 & 6 \\\\ a & 6 \\end{bmatrix}$ ومحددها $30 - 6a$، وهو غير صفري تمامًا عندما $a \\ne 5$. إذا $a = 5$ تتطابق المعادلتان ويظهر متغير حر."
   } },
-{ id: "la-191", src: "Old exams (KAUST test bank) p.39 Q3", lesson: "3.3",
+{ id: "la-191", src: "Old exams (KAUST test bank) p.39 Q3", lesson: "3.3", isCompilation: true,
   text: "The value(s) of $a$ for which the system having the following augmented matrix has a solution is (are):\n$$\\left(\\begin{array}{ccc|c} 1 & -2 & 3 & a+2 \\\\ 0 & a-3 & 4 & 4 \\\\ 0 & 0 & 1 & a-1 \\\\ 0 & 0 & 0 & a(a-3) \\end{array}\\right)$$",
   options: ["$a = 3$", "$a = 3$ and $a = 0$", "$a = -3$", "$a = 0$", "none of the answers"],
   answer: 3,
@@ -2116,7 +2141,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Both equations have the same left side, $w_0 + 2w_1$, but must equal 5 and 7. Subtracting gives $0 = 2$. A function cannot give two outputs for the same $x$.",
     ar: "المعادلتان لهما نفس الطرف الأيسر $w_0 + 2w_1$ لكن يجب أن يساوي 5 و7. بالطرح نحصل على $0 = 2$. والدالة لا تعطي قيمتين لنفس $x$."
   } },
-{ id: "la-080", src: "p98", lesson: "4.1",
+{ id: "la-080", src: "p98", lesson: "4.1", isCompilation: true,
   text: "What is the rank of a matrix $\\mathbf{A}$?",
   options: ["The number of columns of $\\mathbf{A}$", "The number of nonzero entries of $\\mathbf{A}$", "The number of rows of $\\mathbf{A}$", "The number of vectors in a basis of $\\text{Col}(\\mathbf{A})$"],
   answer: 3,
@@ -2196,7 +2221,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\dim \\mathbb{R}^3 = 3$, so a basis needs exactly 3 vectors. Two independent vectors span only a plane, e.g. $(0,0,1)$ is not a combination of them ($c_1 = 0, c_2 = 0$ from the first two entries, but then the third is $0 \\ne 1$).",
     ar: "$\\dim \\mathbb{R}^3 = 3$، فالأساس يحتاج 3 متجهات بالضبط. متجهان مستقلان يولّدان مستوى فقط؛ مثلًا $(0,0,1)$ ليس تركيبًا منهما (من المكوّنين الأول والثاني $c_1 = c_2 = 0$ فيصبح الثالث $0 \\ne 1$)."
   } },
-{ id: "la-192", src: "KAUST test questions Q4 (also review PDF LA Q10)", lesson: "4.1",
+{ id: "la-192", src: "KAUST test questions Q4 (also review PDF LA Q10)", lesson: "4.1", isCompilation: true,
   text: "What does it mean for a set of vectors to be linearly independent?",
   options: ["The vectors are parallel.", "None of the vectors can be written as a combination of the others.", "The vectors all have the same magnitude.", "The vectors intersect at the origin."],
   answer: 1,
@@ -2204,7 +2229,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Independent = no vector is redundant: none is a linear combination of the others (equivalently, $c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0}$ only for all $c_i = 0$). Parallel vectors are the opposite — dependent.",
     ar: "الاستقلال الخطي = لا يوجد متجه زائد: لا يمكن كتابة أي متجه كتركيب خطي من البقية (أي $c_1\\mathbf{v}_1 + \\dots = \\mathbf{0}$ فقط عندما كل $c_i = 0$). أما المتجهات المتوازية فهي مرتبطة."
   } },
-{ id: "la-193", src: "Old exams (KAUST test bank) p.40 Q5", lesson: "4.1",
+{ id: "la-193", src: "Old exams (KAUST test bank) p.40 Q5", lesson: "4.1", isCompilation: true,
   text: "Consider the system:\n$$\\begin{cases} x_1 + 3x_2 - 2x_3 = 0 \\\\ 2x_1 + x_2 + x_3 = 0 \\\\ x_1 - x_2 + 2x_3 = 0 \\end{cases}$$\nLet $\\mathbf{A}$ be the matrix obtained when we write the system as $\\mathbf{A}\\mathbf{x} = \\mathbf{0}$, then the $\\text{Col}(\\mathbf{A})$ is:",
   options: ["a plane passing through the origin", "a line passing through the origin", "the origin", "$\\mathbb{R}^3$", "none of the answers"],
   answer: 0,
@@ -2212,7 +2237,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{A}$ has columns $\\mathbf{a}_1 = (1,2,1)$, $\\mathbf{a}_2 = (3,1,-1)$, $\\mathbf{a}_3 = (-2,1,2)$.\n1. $\\mathbf{a}_1, \\mathbf{a}_2$ are not parallel, so rank $\\ge 2$.\n2. $\\mathbf{a}_3 = \\mathbf{a}_1 - \\mathbf{a}_2$ (check: $(1-3,\\; 2-1,\\; 1+1) = (-2, 1, 2)$), so rank $= 2$.\nTwo independent columns in $\\mathbb{R}^3$ span a **plane through the origin**.",
     ar: "أعمدة $\\mathbf{A}$: ‏$(1,2,1)$ و$(3,1,-1)$ و$(-2,1,2)$.\n1. العمودان الأول والثاني غير متوازيين، فالرتبة $\\ge 2$.\n2. العمود الثالث = الأول − الثاني، فالرتبة $= 2$.\nعمودان مستقلان في $\\mathbb{R}^3$ يولّدان **مستوى يمر بنقطة الأصل**."
   } },
-{ id: "la-194", src: "SEVENTEEN test bank (LA) Q36", lesson: "4.1",
+{ id: "la-194", src: "SEVENTEEN test bank (LA) Q36", lesson: "4.1", isCompilation: true,
   text: "When is the system $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ solvable (consistent)?",
   options: ["Always, for any matrix $\\mathbf{A}$ and vector $\\mathbf{b}$", "Exactly when $\\mathbf{b}$ lies in the column space $\\text{Col}(\\mathbf{A})$", "Only when $\\mathbf{A}$ is a square invertible matrix", "Exactly when $\\mathbf{b} = \\mathbf{0}$"],
   answer: 1,
@@ -2220,7 +2245,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{A}\\mathbf{x} = x_1\\mathbf{a}_1 + \\dots + x_n\\mathbf{a}_n$ is a combination of the columns. A solution exists exactly when $\\mathbf{b}$ is such a combination, i.e. $\\mathbf{b} \\in \\text{Col}(\\mathbf{A})$. $\\mathbf{A}$ need not be square.",
     ar: "$\\mathbf{A}\\mathbf{x}$ تركيب خطي من الأعمدة، فيوجد حل تمامًا عندما يكون $\\mathbf{b}$ تركيبًا كهذا، أي $\\mathbf{b} \\in \\text{Col}(\\mathbf{A})$. ولا يشترط أن تكون $\\mathbf{A}$ مربعة."
   } },
-{ id: "la-195", src: "SEVENTEEN test bank (LA) Q37", lesson: "4.1",
+{ id: "la-195", src: "SEVENTEEN test bank (LA) Q37", lesson: "4.1", isCompilation: true,
   text: "A set of vectors $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_k\\}$ is linearly independent if:",
   options: ["$c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0}$ holds only when $c_1 = \\dots = c_k = 0$", "None of the vectors is the zero vector, even if one is a multiple of another", "All vectors have the exact same Euclidean norm", "The vectors are pairwise orthogonal"],
   answer: 0,
@@ -2228,7 +2253,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "That is the definition: only the trivial combination gives $\\mathbf{0}$. Orthogonal nonzero vectors are independent, but independent vectors need not be orthogonal (e.g. $(1,0)$ and $(1,1)$).",
     ar: "هذا هو التعريف: التركيب التافه فقط يعطي $\\mathbf{0}$. المتجهات المتعامدة غير الصفرية مستقلة، لكن المستقلة لا يلزم أن تكون متعامدة (مثل $(1,0)$ و$(1,1)$)."
   } },
-{ id: "la-196", src: "SEVENTEEN test bank (LA) Q38", lesson: "4.1",
+{ id: "la-196", src: "SEVENTEEN test bank (LA) Q38", lesson: "4.1", isCompilation: true,
   text: "What is the rank of the matrix $\\mathbf{A} = \\begin{bmatrix} 1 & 2 & 5 \\\\ 1 & 2 & 5 \\\\ 1 & 2 & 5 \\end{bmatrix}$?",
   options: ["$3$", "$2$", "$1$", "$0$"],
   answer: 2,
@@ -2236,7 +2261,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "All rows are identical, and every column is a multiple of $(1,1,1)$: $\\mathbf{a}_2 = 2\\mathbf{a}_1$, $\\mathbf{a}_3 = 5\\mathbf{a}_1$. Elimination leaves one nonzero row → rank $= 1$.",
     ar: "كل الصفوف متطابقة، وكل عمود مضاعف لـ $(1,1,1)$. بعد الحذف يبقى صف واحد غير صفري ← الرتبة $= 1$."
   } },
-{ id: "la-197", src: "SEVENTEEN test bank (LA) Q39", lesson: "4.1",
+{ id: "la-197", src: "SEVENTEEN test bank (LA) Q39", lesson: "4.1", isCompilation: true,
   text: "What is the rank of the upper triangular matrix $\\mathbf{A} = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{bmatrix}$?",
   options: ["$1$", "$2$", "$3$", "$6$"],
   answer: 2,
@@ -2244,7 +2269,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "It is already in echelon form with three nonzero pivots ($1, 4, 6$), so rank $= 3$. Rank can never exceed the number of rows or columns (3 here).",
     ar: "المصفوفة في الشكل الدرجي ولها ثلاثة محاور غير صفرية ($1, 4, 6$)، إذن الرتبة $= 3$. ولا تتجاوز الرتبة عدد الصفوف أو الأعمدة."
   } },
-{ id: "la-198", src: "Collections questions Q144", lesson: "4.1",
+{ id: "la-198", src: "Collections questions Q144", lesson: "4.1", isCompilation: true,
   text: "Two vectors are linearly dependent if:",
   options: ["Their dot product is zero", "One is a scalar multiple of the other", "They are perpendicular", "They have length 1"],
   answer: 1,
@@ -2500,6 +2525,14 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Rank 1 means the rows (or columns) are multiples: row 2 must be $3 \\times$ row 1, so $k = 6$ (equivalently $\\det = k - 6 = 0$).",
     ar: "الرتبة 1 تعني أن الصفوف (أو الأعمدة) مضاعفات لبعضها: الصف 2 يجب أن يكون $3 \\times$ الصف 1، إذن $k = 6$ (أي المحدد $k - 6 = 0$)."
   } },
+{ id: "la-459", src: "KA AI Mock Placement Exam Q41", lesson: "4.1", isCompilation: true,
+  text: "A feature matrix after row reduction is $\\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$. What is the rank?",
+  options: ["1", "2", "3", "0"],
+  answer: 1,
+  explanation: {
+    en: "Rank = number of pivots (nonzero rows) in echelon form: pivots in columns 1 and 3 → rank 2. Column 2 is twice column 1.",
+    ar: "الرتبة = عدد المحاور (الصفوف غير الصفرية) في الشكل الدرجي: محوران في العمودين 1 و3 ← الرتبة 2. والعمود 2 ضعف العمود 1."
+  } },
 { id: "la-090", src: "p108", lesson: "4.2",
   text: "Let $\\mathbf{b} = \\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}$. What are the projections of $\\mathbf{b}$ onto the $x$-axis and onto the $yz$-plane, in that order?",
   options: ["$\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$ and $\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$", "$\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$", "$\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}$"],
@@ -2588,7 +2621,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. $\\mathbf{a}^{\\mathsf T}\\mathbf{b} = 2 + 0 + 0 = 2$\n2. $\\mathbf{a}^{\\mathsf T}\\mathbf{a} = 1 + 1 + 0 = 2$\n3. $\\mathbf{p} = \\dfrac{\\mathbf{a}^{\\mathsf T}\\mathbf{b}}{\\mathbf{a}^{\\mathsf T}\\mathbf{a}}\\,\\mathbf{a} = \\dfrac22\\,\\mathbf{a} = \\mathbf{a}$",
     ar: "1. $\\mathbf{a}^{\\mathsf T}\\mathbf{b} = 2$\n2. $\\mathbf{a}^{\\mathsf T}\\mathbf{a} = 2$\n3. $\\mathbf{p} = \\dfrac{2}{2}\\,\\mathbf{a} = \\mathbf{a}$"
   } },
-{ id: "la-206", src: "SEVENTEEN test bank (LA) Q40", lesson: "4.2",
+{ id: "la-206", src: "SEVENTEEN test bank (LA) Q40", lesson: "4.2", isCompilation: true,
   text: "What is the orthogonal projection of $\\mathbf{b} = [2, 3, 4]^{\\mathsf T}$ onto the $xy$-plane?",
   options: ["$[0, 0, 4]^{\\mathsf T}$", "$[2, 3, 0]^{\\mathsf T}$", "$[2, 0, 4]^{\\mathsf T}$", "$[0, 3, 4]^{\\mathsf T}$"],
   answer: 1,
@@ -2596,7 +2629,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Projecting onto the $xy$-plane keeps $x$ and $y$ and sets $z = 0$: $[2, 3, 0]^{\\mathsf T}$. The error $[0, 0, 4]^{\\mathsf T}$ is perpendicular to the plane.",
     ar: "الإسقاط على المستوى $xy$ يُبقي $x$ و$y$ ويجعل $z = 0$: ‏$[2, 3, 0]^{\\mathsf T}$. والخطأ $[0, 0, 4]^{\\mathsf T}$ عمودي على المستوى."
   } },
-{ id: "la-207", src: "SEVENTEEN test bank (LA) Q41", lesson: "4.2",
+{ id: "la-207", src: "SEVENTEEN test bank (LA) Q41", lesson: "4.2", isCompilation: true,
   text: "Using the line projection formula $\\mathbf{p} = \\dfrac{\\mathbf{a}^{\\mathsf T}\\mathbf{b}}{\\mathbf{a}^{\\mathsf T}\\mathbf{a}}\\,\\mathbf{a}$, what is the projection $\\mathbf{p}$ of $\\mathbf{b} = [3, 1]^{\\mathsf T}$ onto the line spanned by $\\mathbf{a} = [1, 1]^{\\mathsf T}$?",
   options: ["$[1, 1]^{\\mathsf T}$", "$[2, 2]^{\\mathsf T}$", "$[3, 3]^{\\mathsf T}$", "$[1.5, 0.5]^{\\mathsf T}$"],
   answer: 1,
@@ -2869,7 +2902,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Solve the normal equations $\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$:\n1. $\\mathbf{A}^{\\mathsf T}\\mathbf{A} = \\mathbf{I}_2$\n2. $\\mathbf{A}^{\\mathsf T}\\mathbf{b} = (-1, -2)$\n3. $\\hat{\\mathbf{x}} = (-1, -2)$. Then $\\mathbf{A}\\hat{\\mathbf{x}} = (1, 2, 0)$, the closest point to $\\mathbf{b}$; the error $(0, 0, 1)$ cannot be removed.",
     ar: "نحل المعادلات الطبيعية $\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$:\n1. $\\mathbf{A}^{\\mathsf T}\\mathbf{A} = \\mathbf{I}_2$\n2. $\\mathbf{A}^{\\mathsf T}\\mathbf{b} = (-1, -2)$\n3. $\\hat{\\mathbf{x}} = (-1, -2)$، و$\\mathbf{A}\\hat{\\mathbf{x}} = (1, 2, 0)$ أقرب نقطة إلى $\\mathbf{b}$؛ والخطأ $(0, 0, 1)$ لا يمكن إزالته."
   } },
-{ id: "la-209", src: "SEVENTEEN test bank (LA) Q42", lesson: "4.3",
+{ id: "la-209", src: "SEVENTEEN test bank (LA) Q42", lesson: "4.3", isCompilation: true,
   text: "When projecting a vector $\\mathbf{b}$ onto a subspace $\\text{Col}(\\mathbf{A})$ to get $\\mathbf{p} = \\mathbf{A}\\hat{\\mathbf{x}}$, the error vector $\\mathbf{e} = \\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}$ is:",
   options: ["Parallel to every column of $\\mathbf{A}$", "Orthogonal (perpendicular) to every column of $\\mathbf{A}$", "Always equal to the zero vector", "Equal to $\\mathbf{A}^{\\mathsf T}\\mathbf{b}$"],
   answer: 1,
@@ -2877,7 +2910,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "The best approximation leaves an error perpendicular to the whole subspace: $\\mathbf{A}^{\\mathsf T}\\mathbf{e} = \\mathbf{0}$, i.e. $\\mathbf{a}_i^{\\mathsf T}\\mathbf{e} = 0$ for every column. That condition is exactly where the normal equations come from. $\\mathbf{e} = \\mathbf{0}$ only if $\\mathbf{b}$ is already in $\\text{Col}(\\mathbf{A})$.",
     ar: "أفضل تقريب يترك خطأً عموديًا على الفضاء الجزئي كله: $\\mathbf{A}^{\\mathsf T}\\mathbf{e} = \\mathbf{0}$ أي عمودي على كل عمود، ومن هذا الشرط تأتي المعادلات الطبيعية. ويكون $\\mathbf{e} = \\mathbf{0}$ فقط إذا كان $\\mathbf{b}$ داخل $\\text{Col}(\\mathbf{A})$ أصلًا."
   } },
-{ id: "la-210", src: "SEVENTEEN test bank (LA) Q43", lesson: "4.3",
+{ id: "la-210", src: "SEVENTEEN test bank (LA) Q43", lesson: "4.3", isCompilation: true,
   text: "Which equation represents the Normal Equations used to find the least squares solution $\\hat{\\mathbf{x}}$ when $\\mathbf{A}$ has full column rank?",
   options: ["$\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{b}$", "$\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$", "$\\mathbf{A}\\mathbf{A}^{\\mathsf T}\\hat{\\mathbf{x}} = \\mathbf{b}$", "$(\\mathbf{A}^{\\mathsf T}\\mathbf{A})\\mathbf{b} = \\hat{\\mathbf{x}}$"],
   answer: 1,
@@ -3181,7 +3214,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "1. Fitted values: $\\hat y(0) = \\tfrac76$, $\\hat y(1) = \\tfrac53$, $\\hat y(2) = \\tfrac{13}6$\n2. $\\mathbf{e} = \\left(1 - \\tfrac76,\\; 2 - \\tfrac53,\\; 2 - \\tfrac{13}6\\right) = \\left(-\\tfrac16, \\tfrac13, -\\tfrac16\\right)$\nCheck: entries sum to 0 and $0(-\\tfrac16) + 1(\\tfrac13) + 2(-\\tfrac16) = 0$, so $\\mathbf{e} \\perp$ both columns ✓.",
     ar: "1. القيم المطابَقة: $\\tfrac76$ و$\\tfrac53$ و$\\tfrac{13}6$\n2. $\\mathbf{e} = \\left(1 - \\tfrac76,\\; 2 - \\tfrac53,\\; 2 - \\tfrac{13}6\\right) = \\left(-\\tfrac16, \\tfrac13, -\\tfrac16\\right)$\nتحقق: مجموع المكوّنات 0، و$0 + \\tfrac13 - \\tfrac26 = 0$، إذن $\\mathbf{e}$ عمودي على العمودين ✓."
   } },
-{ id: "la-211", src: "SEVENTEEN test bank (LA) Q44", lesson: "5.1",
+{ id: "la-211", src: "SEVENTEEN test bank (LA) Q44", lesson: "5.1", isCompilation: true,
   text: "We want to fit a straight line $y = C + Dt$ to the points $(0, 1)$, $(1, 2)$, and $(2, 2)$ using least squares. What is the design matrix $\\mathbf{A}$?",
   options: ["$\\begin{bmatrix} 0 & 1 \\\\ 1 & 2 \\\\ 2 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 2 & 4 \\end{bmatrix}$"],
   answer: 1,
@@ -3463,7 +3496,7 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{A}$ has columns $\\mathbf{1}$ and $\\mathbf{t}$. They are dependent only if $\\mathbf{t}$ is a multiple of $\\mathbf{1}$, i.e. all years equal. Different years ⇒ independent columns ⇒ $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ invertible. The $y$-values (emissions) play no role, and not every $2\\times2$ matrix is invertible.",
     ar: "أعمدة $\\mathbf{A}$ هي $\\mathbf{1}$ و$\\mathbf{t}$، وتكون مرتبطة فقط إذا كانت كل السنوات متساوية. السنوات مختلفة ⇒ الأعمدة مستقلة ⇒ $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ قابلة للعكس. قيم الانبعاثات لا دور لها، وليست كل مصفوفة $2\\times2$ قابلة للعكس."
   } },
-{ id: "la-212", src: "SEVENTEEN test bank (LA) Q45", lesson: "5.2",
+{ id: "la-212", src: "SEVENTEEN test bank (LA) Q45", lesson: "5.2", isCompilation: true,
   text: "For a quadratic polynomial fit $y = C + Dt + Et^2$ with $m$ data points, what is the shape of the design matrix $\\mathbf{A}$?",
   options: ["$m \\times 2$", "$m \\times 3$", "$3 \\times m$", "$m \\times m$"],
   answer: 1,

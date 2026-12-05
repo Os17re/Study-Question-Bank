@@ -5,6 +5,7 @@
  *   id          unique, never reuse (progress & bookmarks are stored by id)
  *   src         where the question came from
  *   lesson      lesson id from the "lessons" list below (e.g. "L3")
+ *   isCompilation  (optional) true = shows under the تجميعات filter (compilation question)
  *   text        question text. Supports `inline code`, **bold**, $math$
  *   code        (optional) code block shown under the question; indentation is kept
  *   options     answer choices, in the original order
@@ -46,7 +47,7 @@ window.QUESTION_BANK["python"] = {
     en: "The notebook file (`.ipynb`) stores cell outputs, so yesterday's table is still displayed. But files uploaded to the Colab runtime live on a temporary cloud machine. When that runtime shut down, the uploaded CSV was deleted with it. Today's new runtime does not have the file, so reading it fails.",
     ar: "ملف الدفتر (`.ipynb`) يحفظ مخرجات الخلايا، لذلك ما زال جدول الأمس ظاهرًا. لكن الملفات المرفوعة إلى بيئة تشغيل Colab موجودة على جهاز سحابي مؤقت، وعندما انتهت تلك البيئة حُذف ملف CSV معها. بيئة التشغيل الجديدة اليوم لا تحتوي الملف، فيفشل تشغيل الخلية."
   } },
-{ id: "py-003", src: "p3", lesson: "L1",
+{ id: "py-003", src: "p3", lesson: "L1", isCompilation: true,
   text: "When you run a code cell in Google Colab, where does the code actually run?",
   options: ["In a terminal on your own laptop, as if it were a `.py` script", "Inside Google Drive, where the notebook file is stored", "On a cloud runtime, which sends the output back to your browser", "Inside your web browser, using your laptop's own processor"],
   answer: 2,
@@ -311,7 +312,7 @@ window.QUESTION_BANK["python"] = {
     en: "Colab runs in a web browser with nothing to install. It needs internet, and runtime files are temporary.",
     ar: "Colab يعمل في المتصفح بدون تثبيت. يحتاج اتصالًا بالإنترنت، وملفات بيئة التشغيل مؤقتة."
   } },
-{ id: "py-011", src: "p11", lesson: "L2",
+{ id: "py-011", src: "p11", lesson: "L2", isCompilation: true,
   text: "Which expression computes 2 to the power of 3 (that is, 8) in Python?",
   options: ["`2 ^ 3`", "`2 ** 3`", "`2 // 3`", "`2 * 3`"],
   answer: 1,
@@ -388,7 +389,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python accepts `'text'` and `\"text\"` equally, but the closing quote must be the same kind as the opening one. Single-quoted strings can be any length.",
     ar: "يقبل بايثون `'text'` و`\"text\"` بالتساوي، لكن يجب أن تكون علامة الإغلاق من نفس نوع علامة الفتح. والنص بين علامتين مفردتين يمكن أن يكون بأي طول."
   } },
-{ id: "py-020", src: "p20", lesson: "L2",
+{ id: "py-020", src: "p20", lesson: "L2", isCompilation: true,
   text: "Which line prints exactly `2026/11/03`?",
   options: ["`print(\"2026\", \"11\", \"03\", end=\"/\")`", "`print(\"2026\", \"/\", \"11\", \"/\", \"03\")`", "`print(\"2026\", \"11\", \"03\", sep=\"/\")`", "`print(\"2026/\", \"11/\", \"03\")`"],
   answer: 2,
@@ -396,7 +397,7 @@ window.QUESTION_BANK["python"] = {
     en: "`sep` is placed **between** the values, so `sep=\"/\"` gives `2026/11/03`.\n- `end=\"/\"` gives `2026 11 03/`\n- Option B gives `2026 / 11 / 03` (spaces from the default `sep`)\n- Option D gives `2026/ 11/ 03`",
     ar: "يوضع `sep` **بين** القيم، لذا `sep=\"/\"` يعطي `2026/11/03`.\n- `end=\"/\"` يعطي `2026 11 03/`\n- الخيار B يعطي `2026 / 11 / 03` (مسافات من `sep` الافتراضي)\n- الخيار D يعطي `2026/ 11/ 03`"
   } },
-{ id: "py-088", src: "KAUST test questions Q9", lesson: "L2",
+{ id: "py-088", src: "KAUST test questions Q9", lesson: "L2", isCompilation: true,
   text: "Would the following Python code raise an error?",
   code: "print(\"It is a \"beautiful\" day.\")",
   options: ["Yes, due to a missing closing parenthesis", "No, the code would work correctly", "Yes, because the print function is incorrectly used", "Yes, due to incorrect use of double quotes inside the string"],
@@ -405,7 +406,7 @@ window.QUESTION_BANK["python"] = {
     en: "The second `\"` ends the string right after `It is a `, so `beautiful` sits outside any string and Python raises a **SyntaxError**. Fix it with single quotes outside (`'It is a \"beautiful\" day.'`) or escape the inner quotes (`\\\"`).",
     ar: "علامة `\"` الثانية تنهي النص بعد `It is a ` مباشرة، فتصبح `beautiful` خارج النص ويظهر **SyntaxError**. الحل: علامات مفردة من الخارج (`'It is a \"beautiful\" day.'`) أو تهريب العلامات الداخلية (`\\\"`)."
   } },
-{ id: "py-089", src: "KAUST test questions Q14", lesson: "L2",
+{ id: "py-089", src: "KAUST test questions Q14", lesson: "L2", isCompilation: true,
   text: "What is the result of the following expression in Python?",
   code: "3+2*4-(5+1)",
   options: ["6", "14", "5", "-1"],
@@ -414,7 +415,7 @@ window.QUESTION_BANK["python"] = {
     en: "1. Parentheses first: `(5+1) = 6`\n2. Then multiplication: `2*4 = 8`\n3. Left to right: `3 + 8 - 6 = 5`",
     ar: "1. الأقواس أولًا: `(5+1) = 6`\n2. ثم الضرب: `2*4 = 8`\n3. من اليسار لليمين: `3 + 8 - 6 = 5`"
   } },
-{ id: "py-090", src: "Old exams (KAUST test bank) p.34 Q19", lesson: "L2",
+{ id: "py-090", src: "Old exams (KAUST test bank) p.34 Q19", lesson: "L2", isCompilation: true,
   text: "What will be the output of the following Python code:",
   code: "print(20//6)",
   options: ["4", "3", "2", "1", "None of the above"],
@@ -423,7 +424,7 @@ window.QUESTION_BANK["python"] = {
     en: "`//` is floor division: $20 / 6 \\approx 3.33$, rounded down to `3`.",
     ar: "`//` قسمة صحيحة تقرّب للأسفل: $20 / 6 \\approx 3.33$ ← `3`."
   } },
-{ id: "py-091", src: "Old exams (KAUST test bank) p.43 Q16", lesson: "L2",
+{ id: "py-091", src: "Old exams (KAUST test bank) p.43 Q16", lesson: "L2", isCompilation: true,
   text: "Which of the following is not a valid Python data type?",
   options: ["String", "Integer", "Float", "Char"],
   answer: 3,
@@ -431,7 +432,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python has `str`, `int` and `float`, but no separate character type: a single character is just a string of length 1 (`\"a\"` is a `str`).",
     ar: "في بايثون يوجد `str` و`int` و`float`، لكن لا يوجد نوع مستقل للحرف: الحرف الواحد مجرد نص طوله 1 (`\"a\"` من نوع `str`)."
   } },
-{ id: "py-092", src: "Old exams (KAUST test bank) p.44 Q17", lesson: "L2",
+{ id: "py-092", src: "Old exams (KAUST test bank) p.44 Q17", lesson: "L2", isCompilation: true,
   text: "What will be the output of the following Python code:",
   code: "print(29//6)",
   options: ["5", "4", "3", "2", "None of the above"],
@@ -440,7 +441,7 @@ window.QUESTION_BANK["python"] = {
     en: "$29 / 6 \\approx 4.83$, and `//` rounds **down**, giving `4` (not 5).",
     ar: "$29 / 6 \\approx 4.83$، و`//` تقرّب **للأسفل** فالناتج `4` (وليس 5)."
   } },
-{ id: "py-093", src: "Old exams (KAUST test bank) p.44 Q18", lesson: "L2",
+{ id: "py-093", src: "Old exams (KAUST test bank) p.44 Q18", lesson: "L2", isCompilation: true,
   text: "Which of the following is a valid variable name in Python?",
   options: ["1variable", "variable_name", "variable-name", "variable name"],
   answer: 1,
@@ -448,7 +449,7 @@ window.QUESTION_BANK["python"] = {
     en: "Names may contain letters, digits and `_`, and cannot start with a digit. `1variable` starts with a digit, `-` would be read as minus, and a space splits it into two names.",
     ar: "الأسماء تتكون من حروف وأرقام و`_` ولا تبدأ برقم. `1variable` تبدأ برقم، و`-` تُقرأ كطرح، والمسافة تقسم الاسم إلى اسمين."
   } },
-{ id: "py-094", src: "Old exams (KAUST test bank) p.44 Q19", lesson: "L2",
+{ id: "py-094", src: "Old exams (KAUST test bank) p.44 Q19", lesson: "L2", isCompilation: true,
   text: "What will the expression `10 % 3` return?",
   options: ["3", "1", "0", "10"],
   answer: 1,
@@ -456,7 +457,7 @@ window.QUESTION_BANK["python"] = {
     en: "`%` gives the remainder: $10 = 3 \\times 3 + 1$, so `10 % 3` is `1`.",
     ar: "`%` يعطي باقي القسمة: $10 = 3 \\times 3 + 1$، إذن `10 % 3` يساوي `1`."
   } },
-{ id: "py-095", src: "Old exams (KAUST test bank) p.47 Q27", lesson: "L2",
+{ id: "py-095", src: "Old exams (KAUST test bank) p.47 Q27", lesson: "L2", isCompilation: true,
   text: "Given `x = 5`, what will be the value of `x` after `x += 3`?",
   options: ["5", "8", "3", "15"],
   answer: 1,
@@ -464,7 +465,7 @@ window.QUESTION_BANK["python"] = {
     en: "`x += 3` is shorthand for `x = x + 3`, so `x` becomes `5 + 3 = 8`.",
     ar: "`x += 3` اختصار لـ `x = x + 3`، فتصبح `x` تساوي `8`."
   } },
-{ id: "py-096", src: "Old exams (KAUST test bank) p.47 Q28", lesson: "L2",
+{ id: "py-096", src: "Old exams (KAUST test bank) p.47 Q28", lesson: "L2", isCompilation: true,
   text: "Given `a = \"Hello\"`, what will `a * 3` produce?",
   options: ["HelloHelloHello", "Hello3", "Error", "Hello"],
   answer: 0,
@@ -472,7 +473,7 @@ window.QUESTION_BANK["python"] = {
     en: "Multiplying a string by an integer repeats it, with no spaces: `\"HelloHelloHello\"`. Only `\"Hello\" + 3` would be an error.",
     ar: "ضرب النص في عدد صحيح يكرره بدون مسافات: `\"HelloHelloHello\"`. الخطأ يحدث فقط في `\"Hello\" + 3`."
   } },
-{ id: "py-097", src: "Old exams (KAUST test bank) p.48 Q29", lesson: "L2",
+{ id: "py-097", src: "Old exams (KAUST test bank) p.48 Q29", lesson: "L2", isCompilation: true,
   text: "What is the result of the expression `3 * (2 + 3)`?",
   options: ["15", "11", "21", "6"],
   answer: 0,
@@ -480,7 +481,7 @@ window.QUESTION_BANK["python"] = {
     en: "Parentheses first: `2 + 3 = 5`, then `3 * 5 = 15`. (Without parentheses, `3 * 2 + 3` would be 9.)",
     ar: "الأقواس أولًا: `2 + 3 = 5`، ثم `3 * 5 = 15`. (بدون أقواس `3 * 2 + 3` تساوي 9.)"
   } },
-{ id: "py-098", src: "Old exams (KAUST test bank) p.48 Q30", lesson: "L2",
+{ id: "py-098", src: "Old exams (KAUST test bank) p.48 Q30", lesson: "L2", isCompilation: true,
   text: "What is the result of the expression `7 // 3`?",
   options: ["2.33", "2", "3", "2.0"],
   answer: 1,
@@ -488,7 +489,7 @@ window.QUESTION_BANK["python"] = {
     en: "`//` is integer (floor) division: $7/3 \\approx 2.33 \\to 2$. Both operands are `int`, so the result is the `int` `2`, not `2.0`.",
     ar: "`//` قسمة صحيحة: $7/3 \\approx 2.33 \\to 2$. والعددان من نوع `int` فالناتج `2` وليس `2.0`."
   } },
-{ id: "py-099", src: "Old exams (KAUST test bank) p.50 Q36", lesson: "L2",
+{ id: "py-099", src: "Old exams (KAUST test bank) p.50 Q36", lesson: "L2", isCompilation: true,
   text: "What will the following code output: `print(\"Hello \" + \"World\")`?",
   options: ["Hello World", "HelloWorld", "Hello+World", "Error"],
   answer: 0,
@@ -496,7 +497,7 @@ window.QUESTION_BANK["python"] = {
     en: "`+` joins (concatenates) strings. The space is already inside `\"Hello \"`, so the result is `Hello World`.",
     ar: "`+` يدمج النصوص. والمسافة موجودة داخل `\"Hello \"` نفسها، فالناتج `Hello World`."
   } },
-{ id: "py-100", src: "Old exams (KAUST test bank) p.51 Q41 (also Collections Q37)", lesson: "L2",
+{ id: "py-100", src: "Old exams (KAUST test bank) p.51 Q41 (also Collections Q37)", lesson: "L2", isCompilation: true,
   text: "What will be the output of the following code: `print(\"Hello {name}\".format(name=\"World\"))`?",
   options: ["Hello World", "Hello {name}", "Hello {World}", "Error"],
   answer: 0,
@@ -504,7 +505,7 @@ window.QUESTION_BANK["python"] = {
     en: "`.format()` replaces each `{placeholder}` with the matching argument, so `{name}` becomes `World` and the braces disappear.",
     ar: "`.format()` تستبدل كل `{placeholder}` بالقيمة المطابقة، فيصبح `{name}` هو `World` وتختفي الأقواس."
   } },
-{ id: "py-101", src: "SEVENTEEN test bank (Python) Q2", lesson: "L2",
+{ id: "py-101", src: "SEVENTEEN test bank (Python) Q2", lesson: "L2", isCompilation: true,
   text: "What does this code print?",
   code: "print(17 % 5, 2 ** 3, 10 // 3)",
   options: ["3 6 3.33", "2 8 3", "2 6 3", "3 8 3"],
@@ -513,7 +514,7 @@ window.QUESTION_BANK["python"] = {
     en: "1. `17 % 5` → remainder `2`\n2. `2 ** 3` → power, `8` (not $2 \\times 3$)\n3. `10 // 3` → floor division, `3`",
     ar: "1. `17 % 5` ← الباقي `2`\n2. `2 ** 3` ← أُس، `8` (وليس $2 \\times 3$)\n3. `10 // 3` ← قسمة صحيحة، `3`"
   } },
-{ id: "py-102", src: "SEVENTEEN test bank (Python) Q3", lesson: "L2",
+{ id: "py-102", src: "SEVENTEEN test bank (Python) Q3", lesson: "L2", isCompilation: true,
   text: "What does this code print?",
   code: "word = \"programming\"\nprint(word[0:8:2])",
   options: ["pormi", "porm", "rgam", "pormig"],
@@ -522,7 +523,7 @@ window.QUESTION_BANK["python"] = {
     en: "`[0:8:2]` takes indices 0, 2, 4, 6 (8 is excluded): `p`, `o`, `r`, `m` → `porm`.",
     ar: "`[0:8:2]` يأخذ الفهارس 0 و2 و4 و6 (و8 غير داخل): `p` و`o` و`r` و`m` ← `porm`."
   } },
-{ id: "py-103", src: "SEVENTEEN test bank (Python) Q4", lesson: "L2",
+{ id: "py-103", src: "SEVENTEEN test bank (Python) Q4", lesson: "L2", isCompilation: true,
   text: "Given `word = \"python\"`, which line creates the string `\"Jython\"` without raising an error?",
   options: ["`word[0] = \"J\"`", "`new_word = \"J\" + word[0:]`", "`new_word = \"J\" + word[1:]`", "`new_word = \"J\" + word[2:]`"],
   answer: 2,
@@ -530,7 +531,7 @@ window.QUESTION_BANK["python"] = {
     en: "Strings are immutable, so `word[0] = \"J\"` raises a TypeError. Build a new string instead: `word[1:]` is `\"ython\"`, and `\"J\" + \"ython\"` is `\"Jython\"`. (`word[0:]` would give `\"Jpython\"`.)",
     ar: "النصوص غير قابلة للتعديل، فـ `word[0] = \"J\"` يعطي TypeError. نبني نصًا جديدًا: `word[1:]` هو `\"ython\"` و`\"J\" + \"ython\"` هو `\"Jython\"`. (`word[0:]` تعطي `\"Jpython\"`.)"
   } },
-{ id: "py-104", src: "SEVENTEEN test bank (Python) Q5", lesson: "L2",
+{ id: "py-104", src: "SEVENTEEN test bank (Python) Q5", lesson: "L2", isCompilation: true,
   text: "What is the output of the following code?",
   code: "raw = \"   Ali   \"\nclean = raw.strip().upper()\nprint(clean, len(clean))",
   options: ["ALI 3", "ALI 9", "Ali 3", "ALI 6"],
@@ -539,7 +540,7 @@ window.QUESTION_BANK["python"] = {
     en: "`strip()` removes spaces from both ends → `\"Ali\"`, then `upper()` → `\"ALI\"`, which has length 3.",
     ar: "`strip()` يحذف المسافات من الطرفين ← `\"Ali\"`، ثم `upper()` ← `\"ALI\"` وطوله 3."
   } },
-{ id: "py-105", src: "SEVENTEEN test bank (Python) Q6", lesson: "L2",
+{ id: "py-105", src: "SEVENTEEN test bank (Python) Q6", lesson: "L2", isCompilation: true,
   text: "The user types 20 and presses Enter. What does this code print?",
   code: "age = input(\"Enter your age: \")\nprint(type(age), age == 20)",
   options: ["<class 'int'> True", "<class 'str'> False", "<class 'str'> True", "<class 'int'> False"],
@@ -548,7 +549,7 @@ window.QUESTION_BANK["python"] = {
     en: "`input()` always returns a string, so `age` is `\"20\"`. A string is never equal to the integer `20`, so the comparison is `False`. Use `int(input(...))` to get a number.",
     ar: "`input()` ترجع نصًا دائمًا، فـ `age` هي `\"20\"`. والنص لا يساوي العدد `20` أبدًا، فالمقارنة `False`. لتحويلها لعدد نستخدم `int(input(...))`."
   } },
-{ id: "py-106", src: "SEVENTEEN test bank (Python) Q7", lesson: "L2",
+{ id: "py-106", src: "SEVENTEEN test bank (Python) Q7", lesson: "L2", isCompilation: true,
   text: "What happens when this code runs?",
   code: "price_text = \"3.5\"\nprice = int(price_text)\nprint(price * 2)",
   options: ["It prints 7", "It prints 6", "It raises a ValueError", "It raises a TypeError"],
@@ -557,7 +558,7 @@ window.QUESTION_BANK["python"] = {
     en: "`int()` can convert `\"3\"` but not a string that contains a decimal point, so `int(\"3.5\")` raises **ValueError** (right type, invalid value). `int(float(\"3.5\"))` would give 3.",
     ar: "`int()` تحوّل `\"3\"` لكن لا تحوّل نصًا فيه فاصلة عشرية، فـ `int(\"3.5\")` يعطي **ValueError** (النوع صحيح والقيمة غير صالحة). أما `int(float(\"3.5\"))` فتعطي 3."
   } },
-{ id: "py-107", src: "Collections questions Q1", lesson: "L2",
+{ id: "py-107", src: "Collections questions Q1", lesson: "L2", isCompilation: true,
   text: "What is the output of the following Python code: `print(10 // 3)`?",
   options: ["2", "3", "4", "3.33"],
   answer: 1,
@@ -565,7 +566,7 @@ window.QUESTION_BANK["python"] = {
     en: "$10 / 3 \\approx 3.33$, and `//` rounds down to the integer `3`.",
     ar: "$10 / 3 \\approx 3.33$، و`//` تقرّب للأسفل إلى `3`."
   } },
-{ id: "py-108", src: "Collections questions Q2", lesson: "L2",
+{ id: "py-108", src: "Collections questions Q2", lesson: "L2", isCompilation: true,
   text: "Which of the following operators performs integer division in Python?",
   options: ["`/`", "`//`", "`%`", "`*`"],
   answer: 1,
@@ -573,7 +574,7 @@ window.QUESTION_BANK["python"] = {
     en: "`//` is floor (integer) division. `/` always gives a float (`7/2 = 3.5`), `%` gives the remainder, and `*` multiplies.",
     ar: "`//` قسمة صحيحة. `/` تعطي عددًا عشريًا دائمًا (`7/2 = 3.5`)، و`%` الباقي، و`*` الضرب."
   } },
-{ id: "py-109", src: "Collections questions Q5", lesson: "L2",
+{ id: "py-109", src: "Collections questions Q5", lesson: "L2", isCompilation: true,
   text: "What is the result of `print(len(\"hello world\"))`?",
   options: ["11", "12", "10", "5"],
   answer: 0,
@@ -581,7 +582,7 @@ window.QUESTION_BANK["python"] = {
     en: "`len` counts every character, including the space: 5 + 1 + 5 = 11.",
     ar: "`len` يعد كل الحروف بما فيها المسافة: 5 + 1 + 5 = 11."
   } },
-{ id: "py-110", src: "Collections questions Q6", lesson: "L2",
+{ id: "py-110", src: "Collections questions Q6", lesson: "L2", isCompilation: true,
   text: "What appears in the output window when `print(\"Hello World!\")` executes?",
   options: ["Nothing (Runtime Error)", "\"Hello World!\"", "Hello World!", "Syntax Error"],
   answer: 2,
@@ -590,7 +591,7 @@ window.QUESTION_BANK["python"] = {
     ar: "علامات التنصيص تحدد بداية النص ونهايته في الكود فقط؛ و`print` تعرض النص نفسه بدون علامات: `Hello World!`."
   },
   flag: "The source answer key says (b) \"Hello World!\" (with quotes). print() does not show the quotes, so the answer here is (c). Please double-check against your course." },
-{ id: "py-111", src: "Collections questions Q7", lesson: "L2",
+{ id: "py-111", src: "Collections questions Q7", lesson: "L2", isCompilation: true,
   text: "How can you determine the type of a variable in Python?",
   options: ["Print the value", "Use the type() function", "Use the typeof operator", "Look at the declaration"],
   answer: 1,
@@ -598,7 +599,7 @@ window.QUESTION_BANK["python"] = {
     en: "`type(x)` returns the type, e.g. `type(5)` → `<class 'int'>`. `typeof` is JavaScript, and Python has no type declarations to look at.",
     ar: "`type(x)` ترجع النوع، مثل `type(5)` ← `<class 'int'>`. أما `typeof` فهي من JavaScript، وبايثون لا تحتوي تصريحًا بالأنواع."
   } },
-{ id: "py-112", src: "Collections questions Q8", lesson: "L2",
+{ id: "py-112", src: "Collections questions Q8", lesson: "L2", isCompilation: true,
   text: "What value is printed by `print(int(53.785))`?",
   options: ["54", "53", "53.785", "Error"],
   answer: 1,
@@ -606,7 +607,7 @@ window.QUESTION_BANK["python"] = {
     en: "`int()` on a float **truncates** (drops the decimal part) — it does not round. So `int(53.785)` is `53`. (`round(53.785)` would give 54.)",
     ar: "`int()` على عدد عشري **تقطع** الجزء العشري ولا تقرّب. إذن `int(53.785)` تساوي `53`. (`round(53.785)` تعطي 54.)"
   } },
-{ id: "py-113", src: "Collections questions Q9", lesson: "L2",
+{ id: "py-113", src: "Collections questions Q9", lesson: "L2", isCompilation: true,
   text: "What is printed by the following code?",
   code: "day = \"Thursday\"; day = 32.5; day = 19;\nprint(day)",
   options: ["Thursday", "32.5", "19", "Error"],
@@ -615,7 +616,7 @@ window.QUESTION_BANK["python"] = {
     en: "A variable keeps only its latest value, and Python allows changing its type (dynamic typing). The last assignment is `day = 19`.",
     ar: "المتغير يحتفظ بآخر قيمة فقط، وبايثون تسمح بتغيير نوعه (الكتابة الديناميكية). آخر إسناد هو `day = 19`."
   } },
-{ id: "py-114", src: "Collections questions Q11", lesson: "L2",
+{ id: "py-114", src: "Collections questions Q11", lesson: "L2", isCompilation: true,
   text: "What is printed by: `s = \"python rocks\"; print(s[3:8])`?",
   options: ["python", "rocks", "hon r", "hon ro"],
   answer: 2,
@@ -623,7 +624,7 @@ window.QUESTION_BANK["python"] = {
     en: "Indices 3 to 7 (8 excluded): `h`(3) `o`(4) `n`(5) space(6) `r`(7) → `\"hon r\"`.",
     ar: "الفهارس من 3 إلى 7 (و8 غير داخل): `h` `o` `n` ثم مسافة ثم `r` ← `\"hon r\"`."
   } },
-{ id: "py-115", src: "Collections questions Q17", lesson: "L2",
+{ id: "py-115", src: "Collections questions Q17", lesson: "L2", isCompilation: true,
   text: "What does `\"hello\".upper()` do?",
   options: ["Capitalizes the first letter only", "Converts all letters to uppercase", "Reverses the string", "Counts uppercase letters"],
   answer: 1,
@@ -631,7 +632,7 @@ window.QUESTION_BANK["python"] = {
     en: "`upper()` returns a new string with every letter in uppercase: `\"HELLO\"`. Capitalizing only the first letter is `capitalize()`.",
     ar: "`upper()` ترجع نصًا جديدًا كل حروفه كبيرة: `\"HELLO\"`. أما تكبير الحرف الأول فقط فهو `capitalize()`."
   } },
-{ id: "py-116", src: "Collections questions Q18", lesson: "L2",
+{ id: "py-116", src: "Collections questions Q18", lesson: "L2", isCompilation: true,
   text: "What does `\"python\".find(\"o\")` return?",
   options: ["0", "4", "-1", "1"],
   answer: 1,
@@ -639,7 +640,7 @@ window.QUESTION_BANK["python"] = {
     en: "`find` returns the index of the first match: p(0) y(1) t(2) h(3) **o(4)**. It returns `-1` only when the text is not found.",
     ar: "`find` ترجع فهرس أول تطابق: p(0) y(1) t(2) h(3) **o(4)**. وترجع `-1` فقط إذا لم تجده."
   } },
-{ id: "py-117", src: "Collections questions Q19", lesson: "L2",
+{ id: "py-117", src: "Collections questions Q19", lesson: "L2", isCompilation: true,
   text: "Which method checks if a string contains only numbers?",
   options: ["isdigit()", "isnumber()", "isalpha()", "to_int()"],
   answer: 0,
@@ -647,7 +648,7 @@ window.QUESTION_BANK["python"] = {
     en: "`\"2026\".isdigit()` → `True`. `isalpha()` checks for letters only; `isnumber()` and `to_int()` do not exist.",
     ar: "`\"2026\".isdigit()` ← `True`. `isalpha()` تتحقق من الحروف فقط، و`isnumber()` و`to_int()` غير موجودتين."
   } },
-{ id: "py-118", src: "Collections questions Q33", lesson: "L2",
+{ id: "py-118", src: "Collections questions Q33", lesson: "L2", isCompilation: true,
   text: "Which type of error can be handled using try/except?",
   options: ["Syntax errors", "Runtime errors", "Logic errors", "Compilation errors"],
   answer: 1,
@@ -655,7 +656,7 @@ window.QUESTION_BANK["python"] = {
     en: "`try/except` catches exceptions raised **while the program runs** (ZeroDivisionError, ValueError…). A syntax error stops the file before it runs, and a logic error raises nothing to catch.",
     ar: "`try/except` تلتقط الاستثناءات التي تحدث **أثناء التشغيل** (مثل ZeroDivisionError وValueError). أخطاء الصياغة تمنع التشغيل أصلًا، والأخطاء المنطقية لا تُطلق شيئًا يمكن التقاطه."
   } },
-{ id: "py-119", src: "Collections questions Q34", lesson: "L2",
+{ id: "py-119", src: "Collections questions Q34", lesson: "L2", isCompilation: true,
   text: "What happens if an error occurs in the try block?",
   options: ["The program crashes immediately", "The code in the except block is executed", "The code restarts", "The error is ignored completely"],
   answer: 1,
@@ -663,7 +664,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python stops the rest of the `try` block and jumps to the matching `except` block; then the program continues after it.",
     ar: "بايثون توقف بقية كتلة `try` وتنتقل إلى كتلة `except` المطابقة، ثم يكمل البرنامج بعدها."
   } },
-{ id: "py-120", src: "Collections questions Q77", lesson: "L2",
+{ id: "py-120", src: "Collections questions Q77", lesson: "L2", isCompilation: true,
   text: "What data type is returned by `input()` in Python 3?",
   options: ["int", "str", "float", "list"],
   answer: 1,
@@ -671,7 +672,7 @@ window.QUESTION_BANK["python"] = {
     en: "`input()` always returns a `str`, even if the user types digits. Convert with `int()` or `float()` when you need a number.",
     ar: "`input()` ترجع `str` دائمًا حتى لو كتب المستخدم أرقامًا. نحوّل بـ `int()` أو `float()` عند الحاجة."
   } },
-{ id: "py-121", src: "Collections questions Q79", lesson: "L2",
+{ id: "py-121", src: "Collections questions Q79", lesson: "L2", isCompilation: true,
   text: "Which statement is used to handle exceptions effectively?",
   options: ["if/else", "try/except", "do/catch", "check/error"],
   answer: 1,
@@ -679,7 +680,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python handles exceptions with `try/except`. `if/else` is for conditions; `do/catch` and `check/error` are not Python.",
     ar: "بايثون تعالج الاستثناءات بـ `try/except`. أما `if/else` فللشروط، و`do/catch` و`check/error` ليستا من بايثون."
   } },
-{ id: "py-122", src: "Collections questions Q94", lesson: "L2",
+{ id: "py-122", src: "Collections questions Q94", lesson: "L2", isCompilation: true,
   text: "How do you comment a single line in Python?",
   options: ["`//`", "`/* */`", "`#`", "`<!-- -->`"],
   answer: 2,
@@ -687,7 +688,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python comments start with `#`. `//` is floor division in Python (a comment in C/Java/JS), `/* */` is C-style and `<!-- -->` is HTML.",
     ar: "التعليق في بايثون يبدأ بـ `#`. أما `//` فهي قسمة صحيحة في بايثون (وتعليق في C وJava)، و`/* */` من C، و`<!-- -->` من HTML."
   } },
-{ id: "py-123", src: "Collections questions Q124", lesson: "L2",
+{ id: "py-123", src: "Collections questions Q124", lesson: "L2", isCompilation: true,
   text: "What is the output of `print(3 ** 2)`?",
   options: ["6", "9", "5", "32"],
   answer: 1,
@@ -695,7 +696,7 @@ window.QUESTION_BANK["python"] = {
     en: "`**` is exponentiation: $3^2 = 9$. (`3 * 2` would be 6.)",
     ar: "`**` هو الأس: $3^2 = 9$. (`3 * 2` تساوي 6.)"
   } },
-{ id: "py-124", src: "Collections questions Q133", lesson: "L2",
+{ id: "py-124", src: "Collections questions Q133", lesson: "L2", isCompilation: true,
   text: "What is the result of `'abc' + 'def'`?",
   options: ["'abcdef'", "'abc def'", "Error", "['abc', 'def']"],
   answer: 0,
@@ -703,7 +704,7 @@ window.QUESTION_BANK["python"] = {
     en: "`+` concatenates strings directly, with no space added: `'abcdef'`.",
     ar: "`+` يدمج النصين مباشرة بدون إضافة مسافة: `'abcdef'`."
   } },
-{ id: "py-125", src: "Collections questions Q134", lesson: "L2",
+{ id: "py-125", src: "Collections questions Q134", lesson: "L2", isCompilation: true,
   text: "Which is NOT a valid variable name?",
   options: ["my_var", "var2", "2var", "_var"],
   answer: 2,
@@ -711,7 +712,7 @@ window.QUESTION_BANK["python"] = {
     en: "A variable name cannot start with a digit. Starting with `_` and containing digits later are both allowed.",
     ar: "اسم المتغير لا يبدأ برقم. البدء بـ `_` أو وجود أرقام في غير البداية مسموح."
   } },
-{ id: "py-126", src: "Collections questions Q139", lesson: "L2",
+{ id: "py-126", src: "Collections questions Q139", lesson: "L2", isCompilation: true,
   text: "What does `\\n` represent in a string?",
   options: ["New tab", "New line", "Null character", "Number"],
   answer: 1,
@@ -719,7 +720,7 @@ window.QUESTION_BANK["python"] = {
     en: "`\\n` is the newline escape: `print(\"a\\nb\")` prints `a` and `b` on separate lines. A tab is `\\t`.",
     ar: "`\\n` رمز السطر الجديد: `print(\"a\\nb\")` يطبع `a` و`b` في سطرين. أما التاب فهو `\\t`."
   } },
-{ id: "py-127", src: "Collections questions Q147", lesson: "L2",
+{ id: "py-127", src: "Collections questions Q147", lesson: "L2", isCompilation: true,
   text: "What is a \"syntax error\"?",
   options: ["The code runs but gives wrong results", "The code violates the grammar rules of the language", "The computer runs out of memory", "Division by zero"],
   answer: 1,
@@ -934,7 +935,7 @@ window.QUESTION_BANK["python"] = {
     en: "Immutable means a string cannot be changed in place: `word[0] = \"J\"` raises a TypeError. You can still build new strings and reassign the variable.",
     ar: "غير قابل للتعديل يعني أن النص لا يتغير في مكانه: `word[0] = \"J\"` تعطي TypeError. لكن يمكنك إنشاء نص جديد وإسناده للمتغير."
   } },
-{ id: "py-021", src: "p21", lesson: "L3",
+{ id: "py-021", src: "p21", lesson: "L3", isCompilation: true,
   text: "What happens when this code runs?",
   code: "grades = {\"Aisha\": 88, \"Omar\": 92}\nprint(grades[0])",
   options: ["An `IndexError` is raised", "It prints 88, the first value", "It prints `('Aisha', 88)`", "A `KeyError` is raised"],
@@ -943,7 +944,7 @@ window.QUESTION_BANK["python"] = {
     en: "Dictionaries are accessed by **key**, not by position. `grades[0]` looks for the key `0`, which does not exist, so Python raises `KeyError: 0`.",
     ar: "يُوصَل إلى القاموس عن طريق **المفتاح** وليس الموقع. `grades[0]` يبحث عن المفتاح `0` غير الموجود، فيظهر `KeyError: 0`."
   } },
-{ id: "py-022", src: "p22", lesson: "L3",
+{ id: "py-022", src: "p22", lesson: "L3", isCompilation: true,
   text: "What does this code print?",
   code: "nums = [3, 5, 9]\nlast = nums.pop()\nfirst = nums.pop(0)\nprint(last, first, nums)",
   options: ["`9 3 [5]`", "`None None [5]`", "`3 5 [9]`", "`9 3 [5, 9]`"],
@@ -995,7 +996,7 @@ window.QUESTION_BANK["python"] = {
     en: "`get(key)` never raises `KeyError`. It returns the value if the key exists, otherwise `None`, or the default you pass.\n- `a = 88`\n- `b = None` (no `\"Sara\"`)\n- `c = 0` (default given)",
     ar: "الدالة `get(key)` لا تسبب `KeyError` أبدًا؛ تُرجع القيمة إن وُجد المفتاح، وإلا `None` أو القيمة الافتراضية الممرَّرة.\n- `a = 88`\n- `b = None` (لا يوجد `\"Sara\"`)\n- `c = 0` (القيمة الافتراضية)"
   } },
-{ id: "py-028", src: "p28", lesson: "L3",
+{ id: "py-028", src: "p28", lesson: "L3", isCompilation: true,
   text: "What does this code print?",
   code: "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(grid[2][0])",
   options: ["`7`", "`4`", "`[7, 8, 9]`", "`3`"],
@@ -1021,7 +1022,7 @@ window.QUESTION_BANK["python"] = {
     en: "Dictionary keys are unique. Assigning to an existing key **overwrites** its value; assigning to a new key adds it.",
     ar: "مفاتيح القاموس فريدة. الإسناد إلى مفتاح موجود **يستبدل** قيمته، والإسناد إلى مفتاح جديد يضيفه."
   } },
-{ id: "py-128", src: "KAUST test questions Q20", lesson: "L3",
+{ id: "py-128", src: "KAUST test questions Q20", lesson: "L3", isCompilation: true,
   text: "Which command returns a list of all the keys in a dictionary?",
   options: ["`dict.keys`", "`dict.values()`", "`dict.items()`", "`dict.keys()`"],
   answer: 3,
@@ -1029,7 +1030,7 @@ window.QUESTION_BANK["python"] = {
     en: "`keys()` must be **called** with parentheses; `dict.keys` without them is just a reference to the method. `values()` gives the values and `items()` gives (key, value) pairs. Strictly, `keys()` returns a `dict_keys` view — wrap it in `list(...)` for a real list.",
     ar: "`keys()` لازم **تُستدعى** بالأقواس؛ و`dict.keys` بدونها مجرد إشارة للدالة. `values()` تعطي القيم و`items()` الأزواج. وبدقة، `keys()` ترجع كائن `dict_keys`، ولقائمة حقيقية نستخدم `list(...)`."
   } },
-{ id: "py-129", src: "KAUST test questions Q25 (also review PDF)", lesson: "L3",
+{ id: "py-129", src: "KAUST test questions Q25 (also review PDF)", lesson: "L3", isCompilation: true,
   text: "Which Python code correctly deletes \"Ali\" from the list?",
   code: "names = [\"Mohamed\", \"Ahmed\", \"Ali\", \"Omar\"]",
   options: ["`del names[3]`", "`del names[-2]`", "`del names[1]`", "`del names[-1]`"],
@@ -1038,7 +1039,7 @@ window.QUESTION_BANK["python"] = {
     en: "\"Ali\" is at index 2, which is also index `-2` (second from the end). `names[3]` and `names[-1]` are \"Omar\"; `names[1]` is \"Ahmed\".",
     ar: "\"Ali\" في الفهرس 2، وهو نفسه الفهرس `-2` (الثاني من الآخر). `names[3]` و`names[-1]` هما \"Omar\"، و`names[1]` هو \"Ahmed\"."
   } },
-{ id: "py-130", src: "KAUST test questions Q31 (code layout from the review PDF)", lesson: "L3",
+{ id: "py-130", src: "KAUST test questions Q31 (code layout from the review PDF)", lesson: "L3", isCompilation: true,
   text: "What will the following code output?",
   code: "data = [['apple', 'banana'], ['carrot'], ['date', 'eggplant', 'fig']]\ntry:\n    fruit = data[-2][1]\n    print(fruit)\nexcept IndexError:\n    print(\"Index out of range.\")",
   options: ["'carrot'", "'banana'", "'Index out of range.'", "'apple'"],
@@ -1048,7 +1049,7 @@ window.QUESTION_BANK["python"] = {
     ar: "1. `data[-2]` هي القائمة الثانية من الآخر: `['carrot']`\n2. فيها الفهرس 0 فقط، فـ `['carrot'][1]` يعطي **IndexError**\n3. `except IndexError` يلتقطه ويطبع `Index out of range.`"
   },
   note: "The exam question was printed on one line; the code is shown here with normal Python indentation." },
-{ id: "py-131", src: "Old exams (KAUST test bank) p.22", lesson: "L3",
+{ id: "py-131", src: "Old exams (KAUST test bank) p.22", lesson: "L3", isCompilation: true,
   text: "What is the difference between shallow and deep copies in Python?",
   options: ["Shallow copies create a new object, but do not copy the elements within the object, while deep copies copy the object and the elements within it.", "Shallow copies create a new object and copy the elements within the object, while deep copies do not copy the elements within the object.", "Shallow copies and deep copies are the same.", "There is no difference between shallow and deep copies."],
   answer: 0,
@@ -1056,7 +1057,7 @@ window.QUESTION_BANK["python"] = {
     en: "A shallow copy (`a.copy()`, `a[:]`) makes a new outer list that still points to the **same** inner objects, so changing a nested list shows up in both. `copy.deepcopy(a)` also copies the nested objects, so the two are fully independent.",
     ar: "النسخة السطحية (`a.copy()` أو `a[:]`) تنشئ قائمة خارجية جديدة لكنها تشير لنفس العناصر الداخلية، فتعديل قائمة متداخلة يظهر في الاثنتين. أما `copy.deepcopy(a)` فتنسخ العناصر الداخلية أيضًا فتصبح النسختان مستقلتين تمامًا."
   } },
-{ id: "py-132", src: "Old exams (KAUST test bank) p.36 Q23", lesson: "L3",
+{ id: "py-132", src: "Old exams (KAUST test bank) p.36 Q23", lesson: "L3", isCompilation: true,
   text: "What will be the output of the following Python code:",
   code: "x = [\"cat\", \"dog\", \"elephant\"]\nprint(x[1])",
   options: ["cat", "dog", "elephant", "All of the above", "None of the above"],
@@ -1065,7 +1066,7 @@ window.QUESTION_BANK["python"] = {
     en: "Indexing starts at 0: `x[0]` is \"cat\", `x[1]` is \"dog\". `print` shows the string without quotes.",
     ar: "الفهرسة تبدأ من 0: `x[0]` هي \"cat\" و`x[1]` هي \"dog\"، و`print` تعرض النص بدون علامات تنصيص."
   } },
-{ id: "py-133", src: "Old exams (KAUST test bank) p.51 Q40", lesson: "L3",
+{ id: "py-133", src: "Old exams (KAUST test bank) p.51 Q40", lesson: "L3", isCompilation: true,
   text: "Given `a = [1,2,3,4,5]` and `b = a`, if you execute `b[2] = 10`, what will be the value of `a[2]`?",
   options: ["3", "10", "Error", "None"],
   answer: 1,
@@ -1100,7 +1101,7 @@ window.QUESTION_BANK["python"] = {
     ar: "`keys()` ترجع كائنًا خاصًا اسمه `dict_keys` ويُطبع هكذا: `dict_keys(['a'])`. وهو ليس set ولا list؛ نستخدم `list(d.keys())` إذا أردنا قائمة."
   },
   note: "Only two options are shown in the source." },
-{ id: "py-137", src: "SEVENTEEN test bank (Python) Q9", lesson: "L3",
+{ id: "py-137", src: "SEVENTEEN test bank (Python) Q9", lesson: "L3", isCompilation: true,
   text: "What does this code print?",
   code: "scores = [88, 92, 75]\nscores = scores.sort()\nprint(scores)",
   options: ["[75, 88, 92]", "[92, 88, 75]", "None", "[88, 75, 92]"],
@@ -1109,7 +1110,7 @@ window.QUESTION_BANK["python"] = {
     en: "`sort()` sorts the list **in place** and returns `None`. Assigning that result back to `scores` replaces the list with `None`. Use `scores.sort()` alone, or `scores = sorted(scores)`.",
     ar: "`sort()` ترتب القائمة **في مكانها** وترجع `None`. وعند إسناد الناتج إلى `scores` تُستبدل القائمة بـ `None`. الصحيح `scores.sort()` وحدها أو `scores = sorted(scores)`."
   } },
-{ id: "py-138", src: "SEVENTEEN test bank (Python) Q12", lesson: "L3",
+{ id: "py-138", src: "SEVENTEEN test bank (Python) Q12", lesson: "L3", isCompilation: true,
   text: "Which line creates an empty set in Python?",
   options: ["`s = {}`", "`s = []`", "`s = ()`", "`s = set()`"],
   answer: 3,
@@ -1117,7 +1118,7 @@ window.QUESTION_BANK["python"] = {
     en: "`{}` creates an empty **dictionary**, not a set. `[]` is a list and `()` a tuple. The only way to make an empty set is `set()`.",
     ar: "`{}` تنشئ **قاموسًا** فارغًا وليس set. و`[]` قائمة و`()` tuple. الطريقة الوحيدة لمجموعة فارغة هي `set()`."
   } },
-{ id: "py-139", src: "SEVENTEEN test bank (Python) Q13", lesson: "L3",
+{ id: "py-139", src: "SEVENTEEN test bank (Python) Q13", lesson: "L3", isCompilation: true,
   text: "What does this code print?",
   code: "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(len(a | b), a & b, a - b)",
   options: ["5 {3} {4, 5}", "6 {3} {1, 2}", "5 {3} {1, 2}", "5 {1, 2, 4, 5} {1, 2}"],
@@ -1126,7 +1127,7 @@ window.QUESTION_BANK["python"] = {
     en: "1. `a | b` (union) = {1, 2, 3, 4, 5} → length 5 (3 is counted once)\n2. `a & b` (intersection) = {3}\n3. `a - b` (in a but not b) = {1, 2}",
     ar: "1. `a | b` (الاتحاد) = {1, 2, 3, 4, 5} ← الطول 5 (العدد 3 يُحسب مرة واحدة)\n2. `a & b` (التقاطع) = {3}\n3. `a - b` (في a وليس في b) = {1, 2}"
   } },
-{ id: "py-140", src: "SEVENTEEN test bank (Python) Q14", lesson: "L3",
+{ id: "py-140", src: "SEVENTEEN test bank (Python) Q14", lesson: "L3", isCompilation: true,
   text: "Which line raises a TypeError when creating dictionary keys?",
   options: ["`d[\"name\"] = \"Aisha\"`", "`d[2026] = \"year\"`", "`d[(3, 7)] = \"point\"`", "`d[[3, 7]] = \"point\"`"],
   answer: 3,
@@ -1134,7 +1135,7 @@ window.QUESTION_BANK["python"] = {
     en: "Dictionary keys must be hashable (immutable). Strings, numbers and tuples are fine, but a list is mutable → `TypeError: unhashable type: 'list'`.",
     ar: "مفاتيح القاموس لازم تكون قابلة للـ hash (غير قابلة للتعديل). النصوص والأرقام والـ tuple مقبولة، أما القائمة فقابلة للتعديل ← `TypeError: unhashable type: 'list'`."
   } },
-{ id: "py-141", src: "SEVENTEEN test bank (Python) Q16", lesson: "L3",
+{ id: "py-141", src: "SEVENTEEN test bank (Python) Q16", lesson: "L3", isCompilation: true,
   text: "A program stores the latitude and longitude of a fixed location that must never change while the program runs. Which container fits best?",
   options: ["A list", "A dictionary", "A set", "A tuple"],
   answer: 3,
@@ -1142,7 +1143,7 @@ window.QUESTION_BANK["python"] = {
     en: "A tuple is ordered (latitude stays first, longitude second) and immutable, so the values cannot be changed by accident. A set would lose the order.",
     ar: "الـ tuple مرتب (خط العرض أولًا ثم خط الطول) وغير قابل للتعديل، فلا تتغير القيم بالخطأ. أما set فتفقد الترتيب."
   } },
-{ id: "py-142", src: "Collections questions Q12", lesson: "L3",
+{ id: "py-142", src: "Collections questions Q12", lesson: "L3", isCompilation: true,
   text: "What is printed by the following code?",
   code: "alist = [3, 67, \"cat\", [56, 57, \"dog\"], [], 3.14, False]\nprint(alist[4:])",
   options: ["[[], 3.14, False]", "[[], 3.14]", "[[56, 57, \"dog\"], [], 3.14, False]", "Error"],
@@ -1151,7 +1152,7 @@ window.QUESTION_BANK["python"] = {
     en: "Count indices: 0→3, 1→67, 2→\"cat\", 3→[56, 57, \"dog\"], **4→[]**, 5→3.14, 6→False. `[4:]` runs from index 4 to the end.",
     ar: "نعد الفهارس: 0←3، 1←67، 2←\"cat\"، 3←[56, 57, \"dog\"]، **4←[]**، 5←3.14، 6←False. و`[4:]` من الفهرس 4 حتى النهاية."
   } },
-{ id: "py-143", src: "Collections questions Q13", lesson: "L3",
+{ id: "py-143", src: "Collections questions Q13", lesson: "L3", isCompilation: true,
   text: "What is the type of `m` in: `l = ['w', '7', 0, 9]; m = l[1:2]`?",
   options: ["string", "integer", "list", "tuple"],
   answer: 2,
@@ -1159,7 +1160,7 @@ window.QUESTION_BANK["python"] = {
     en: "Slicing a list always returns a **list**, even with one element: `m` is `['7']`. Indexing (`l[1]`) would give the string `'7'`.",
     ar: "التقطيع (slicing) يرجع **قائمة** دائمًا حتى لو فيها عنصر واحد: `m` هي `['7']`. أما `l[1]` فيعطي النص `'7'`."
   } },
-{ id: "py-144", src: "Collections questions Q23", lesson: "L3",
+{ id: "py-144", src: "Collections questions Q23", lesson: "L3", isCompilation: true,
   text: "What is the purpose of the `.sort()` method?",
   options: ["To reverse a list", "To sort a list in ascending order inplace", "To return a sorted copy of the list", "To shuffle the list"],
   answer: 1,
@@ -1167,7 +1168,7 @@ window.QUESTION_BANK["python"] = {
     en: "`list.sort()` reorders the list itself (ascending by default) and returns `None`. A sorted **copy** comes from `sorted(list)`.",
     ar: "`list.sort()` ترتب القائمة نفسها (تصاعديًا افتراضيًا) وترجع `None`. أما النسخة المرتبة فتأتي من `sorted(list)`."
   } },
-{ id: "py-145", src: "Collections questions Q24", lesson: "L3",
+{ id: "py-145", src: "Collections questions Q24", lesson: "L3", isCompilation: true,
   text: "How does a set differ from a list?",
   options: ["A set is ordered", "A set allows duplicates", "A set is unordered and unique", "A set is immutable"],
   answer: 2,
@@ -1175,7 +1176,7 @@ window.QUESTION_BANK["python"] = {
     en: "A set has no order (no indexing) and keeps each value once: `{1, 1, 2}` → `{1, 2}`. Sets are mutable (`add`, `remove`); the immutable version is `frozenset`.",
     ar: "المجموعة بلا ترتيب (لا فهرسة) وتحفظ كل قيمة مرة واحدة: `{1, 1, 2}` ← `{1, 2}`. وهي قابلة للتعديل (`add` و`remove`)؛ النسخة الثابتة هي `frozenset`."
   } },
-{ id: "py-146", src: "Collections questions Q78", lesson: "L3",
+{ id: "py-146", src: "Collections questions Q78", lesson: "L3", isCompilation: true,
   text: "How do you access the value associated with key `'A'` in dictionary `d = {'A': 1, 'B': 2}`?",
   options: ["`d`", "`d['A']`", "`d.get(1)`", "`d.A`"],
   answer: 1,
@@ -1183,7 +1184,7 @@ window.QUESTION_BANK["python"] = {
     en: "Use square brackets with the key: `d['A']` → `1`. `d.get(1)` looks for the key `1` (returns `None`), and `d.A` is attribute syntax, which dictionaries do not support.",
     ar: "نستخدم الأقواس المربعة مع المفتاح: `d['A']` ← `1`. أما `d.get(1)` فتبحث عن المفتاح `1` (ترجع `None`)، و`d.A` صيغة خاصية لا يدعمها القاموس."
   } },
-{ id: "py-147", src: "Collections questions Q103", lesson: "L3",
+{ id: "py-147", src: "Collections questions Q103", lesson: "L3", isCompilation: true,
   text: "Which of the following is an immutable data type in Python?",
   options: ["List", "Dictionary", "Set", "Tuple"],
   answer: 3,
@@ -1191,7 +1192,7 @@ window.QUESTION_BANK["python"] = {
     en: "A tuple cannot be changed after creation. Lists, dictionaries and sets can all be modified in place.",
     ar: "الـ tuple لا يمكن تعديله بعد إنشائه، أما القوائم والقواميس والمجموعات فكلها قابلة للتعديل."
   } },
-{ id: "py-148", src: "Collections questions Q117", lesson: "L3",
+{ id: "py-148", src: "Collections questions Q117", lesson: "L3", isCompilation: true,
   text: "Which Python error occurs if you try to access a key that doesn't exist in a dictionary?",
   options: ["IndexError", "ValueError", "KeyError", "NameError"],
   answer: 2,
@@ -1199,7 +1200,7 @@ window.QUESTION_BANK["python"] = {
     en: "A missing dictionary key raises **KeyError**. IndexError is for list/tuple positions out of range. Use `d.get(key)` to get `None` instead of an error.",
     ar: "المفتاح غير الموجود يعطي **KeyError**. أما IndexError فللفهرس خارج حدود القائمة. ويمكن استخدام `d.get(key)` لتحصل على `None` بدل الخطأ."
   } },
-{ id: "py-149", src: "Collections questions Q118", lesson: "L3",
+{ id: "py-149", src: "Collections questions Q118", lesson: "L3", isCompilation: true,
   text: "How do you remove the last item from a list?",
   options: ["`list.remove_last()`", "`list.pop()`", "`list.delete(-1)`", "`list.end()`"],
   answer: 1,
@@ -1207,7 +1208,7 @@ window.QUESTION_BANK["python"] = {
     en: "`pop()` with no argument removes and returns the last item. (`pop(0)` removes the first.) The other methods do not exist.",
     ar: "`pop()` بدون معامل تحذف آخر عنصر وترجعه. (`pop(0)` تحذف الأول.) والدوال الأخرى غير موجودة."
   } },
-{ id: "py-150", src: "Collections questions Q123", lesson: "L3",
+{ id: "py-150", src: "Collections questions Q123", lesson: "L3", isCompilation: true,
   text: "Can a tuple be a dictionary key?",
   options: ["Yes, because it is immutable", "No, because it is a sequence", "Yes, but only if empty", "No, never"],
   answer: 0,
@@ -1215,7 +1216,7 @@ window.QUESTION_BANK["python"] = {
     en: "Keys must be hashable, and tuples are immutable, so `d[(3, 7)] = \"point\"` works. (Exception: a tuple that contains a list is not hashable.)",
     ar: "المفاتيح لازم تكون قابلة للـ hash، والـ tuple غير قابل للتعديل، فـ `d[(3, 7)] = \"point\"` تعمل. (استثناء: tuple يحتوي قائمة لا يصلح.)"
   } },
-{ id: "py-151", src: "Collections questions Q135", lesson: "L3",
+{ id: "py-151", src: "Collections questions Q135", lesson: "L3", isCompilation: true,
   text: "What is the value of `len({'a': 1, 'b': 2})`?",
   options: ["1", "2", "4", "0"],
   answer: 1,
@@ -1223,7 +1224,7 @@ window.QUESTION_BANK["python"] = {
     en: "`len` of a dictionary counts its key–value **pairs**: there are 2.",
     ar: "`len` للقاموس يعد **الأزواج** (مفتاح وقيمة): يوجد زوجان."
   } },
-{ id: "py-152", src: "Collections questions Q156", lesson: "L3",
+{ id: "py-152", src: "Collections questions Q156", lesson: "L3", isCompilation: true,
   text: "Can you modify a tuple after creation?",
   options: ["Yes", "No", "Only if it contains a list", "Only using special methods"],
   answer: 1,
@@ -1401,6 +1402,15 @@ window.QUESTION_BANK["python"] = {
     en: "`count(7)` returns 0 when 7 is absent. `index(7)` raises a ValueError instead of returning `-1` or `None`.",
     ar: "`count(7)` ترجع 0 إذا لم يوجد 7. أما `index(7)` فتعطي ValueError بدل أن ترجع `-1` أو `None`."
   } },
+{ id: "py-376", src: "KA AI Mock Placement Exam Q18", lesson: "L3", isCompilation: true,
+  text: "A data scientist processes hierarchical data. What is the output?",
+  code: "data = {\n    'level1': {\n        'level2a': {'value': 10},\n        'level2b': {'value': 20}\n    }\n}\nresult = sum(v['value'] for k, v in data['level1'].items())\nprint(result)",
+  options: ["10", "20", "30", "40"],
+  answer: 2,
+  explanation: {
+    en: "`data['level1']` has two inner dictionaries; their `'value'` entries are 10 and 20, and `sum` adds them: 30.",
+    ar: "`data['level1']` فيه قاموسان داخليان، وقيمتا `'value'` فيهما 10 و20، و`sum` تجمعهما: 30."
+  } },
 { id: "py-031", src: "p31", lesson: "L4",
   text: "What does this code print?",
   code: "x = 5\nif 1 < x < 3:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
@@ -1486,7 +1496,7 @@ window.QUESTION_BANK["python"] = {
     en: "`input()` returns the string `\"25\"`. Comparing a `str` with an `int` using `>=` is not supported, so Python raises `TypeError: '>=' not supported between instances of 'str' and 'int'`. Fix: `age = int(input(...))`.",
     ar: "الدالة `input()` تُرجع النص `\"25\"`، ومقارنة نص بعدد صحيح باستخدام `>=` غير مدعومة، فيظهر `TypeError`. الحل: `age = int(input(...))`."
   } },
-{ id: "py-153", src: "Old exams (KAUST test bank) p.32 Q17", lesson: "L4",
+{ id: "py-153", src: "Old exams (KAUST test bank) p.32 Q17", lesson: "L4", isCompilation: true,
   text: "What will be the output of the Python code:",
   code: "x = 5\nif x%2 ==0:\n    print(\"True\")\n\nelse:\n    print(\"False\")",
   options: ["True", "False", "5", "2", "None of the above"],
@@ -1495,7 +1505,7 @@ window.QUESTION_BANK["python"] = {
     en: "`5 % 2` is `1`, so `x % 2 == 0` is False and the `else` branch runs, printing the string `False`.",
     ar: "`5 % 2` يساوي `1`، فالشرط `x % 2 == 0` خاطئ ويُنفَّذ `else` ويطبع النص `False`."
   } },
-{ id: "py-154", src: "SEVENTEEN test bank (Python) Q17", lesson: "L4",
+{ id: "py-154", src: "SEVENTEEN test bank (Python) Q17", lesson: "L4", isCompilation: true,
   text: "In a condition without parentheses, in what order does Python evaluate logical operators?",
   options: ["`and` first, then `or`, then `not`", "`or` first, then `and`, then `not`", "`not` first, then `and`, then `or`", "Strictly left to right with equal priority"],
   answer: 2,
@@ -1503,7 +1513,7 @@ window.QUESTION_BANK["python"] = {
     en: "Precedence is `not` > `and` > `or`. So `not a or b and c` means `(not a) or (b and c)`.",
     ar: "الأولوية: `not` ثم `and` ثم `or`. إذن `not a or b and c` تعني `(not a) or (b and c)`."
   } },
-{ id: "py-155", src: "SEVENTEEN test bank (Python) Q18", lesson: "L4",
+{ id: "py-155", src: "SEVENTEEN test bank (Python) Q18", lesson: "L4", isCompilation: true,
   text: "What does this code print?",
   code: "is_member = True\nage = 30\nhas_card = False\nif is_member or age > 65 and has_card:\n    print(\"Discount\")\nelse:\n    print(\"No discount\")",
   options: ["Discount", "No discount", "A TypeError is raised", "Discount and then No discount"],
@@ -1512,7 +1522,7 @@ window.QUESTION_BANK["python"] = {
     en: "`and` binds tighter, so the condition is `is_member or (age > 65 and has_card)` = `True or False` = `True` → `Discount`.",
     ar: "`and` أولويتها أعلى، فالشرط هو `is_member or (age > 65 and has_card)` = `True or False` = `True` ← `Discount`."
   } },
-{ id: "py-156", src: "SEVENTEEN test bank (Python) Q19", lesson: "L4",
+{ id: "py-156", src: "SEVENTEEN test bank (Python) Q19", lesson: "L4", isCompilation: true,
   text: "The user presses Enter without typing anything (so `name` is `\"\"`). What does this code print?",
   code: "name = input(\"Name: \")\nif len(name) > 0 and name[0] == \"A\":\n    print(\"Starts with A\")\nelse:\n    print(\"Does not start with A\")",
   options: ["Starts with A", "Does not start with A", "An IndexError is raised", "Nothing is printed"],
@@ -1521,7 +1531,7 @@ window.QUESTION_BANK["python"] = {
     en: "`len(name) > 0` is False, and `and` **short-circuits**: Python never evaluates `name[0]`, so no IndexError. The `else` branch runs.",
     ar: "`len(name) > 0` خاطئ، و`and` **تختصر التقييم**: بايثون لا تحسب `name[0]` أصلًا فلا يحدث IndexError، ويُنفَّذ `else`."
   } },
-{ id: "py-157", src: "SEVENTEEN test bank (Python) Q20", lesson: "L4",
+{ id: "py-157", src: "SEVENTEEN test bank (Python) Q20", lesson: "L4", isCompilation: true,
   text: "What does this code print?",
   code: "score = 95\nif score >= 90:\n    print(\"A\")\nif score >= 70:\n    print(\"B\")\nif score >= 50:\n    print(\"C\")",
   options: ["Only A", "A and then B", "A, then B, then C", "Only C"],
@@ -1530,7 +1540,7 @@ window.QUESTION_BANK["python"] = {
     en: "These are three **separate** `if` statements, so each one is checked. 95 passes all three. With `if / elif / elif` only `A` would print.",
     ar: "هذه ثلاث جمل `if` **منفصلة** فيُفحص كل منها، و95 تحقق الثلاثة. لو كانت `if / elif / elif` لطُبع `A` فقط."
   } },
-{ id: "py-158", src: "Collections questions Q16", lesson: "L4",
+{ id: "py-158", src: "Collections questions Q16", lesson: "L4", isCompilation: true,
   text: "What is the purpose of `elif`?",
   options: ["To start a loop", "To specify additional conditions after an if", "To handle errors", "To define a function"],
   answer: 1,
@@ -1538,7 +1548,7 @@ window.QUESTION_BANK["python"] = {
     en: "`elif` (\"else if\") adds another condition that is checked only if the previous `if`/`elif` conditions were False.",
     ar: "`elif` (أي \"وإلا إذا\") تضيف شرطًا آخر يُفحص فقط إذا كانت الشروط السابقة خاطئة."
   } },
-{ id: "py-159", src: "Collections questions Q95", lesson: "L4",
+{ id: "py-159", src: "Collections questions Q95", lesson: "L4", isCompilation: true,
   text: "What is the output of `bool([])`?",
   options: ["True", "False", "None", "Error"],
   answer: 1,
@@ -1546,7 +1556,7 @@ window.QUESTION_BANK["python"] = {
     en: "Empty containers (`[]`, `{}`, `\"\"`, `()`) are \"falsy\", so `bool([])` is `False`. A non-empty list is `True`.",
     ar: "الحاويات الفارغة (`[]` و`{}` و`\"\"` و`()`) تُعتبر False، فـ `bool([])` يساوي `False`، والقائمة غير الفارغة `True`."
   } },
-{ id: "py-160", src: "Collections questions Q138", lesson: "L4",
+{ id: "py-160", src: "Collections questions Q138", lesson: "L4", isCompilation: true,
   text: "What is the output of `100 > 50 and 50 > 10`?",
   options: ["True", "False", "100", "Error"],
   answer: 0,
@@ -1554,7 +1564,7 @@ window.QUESTION_BANK["python"] = {
     en: "Both comparisons are True, and `True and True` is `True`.",
     ar: "المقارنتان صحيحتان، و`True and True` يساوي `True`."
   } },
-{ id: "py-161", src: "Collections questions Q157", lesson: "L4",
+{ id: "py-161", src: "Collections questions Q157", lesson: "L4", isCompilation: true,
   text: "What is the result of `bool(0)`?",
   options: ["True", "False", "None", "Error"],
   answer: 1,
@@ -1749,7 +1759,7 @@ window.QUESTION_BANK["python"] = {
     en: "`grades.items()` yields `(key, value)` pairs, which unpack into `name, score`. Looping over `grades` or `grades.keys()` gives only the key strings (unpacking `\"Aisha\"` into two names fails), and option B leaves `score` undefined.",
     ar: "`grades.items()` تعطي أزواج `(key, value)` تُفكّ إلى `name, score`. أما المرور على `grades` أو `grades.keys()` فيعطي المفاتيح فقط (وفكّ `\"Aisha\"` إلى متغيرين يفشل)، والخيار B يترك `score` غير معرّف."
   } },
-{ id: "py-045", src: "p47", lesson: "L5",
+{ id: "py-045", src: "p47", lesson: "L5", isCompilation: true,
   text: "Which line builds the same list as this loop?",
   code: "squares = []\nfor n in numbers:\n    squares.append(n * n)",
   options: ["`squares = {n * n for n in numbers}`", "`squares = [for n in numbers: n * n]`", "`squares = [n in numbers for n * n]`", "`squares = [n * n for n in numbers]`"],
@@ -1767,7 +1777,7 @@ window.QUESTION_BANK["python"] = {
     en: "The loop prints one line per element: `Hello Aisha`, `Hello Omar`, `Hello Laila`. The second line is `Hello Omar`.",
     ar: "تطبع الحلقة سطرًا لكل عنصر: `Hello Aisha` ثم `Hello Omar` ثم `Hello Laila`. السطر الثاني هو `Hello Omar`."
   } },
-{ id: "py-047", src: "p49", lesson: "L5",
+{ id: "py-047", src: "p49", lesson: "L5", isCompilation: true,
   text: "What does this code print?",
   code: "scores = [10, 20, 30]\nfor s in scores:\n    total = 0\n    total += s\nprint(total)",
   options: ["`60`", "An error is raised", "`0`", "`30`"],
@@ -1785,7 +1795,7 @@ window.QUESTION_BANK["python"] = {
     en: "`range(1, 4)` gives 1, 2, 3 (3 values). For each of the 3 rows, the inner loop prints 3 lines and then `print(\"---\")` prints 1 more line (it is inside the outer loop).\nTotal = 3 × (3 + 1) = **12**.",
     ar: "`range(1, 4)` يعطي 1، 2، 3 (ثلاث قيم). لكل صف من الصفوف الثلاثة تطبع الحلقة الداخلية 3 أسطر ثم يطبع `print(\"---\")` سطرًا إضافيًا (لأنه داخل الحلقة الخارجية).\nالمجموع = 3 × (3 + 1) = **12**."
   } },
-{ id: "py-049", src: "p51", lesson: "L5",
+{ id: "py-049", src: "p51", lesson: "L5", isCompilation: true,
   text: "What does `pass` do when it is the body of a loop?",
   options: ["It skips the rest of the current iteration and moves on", "It ends the loop at once, in the same way as `break`", "It makes the loop body run one extra time at the end", "Nothing; it is a placeholder so the empty body is valid"],
   answer: 3,
@@ -1802,7 +1812,7 @@ window.QUESTION_BANK["python"] = {
     en: "The loop runs 3 times, multiplying by 3 each time:\n1. 2 × 3 = 6\n2. 6 × 3 = 18\n3. 18 × 3 = 54",
     ar: "تتكرر الحلقة 3 مرات وتضرب في 3 كل مرة:\n1. 2 × 3 = 6\n2. 6 × 3 = 18\n3. 18 × 3 = 54"
   } },
-{ id: "py-162", src: "Old exams (KAUST test bank) p.35 Q20", lesson: "L5",
+{ id: "py-162", src: "Old exams (KAUST test bank) p.35 Q20", lesson: "L5", isCompilation: true,
   text: "What will be the output of the following Python code:",
   code: "x = 1\ny = [ ]\nwhile x<5:\n  y.append(x)\n  x+=1\n\nprint(y)",
   options: ["[1, 2, 3, 4]", "[1, 2, 3, 4,5]", "[1, 2, 3]", "5", "None of the above"],
@@ -1811,7 +1821,7 @@ window.QUESTION_BANK["python"] = {
     en: "The loop appends x while x < 5: 1, 2, 3, 4. When x reaches 5 the condition fails, so 5 is never appended.",
     ar: "الحلقة تضيف x ما دام x < 5: ‏1 و2 و3 و4. عندما يصل x إلى 5 يفشل الشرط فلا يُضاف 5."
   } },
-{ id: "py-163", src: "Old exams (KAUST test bank) p.37 Q25", lesson: "L5",
+{ id: "py-163", src: "Old exams (KAUST test bank) p.37 Q25", lesson: "L5", isCompilation: true,
   text: "The output for the Python code below is",
   code: "[val for val in np.arange(10) if val%5 ==0]",
   options: ["[0,1,2,3,4,5,6,7,8,9]", "[0,5,10]", "[0,5]", "None of the above"],
@@ -1821,7 +1831,7 @@ window.QUESTION_BANK["python"] = {
     ar: "`np.arange(10)` تعطي 0 إلى 9 (و10 غير داخل). والشرط يُبقي القيم القابلة للقسمة على 5: ‏0 و5."
   },
   note: "In NumPy 2 the items print as np.int64(0), np.int64(5); the values are 0 and 5." },
-{ id: "py-164", src: "SEVENTEEN test bank (Python) Q21", lesson: "L5",
+{ id: "py-164", src: "SEVENTEEN test bank (Python) Q21", lesson: "L5", isCompilation: true,
   text: "What does this code print?",
   code: "numbers = [4, 7, -1, 3, 8]\nfor n in numbers:\n    if n < 0:\n        break\n    print(n, end=\" \")",
   options: ["4 7 -1", "4 7", "4 7 3 8", "4"],
@@ -1830,7 +1840,7 @@ window.QUESTION_BANK["python"] = {
     en: "4 and 7 are printed. At -1, `break` ends the whole loop **before** the print, so neither -1 nor anything after it is printed.",
     ar: "يُطبع 4 و7. عند -1 ينهي `break` الحلقة كلها **قبل** الطباعة، فلا يُطبع -1 ولا ما بعده."
   } },
-{ id: "py-165", src: "SEVENTEEN test bank (Python) Q23", lesson: "L5",
+{ id: "py-165", src: "SEVENTEEN test bank (Python) Q23", lesson: "L5", isCompilation: true,
   text: "What does this code print?",
   code: "for n in [3, 5, 7]:\n    if n % 2 == 0:\n        print(\"even found\")\n        break\nelse:\n    print(\"no even number\")",
   options: ["even found", "no even number (printed once)", "no even number (printed three times)", "Nothing is printed"],
@@ -1839,7 +1849,7 @@ window.QUESTION_BANK["python"] = {
     en: "The `else` belongs to the **for loop**, not the `if`. It runs once, after the loop finishes without hitting `break`. All numbers are odd, so `break` never runs.",
     ar: "الـ `else` هنا تابعة **للحلقة** وليس لـ `if`، وتُنفَّذ مرة واحدة بعد انتهاء الحلقة بدون `break`. كل الأرقام فردية فلم يحدث `break`."
   } },
-{ id: "py-166", src: "Collections questions Q4", lesson: "L5",
+{ id: "py-166", src: "Collections questions Q4", lesson: "L5", isCompilation: true,
   text: "How many elements will this list comprehension generate: `[x for x in range(5) if x % 2 == 0]`?",
   options: ["5", "2", "3", "4"],
   answer: 2,
@@ -1847,7 +1857,7 @@ window.QUESTION_BANK["python"] = {
     en: "`range(5)` is 0–4; the even ones are 0, 2, 4 → 3 elements. (0 is even.)",
     ar: "`range(5)` من 0 إلى 4، والزوجية منها 0 و2 و4 ← 3 عناصر. (الصفر زوجي.)"
   } },
-{ id: "py-167", src: "Collections questions Q14", lesson: "L5",
+{ id: "py-167", src: "Collections questions Q14", lesson: "L5", isCompilation: true,
   text: "Which loop is best for iterating over a fixed sequence or iterable?",
   options: ["for", "while", "do-while", "if"],
   answer: 0,
@@ -1855,7 +1865,7 @@ window.QUESTION_BANK["python"] = {
     en: "`for` walks through each item of a sequence directly. `while` suits loops that run until a condition changes; Python has no `do-while`, and `if` is not a loop.",
     ar: "`for` تمر على كل عنصر في التسلسل مباشرة. `while` تناسب التكرار حتى يتغير شرط؛ وبايثون لا تحتوي `do-while`، و`if` ليست حلقة."
   } },
-{ id: "py-168", src: "Collections questions Q15", lesson: "L5",
+{ id: "py-168", src: "Collections questions Q15", lesson: "L5", isCompilation: true,
   text: "How does `break` differ from `continue`?",
   options: ["break stops the loop, continue skips an iteration", "continue exits the loop entirely", "They are the same", "break restarts the loop"],
   answer: 0,
@@ -1863,7 +1873,7 @@ window.QUESTION_BANK["python"] = {
     en: "`break` exits the loop completely. `continue` skips the rest of the current iteration and moves on to the next one.",
     ar: "`break` يخرج من الحلقة نهائيًا. أما `continue` فيتخطى بقية الدورة الحالية وينتقل للدورة التالية."
   } },
-{ id: "py-169", src: "Collections questions Q136", lesson: "L5",
+{ id: "py-169", src: "Collections questions Q136", lesson: "L5", isCompilation: true,
   text: "What does `range(3)` generate?",
   options: ["1, 2, 3", "0, 1, 2", "0, 1, 2, 3", "1, 2"],
   answer: 1,
@@ -2051,6 +2061,33 @@ window.QUESTION_BANK["python"] = {
     en: "Looping over a set works and visits each element once, but sets have no order, so the order is not guaranteed.",
     ar: "المرور على الـ set يعمل ويزور كل عنصر مرة واحدة، لكن المجموعة بلا ترتيب فلا يوجد ترتيب مضمون."
   } },
+{ id: "py-377", src: "KA AI Mock Placement Exam Q1", lesson: "L5", isCompilation: true,
+  text: "A data scientist processes nested dictionaries. What is the output?",
+  code: "data = {'A': {'x': 1, 'y': 2},\n        'B': {'x': 3, 'y': 4}}\nresult = {k: v['x'] * v['y']\n          for k, v in data.items()\n          if v['x'] > 1}\nprint(sum(result.values()))",
+  options: ["7", "12", "10", "14"],
+  answer: 1,
+  explanation: {
+    en: "The `if v['x'] > 1` filter drops 'A' (x = 1) and keeps 'B' (x = 3). So `result = {'B': 3 * 4}` = `{'B': 12}`, and the sum of its values is 12.",
+    ar: "الشرط `if v['x'] > 1` يستبعد 'A' (x = 1) ويُبقي 'B' (x = 3). إذن `result = {'B': 12}` ومجموع قيمه 12."
+  } },
+{ id: "py-378", src: "KA AI Mock Placement Exam Q3", lesson: "L5", isCompilation: true,
+  text: "A student manipulates lists with list comprehensions. What is printed?",
+  code: "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nresult = [row[i] for i in range(3)\n          for row in matrix if i < len(row)]\nprint(len(result))",
+  options: ["3", "6", "9", "12"],
+  answer: 2,
+  explanation: {
+    en: "The comprehension has two loops: 3 values of `i` × 3 rows. The condition `i < len(row)` is always True (each row has 3 items), so 9 items are collected.",
+    ar: "الـ comprehension فيه حلقتان: 3 قيم لـ `i` × 3 صفوف. والشرط `i < len(row)` صحيح دائمًا (كل صف فيه 3 عناصر)، فيُجمع 9 عناصر."
+  } },
+{ id: "py-379", src: "KA AI Mock Placement Exam Q26", lesson: "L5", isCompilation: true,
+  text: "A student processes a list of dictionaries. What is the output?",
+  code: "students = [\n    {'name': 'Ali', 'score': 85},\n    {'name': 'Sara', 'score': 92},\n    {'name': 'Ahmed', 'score': 78}\n]\nresult = [s['name'] for s in students if s['score'] > 80]\nprint(len(result))",
+  options: ["1", "2", "3", "0"],
+  answer: 1,
+  explanation: {
+    en: "Only Ali (85) and Sara (92) have a score above 80, so the list has 2 names.",
+    ar: "فقط علي (85) وسارة (92) درجتهما فوق 80، فالقائمة فيها اسمان."
+  } },
 { id: "py-051", src: "p53", lesson: "L6",
   text: "In this recursive function, what is the job of the lines `if n == 1:` and `return 1`?",
   code: "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
@@ -2078,7 +2115,7 @@ window.QUESTION_BANK["python"] = {
     en: "The parameter `scores` refers to the **same** list object as `my_scores`. `append` changes that list in place, so the change is visible outside the function. `append` adds at the end.",
     ar: "المعامل `scores` يشير إلى **نفس** كائن القائمة `my_scores`. الدالة `append` تعدّل القائمة في مكانها، لذا يظهر التغيير خارج الدالة، وتضيف العنصر في النهاية."
   } },
-{ id: "py-054", src: "p56", lesson: "L6",
+{ id: "py-054", src: "p56", lesson: "L6", isCompilation: true,
   text: "A function is defined as `def introduce(name, city):`. Which call causes an error?",
   options: ["`introduce(city=\"Thuwal\", name=\"Aisha\")`", "`introduce(\"Aisha\", city=\"Thuwal\")`", "`introduce(name=\"Aisha\", \"Thuwal\")`", "`introduce(\"Aisha\", \"Thuwal\")`"],
   answer: 2,
@@ -2113,7 +2150,7 @@ window.QUESTION_BANK["python"] = {
     en: "`scores.sort()` sorts the caller's list **in place** (same object as `marks`), making it `[70, 80, 95]`. `scores[-1]` is the last item, `95`. So the function also changed `marks` as a side effect.",
     ar: "`scores.sort()` ترتب القائمة **في مكانها** (وهي نفس كائن `marks`) فتصبح `[70, 80, 95]`. و`scores[-1]` هو آخر عنصر `95`. أي أن الدالة غيّرت `marks` كأثر جانبي."
   } },
-{ id: "py-058", src: "p60", lesson: "L6",
+{ id: "py-058", src: "p60", lesson: "L6", isCompilation: true,
   text: "What does this code print?",
   code: "def add_score(scores, new):\n    return scores + [new]\nmy_scores = [88, 92]\nupdated = add_score(my_scores, 75)\nprint(my_scores, updated)",
   options: ["`[88, 92] None`", "`[88, 92, 75] None`", "`[88, 92] [88, 92, 75]`", "`[88, 92, 75] [88, 92, 75]`"],
@@ -2139,7 +2176,7 @@ window.QUESTION_BANK["python"] = {
     en: "Good design: **one function, one job**. Separate functions such as `average()`, `letter_grade()` and `print_report()` are easier to read, test, reuse and fix.",
     ar: "التصميم الجيد: **دالة واحدة لمهمة واحدة**. دوال منفصلة مثل `average()` و`letter_grade()` و`print_report()` أسهل في القراءة والاختبار وإعادة الاستخدام والإصلاح."
   } },
-{ id: "py-170", src: "Old exams (KAUST test bank) p.23", lesson: "L6",
+{ id: "py-170", src: "Old exams (KAUST test bank) p.23", lesson: "L6", isCompilation: true,
   text: "What is the purpose of the map function in Python?",
   options: ["To apply a given function to each item of an iterable and return a list of the results.", "To filter elements of an iterable based on a function.", "To create a new list based on an existing list.", "To iterate over two or more iterables in parallel."],
   answer: 0,
@@ -2148,7 +2185,7 @@ window.QUESTION_BANK["python"] = {
     ar: "`map(f, items)` تطبّق الدالة `f` على كل عنصر، مثل `list(map(str.upper, [\"a\", \"b\"]))` ← `['A', 'B']`. أما التصفية فهي `filter()`، والمرور على عدة تسلسلات معًا هو `zip()`."
   },
   note: "In Python 3, map() returns a lazy map object (an iterator), not a list; wrap it in list() to see the results." },
-{ id: "py-171", src: "SEVENTEEN test bank (Python) Q25", lesson: "L6",
+{ id: "py-171", src: "SEVENTEEN test bank (Python) Q25", lesson: "L6", isCompilation: true,
   text: "What does this code print?",
   code: "def show_add(a, b):\n    print(a + b)\ntotal = show_add(2, 3)\nprint(total)",
   options: ["5, then 5 on the next line", "5 only", "5, then None on the next line", "None only"],
@@ -2157,7 +2194,7 @@ window.QUESTION_BANK["python"] = {
     en: "Calling `show_add` **prints** 5, but the function has no `return`, so it returns `None`. That `None` is stored in `total` and printed next.",
     ar: "استدعاء `show_add` **يطبع** 5، لكن الدالة لا تحتوي `return` فترجع `None`، وتُخزَّن في `total` ثم تُطبع."
   } },
-{ id: "py-172", src: "SEVENTEEN test bank (Python) Q26", lesson: "L6",
+{ id: "py-172", src: "SEVENTEEN test bank (Python) Q26", lesson: "L6", isCompilation: true,
   text: "What does this code print?",
   code: "message = \"global\"\ndef show():\n    message = \"local\"\n    print(message, end=\" \")\nshow()\nprint(message)",
   options: ["local global", "local local", "global global", "global local"],
@@ -2166,7 +2203,7 @@ window.QUESTION_BANK["python"] = {
     en: "Assigning `message` inside the function creates a new **local** variable; the global one is untouched. Inside: `local`; outside: `global`. (Changing the global would need `global message`.)",
     ar: "الإسناد داخل الدالة ينشئ متغيرًا **محليًا** جديدًا ولا يغيّر المتغير العام. داخلها: `local`، وخارجها: `global`. (لتعديل العام نحتاج `global message`.)"
   } },
-{ id: "py-173", src: "Collections questions Q92", lesson: "L6",
+{ id: "py-173", src: "Collections questions Q92", lesson: "L6", isCompilation: true,
   text: "Which Python keyword is used to define a function?",
   options: ["func", "def", "function", "define"],
   answer: 1,
@@ -2174,7 +2211,7 @@ window.QUESTION_BANK["python"] = {
     en: "Functions are defined with `def name(params):`. `function` is JavaScript and `func` is Go/Swift.",
     ar: "الدوال تُعرَّف بـ `def name(params):`. أما `function` فمن JavaScript و`func` من Go وSwift."
   } },
-{ id: "py-174", src: "Collections questions Q108", lesson: "L6",
+{ id: "py-174", src: "Collections questions Q108", lesson: "L6", isCompilation: true,
   text: "`lambda x: x + 1` is an example of:",
   options: ["A named function", "An anonymous function", "A recursive function", "A generator"],
   answer: 1,
@@ -2182,7 +2219,7 @@ window.QUESTION_BANK["python"] = {
     en: "`lambda` creates a small function without a name (anonymous), usually passed straight to `sorted`, `map`, etc.",
     ar: "`lambda` تنشئ دالة صغيرة بدون اسم (مجهولة)، وغالبًا تُمرَّر مباشرة إلى `sorted` أو `map`."
   } },
-{ id: "py-175", src: "Collections questions Q137", lesson: "L6",
+{ id: "py-175", src: "Collections questions Q137", lesson: "L6", isCompilation: true,
   text: "Which keyword is used to return a value from a function?",
   options: ["give", "send", "return", "output"],
   answer: 2,
@@ -2389,7 +2426,7 @@ window.QUESTION_BANK["python"] = {
     en: "Without `__str__`/`__repr__`, Python uses the default from `object`, e.g. `<__main__.Student object at 0x7f...>`. It does not look at your attributes. (The `Student(name='Aisha')` style comes from dataclasses, not plain classes.)",
     ar: "بدون `__str__` أو `__repr__` يستخدم بايثون التمثيل الافتراضي من `object` مثل `<__main__.Student object at 0x7f...>` ولا ينظر إلى الخصائص. (الشكل `Student(name='Aisha')` يأتي من dataclasses وليس من الأصناف العادية)."
   } },
-{ id: "py-063", src: "p66 (also p67)", lesson: "L7",
+{ id: "py-063", src: "p66 (also p67)", lesson: "L7", isCompilation: true,
   text: "What happens when this code runs?",
   code: "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    @property\n    def area(self):\n        return self.width * self.height\nr = Rectangle(3, 4)\nr.area = 50\nprint(r.area)",
   options: ["A `TypeError`, because `area` is a method", "It prints 12; the assignment is quietly ignored", "It prints 50", "An `AttributeError`, because `area` has no setter"],
@@ -2416,7 +2453,7 @@ window.QUESTION_BANK["python"] = {
     en: "\"**is a**\" → inheritance (a student *is a* person). \"**has a**\" → composition. A course *has* students, so `Course` stores a list of `Student` objects as an attribute.",
     ar: "عبارة «**هو نوع من** (is a)» ← وراثة (الطالب هو شخص). وعبارة «**يملك** (has a)» ← تركيب (composition). المقرر *يملك* طلابًا، لذا يخزن `Course` قائمة كائنات `Student` كخاصية."
   } },
-{ id: "py-066", src: "p70", lesson: "L7",
+{ id: "py-066", src: "p70", lesson: "L7", isCompilation: true,
   text: "Which statement about `self` in a method such as `def greet(self):` is correct?",
   options: ["`self` gets the object the method was called on; the name is a convention", "`self` has to be passed by hand on every call, as in `a.greet(a)`", "`self` gets the class itself, so all objects of the class share a single `self`", "`self` is a reserved Python keyword, so renaming it makes the method fail"],
   answer: 0,
@@ -2460,7 +2497,7 @@ window.QUESTION_BANK["python"] = {
     en: "A default value is created **once**, when the function is defined. Both objects therefore share the **same** default list, so appending through `a` is visible through `o`. Fix: `scores=None` and then `self.scores = [] if scores is None else scores`.",
     ar: "القيمة الافتراضية تُنشأ **مرة واحدة** عند تعريف الدالة، لذا يتشارك الكائنان **نفس** القائمة الافتراضية، والإضافة عبر `a` تظهر عبر `o`. الحل: `scores=None` ثم `self.scores = [] if scores is None else scores`."
   } },
-{ id: "py-176", src: "Old exams (KAUST test bank) p.46 Q23", lesson: "L7",
+{ id: "py-176", src: "Old exams (KAUST test bank) p.46 Q23", lesson: "L7", isCompilation: true,
   text: "Which keyword is used to define a class in Python?",
   options: ["struct", "class", "define", "type"],
   answer: 1,
@@ -2468,7 +2505,7 @@ window.QUESTION_BANK["python"] = {
     en: "Classes start with `class Name:`. `struct` is C, and `type` is a built-in function, not the keyword for defining classes.",
     ar: "الأصناف تبدأ بـ `class Name:`. أما `struct` فمن لغة C، و`type` دالة مدمجة وليست الكلمة المحجوزة لتعريف الأصناف."
   } },
-{ id: "py-177", src: "Old exams (KAUST test bank) p.46 Q24", lesson: "L7",
+{ id: "py-177", src: "Old exams (KAUST test bank) p.46 Q24", lesson: "L7", isCompilation: true,
   text: "What is the name of a function defined inside a class?",
   options: ["Method", "Inner function", "Subfunction", "Nested function"],
   answer: 0,
@@ -2476,7 +2513,7 @@ window.QUESTION_BANK["python"] = {
     en: "A function defined in a class body is a **method**, called on an object as `obj.method()`. A \"nested/inner function\" is a function defined inside another function.",
     ar: "الدالة المعرّفة داخل الصنف اسمها **method** وتُستدعى على الكائن `obj.method()`. أما \"الدالة الداخلية\" فهي دالة داخل دالة أخرى."
   } },
-{ id: "py-178", src: "Old exams (KAUST test bank) p.46 Q25", lesson: "L7",
+{ id: "py-178", src: "Old exams (KAUST test bank) p.46 Q25", lesson: "L7", isCompilation: true,
   text: "What is used to define a class variable shared by all instances of the class?",
   options: ["`@staticmethod`", "`@classproperty`", "`@classmethod`", "`@shared`"],
   answer: 2,
@@ -2485,7 +2522,7 @@ window.QUESTION_BANK["python"] = {
     ar: "متغير الصنف يُنشأ فعليًا بإسناده مباشرة داخل جسم الصنف (`class Student: school = \"KAUST\"`). ومن الخيارات، `@classmethod` هي المرتبطة ببيانات الصنف: تستقبل `cls` وتستطيع قراءة متغيرات الصنف المشتركة وتعديلها."
   },
   flag: "None of the options literally defines a class variable (that is done by assignment in the class body). (c) @classmethod is the source's answer and the closest option." },
-{ id: "py-179", src: "Old exams (KAUST test bank) p.47 Q26", lesson: "L7",
+{ id: "py-179", src: "Old exams (KAUST test bank) p.47 Q26", lesson: "L7", isCompilation: true,
   text: "What is the name of the method that's automatically executed when an instance of a class is created?",
   options: ["`__init__`", "`__main__`", "`__start__`", "`__new__`"],
   answer: 0,
@@ -2493,7 +2530,7 @@ window.QUESTION_BANK["python"] = {
     en: "`__init__` runs automatically after the object is created, to set up its attributes. (`__new__` exists but is rarely written yourself; it creates the object before `__init__` initializes it.)",
     ar: "`__init__` تُنفَّذ تلقائيًا بعد إنشاء الكائن لتجهيز خصائصه. (`__new__` موجودة لكن نادرًا ما نكتبها؛ هي تنشئ الكائن قبل أن تهيئه `__init__`.)"
   } },
-{ id: "py-180", src: "Old exams (KAUST test bank) p.49 Q32", lesson: "L7",
+{ id: "py-180", src: "Old exams (KAUST test bank) p.49 Q32", lesson: "L7", isCompilation: true,
   text: "Which method can be overridden to customize the string representation of an object?",
   options: ["`__str__()`", "`__int__()`", "`__repr__()`", "Both a) and c)"],
   answer: 3,
@@ -2502,7 +2539,7 @@ window.QUESTION_BANK["python"] = {
     ar: "كلاهما يحدد كيف يتحول الكائن إلى نص: `__str__` للشكل المقروء في `print()` و`str()`، و`__repr__` للشكل التفصيلي للمطورين (يظهر في الطرفية ويُستخدم إذا غابت `__str__`). أما `__int__` فللتحويل إلى عدد صحيح."
   },
   flag: "The source marks (a) __str__() as correct, but its own note describes both __str__ and __repr__ as string representations, so (d) \"Both a) and c)\" is used here. Check which answer your course expects." },
-{ id: "py-181", src: "Old exams (KAUST test bank) p.49 Q33", lesson: "L7",
+{ id: "py-181", src: "Old exams (KAUST test bank) p.49 Q33", lesson: "L7", isCompilation: true,
   text: "How do you access a method from a parent class in Python?",
   options: ["`super().method_name()`", "`parent.method_name()`", "`base.method_name()`", "`superclass.method_name()`"],
   answer: 0,
@@ -2510,7 +2547,7 @@ window.QUESTION_BANK["python"] = {
     en: "`super()` returns a proxy for the parent class, so `super().method_name()` calls the parent's version — commonly `super().__init__(...)`. The other names are not Python keywords.",
     ar: "`super()` يعطي وصولًا للصنف الأب، فـ `super().method_name()` تستدعي نسخة الأب — وأشهرها `super().__init__(...)`. والأسماء الأخرى ليست من بايثون."
   } },
-{ id: "py-182", src: "Old exams (KAUST test bank) p.49 Q34", lesson: "L7",
+{ id: "py-182", src: "Old exams (KAUST test bank) p.49 Q34", lesson: "L7", isCompilation: true,
   text: "Which of these is not an instance method type in Python?",
   options: ["Regular method", "Class method", "Static method", "Dynamic method"],
   answer: 3,
@@ -2518,7 +2555,7 @@ window.QUESTION_BANK["python"] = {
     en: "Python classes have three kinds of methods: regular (instance) methods with `self`, class methods (`@classmethod`, with `cls`) and static methods (`@staticmethod`). \"Dynamic method\" is not one of them.",
     ar: "في بايثون ثلاثة أنواع من الدوال داخل الصنف: العادية مع `self`، ودوال الصنف (`@classmethod` مع `cls`)، والثابتة (`@staticmethod`). ولا يوجد نوع اسمه \"Dynamic method\"."
   } },
-{ id: "py-183", src: "Old exams (KAUST test bank) p.51 Q39", lesson: "L7",
+{ id: "py-183", src: "Old exams (KAUST test bank) p.51 Q39", lesson: "L7", isCompilation: true,
   text: "If a class has two methods with the same name but different parameters, what is this an example of?",
   options: ["Method overloading", "Method overriding", "Method hiding", "Method shadowing"],
   answer: 0,
@@ -2555,7 +2592,7 @@ window.QUESTION_BANK["python"] = {
     en: "`Dog` inherits from `Animal` but **overrides** `sound`. Python uses the version closest to the object's own class, so `d.sound()` returns `\"woof\"`.",
     ar: "`Dog` ترث من `Animal` لكنها **تعيد تعريف** `sound`. وبايثون تستخدم النسخة الأقرب لصنف الكائن، فـ `d.sound()` ترجع `\"woof\"`."
   } },
-{ id: "py-187", src: "SEVENTEEN test bank (Python) Q29", lesson: "L7",
+{ id: "py-187", src: "SEVENTEEN test bank (Python) Q29", lesson: "L7", isCompilation: true,
   text: "What does this code print?",
   code: "class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\na = Student(\"Aisha\", 88)\nb = Student(\"Aisha\", 88)\nprint(a == b, a.name == b.name)",
   options: ["True True", "False True", "False False", "A TypeError is raised"],
@@ -2564,7 +2601,7 @@ window.QUESTION_BANK["python"] = {
     en: "Without an `__eq__` method, `==` on objects checks **identity**: `a` and `b` are two different objects → `False`. Their `name` strings are equal → `True`.",
     ar: "بدون دالة `__eq__` تقارن `==` بين الكائنات **هويتها**: ‏`a` و`b` كائنان مختلفان ← `False`. أما نصا `name` فمتساويان ← `True`."
   } },
-{ id: "py-188", src: "SEVENTEEN test bank (Python) Q30", lesson: "L7",
+{ id: "py-188", src: "SEVENTEEN test bank (Python) Q30", lesson: "L7", isCompilation: true,
   text: "What happens when this code runs?",
   code: "class Person:\n    def __init__(self, name):\n        self.name = name\nclass Student(Person):\n    def __init__(self, name, scores):\n        self.scores = scores\na = Student(\"Aisha\", [88])\nprint(a.scores)\nprint(a.name)",
   options: ["It prints [88] and then Aisha", "It prints [88] and then None", "It prints [88], then raises an AttributeError on the second print", "It raises a TypeError when creating a"],
@@ -2573,7 +2610,7 @@ window.QUESTION_BANK["python"] = {
     en: "`Student.__init__` overrides the parent's and never calls `super().__init__(name)`, so `self.name` is never set. `a.scores` prints `[88]`, then `a.name` raises **AttributeError**.",
     ar: "`Student.__init__` تعيد تعريف دالة الأب ولا تستدعي `super().__init__(name)`، فلا تُنشأ `self.name` أبدًا. تُطبع `[88]` ثم يعطي `a.name` خطأ **AttributeError**."
   } },
-{ id: "py-189", src: "SEVENTEEN test bank (Python) Q32", lesson: "L7",
+{ id: "py-189", src: "SEVENTEEN test bank (Python) Q32", lesson: "L7", isCompilation: true,
   text: "Which type of method in a class receives neither `self` nor `cls`, and behaves like a regular helper function grouped inside the class?",
   options: ["`@property`", "`@classmethod`", "`@staticmethod`", "`__init__`"],
   answer: 2,
@@ -2581,7 +2618,7 @@ window.QUESTION_BANK["python"] = {
     en: "A `@staticmethod` gets no automatic first argument. `@classmethod` receives `cls`; `@property` and `__init__` receive `self`.",
     ar: "`@staticmethod` لا تستقبل أي معامل تلقائي. أما `@classmethod` فتستقبل `cls`، و`@property` و`__init__` تستقبلان `self`."
   } },
-{ id: "py-190", src: "Collections questions Q28", lesson: "L7",
+{ id: "py-190", src: "Collections questions Q28", lesson: "L7", isCompilation: true,
   text: "Which is the correct way to create a new instance of a class named Turtle?",
   options: ["`turtle.Turtle()`", "`Turtle.turtle()`", "`new Turtle()`", "`def Turtle()`"],
   answer: 0,
@@ -2590,7 +2627,7 @@ window.QUESTION_BANK["python"] = {
     ar: "الكائن يُنشأ باستدعاء الصنف كدالة. صنف `Turtle` موجود في مكتبة `turtle`، فبعد `import turtle` نكتب `turtle.Turtle()`. أما `new` فمن Java وJavaScript، و`def` لتعريف دالة."
   },
   flag: "The answer key's (a) assumes Turtle comes from the turtle module. For a class you define yourself, the call would simply be Turtle(), which is not among the options." },
-{ id: "py-191", src: "Collections questions Q31", lesson: "L7",
+{ id: "py-191", src: "Collections questions Q31", lesson: "L7", isCompilation: true,
   text: "If a class Dog inherits from Pet, which is true?",
   options: ["Dog cannot have its own methods", "Dog inherits methods and attributes from Pet", "Pet inherits methods from Dog", "Dog is the superclass"],
   answer: 1,
@@ -2598,7 +2635,7 @@ window.QUESTION_BANK["python"] = {
     en: "In `class Dog(Pet):`, Dog is the child (subclass) and gets Pet's methods and attributes; it can also add or override its own. Pet is the superclass.",
     ar: "في `class Dog(Pet):` يكون Dog الابن ويرث دوال Pet وخصائصه، ويمكنه إضافة دواله الخاصة أو إعادة تعريفها. وPet هو الصنف الأب."
   } },
-{ id: "py-192", src: "Collections questions Q35", lesson: "L7",
+{ id: "py-192", src: "Collections questions Q35", lesson: "L7", isCompilation: true,
   text: "What is \"Method Overriding\"?",
   options: ["Writing two methods with the same name in the same class", "A subclass defining a method with the same name as the parent class", "Deleting a method", "Calling a method inside itself"],
   answer: 1,
@@ -2606,7 +2643,7 @@ window.QUESTION_BANK["python"] = {
     en: "Overriding = the child class redefines a method it inherited, so objects of the child use the new version. Calling a method inside itself is recursion.",
     ar: "الـ Overriding = الصنف الابن يعيد تعريف دالة ورثها، فتستخدم كائناته النسخة الجديدة. أما استدعاء الدالة لنفسها فهو العودية (recursion)."
   } },
-{ id: "py-193", src: "Collections questions Q36", lesson: "L7",
+{ id: "py-193", src: "Collections questions Q36", lesson: "L7", isCompilation: true,
   text: "Which method is used to return a string representation of an object for printing?",
   options: ["`__print__`", "`__str__`", "`__string__`", "`__ascii__`"],
   answer: 1,
@@ -2614,7 +2651,7 @@ window.QUESTION_BANK["python"] = {
     en: "`print(obj)` calls `obj.__str__()`. The other dunder names do not exist as special methods.",
     ar: "`print(obj)` تستدعي `obj.__str__()`. والأسماء الأخرى ليست دوال خاصة في بايثون."
   } },
-{ id: "py-194", src: "Collections questions Q81", lesson: "L7",
+{ id: "py-194", src: "Collections questions Q81", lesson: "L7", isCompilation: true,
   text: "In OOP, what is \"Inheritance\"?",
   options: ["Creating a new class from an existing class", "Encrypting data", "Hiding private variables", "Converting data types"],
   answer: 0,
@@ -2622,7 +2659,7 @@ window.QUESTION_BANK["python"] = {
     en: "Inheritance builds a new class on top of an existing one and reuses its code (`class Dog(Animal):`). Hiding private data is encapsulation.",
     ar: "الوراثة تبني صنفًا جديدًا فوق صنف موجود وتعيد استخدام كوده (`class Dog(Animal):`). أما إخفاء البيانات فهو التغليف (encapsulation)."
   } },
-{ id: "py-195", src: "Collections questions Q111", lesson: "L7",
+{ id: "py-195", src: "Collections questions Q111", lesson: "L7", isCompilation: true,
   text: "What is the purpose of `__repr__`?",
   options: ["To initialize an object", "To provide an unambiguous string representation for developers", "To delete an object", "To copy an object"],
   answer: 1,
@@ -2630,7 +2667,7 @@ window.QUESTION_BANK["python"] = {
     en: "`__repr__` gives a precise, developer-facing text (ideally one that could recreate the object), shown in the console and debugger. Initializing is `__init__`.",
     ar: "`__repr__` تعطي نصًا دقيقًا موجّهًا للمطورين (يُفضَّل أن يعيد إنشاء الكائن)، ويظهر في الطرفية وأدوات التصحيح. أما التهيئة فهي `__init__`."
   } },
-{ id: "py-196", src: "Collections questions Q131", lesson: "L7",
+{ id: "py-196", src: "Collections questions Q131", lesson: "L7", isCompilation: true,
   text: "What is the correct syntax to create a class Car?",
   options: ["`function Car():`", "`class Car:`", "`create Car:`", "`def Car:`"],
   answer: 1,
@@ -2638,7 +2675,7 @@ window.QUESTION_BANK["python"] = {
     en: "A class is declared with `class Car:` followed by an indented body. `def` is for functions (and `def Car:` is missing parentheses anyway).",
     ar: "الصنف يُعرَّف بـ `class Car:` ثم جسم بإزاحة. و`def` للدوال (و`def Car:` ينقصها الأقواس أصلًا)."
   } },
-{ id: "py-197", src: "Collections questions Q155", lesson: "L7",
+{ id: "py-197", src: "Collections questions Q155", lesson: "L7", isCompilation: true,
   text: "What is a \"constructor\" in Python?",
   options: ["A function that builds the code", "The `__init__` method", "The import statement", "A loop"],
   answer: 1,
@@ -2815,6 +2852,42 @@ window.QUESTION_BANK["python"] = {
     en: "A classmethod receives the class as `cls`, so `cls(...)` builds a Student. The text is cleaned to `\"AISHA\"`, and the print gives `AISHA!`.",
     ar: "الـ classmethod تستقبل الصنف كـ `cls`، فـ `cls(...)` تنشئ Student. النص يُنظَّف إلى `\"AISHA\"` وتطبع `AISHA!`."
   } },
+{ id: "py-380", src: "KA AI Mock Placement Exam Q2", lesson: "L7", isCompilation: true,
+  text: "A researcher implements a class hierarchy. What is the output?",
+  code: "class Base:\n    def __init__(self, x):\n        self.x = x\n    def process(self):\n        return self.x * 2\n\nclass Derived(Base):\n    def __init__(self, x, y):\n        super().__init__(x)\n        self.y = y\n    def process(self):\n        return super().process() + self.y\n\nobj = Derived(3, 4)\nprint(obj.process())",
+  options: ["6", "7", "10", "14"],
+  answer: 2,
+  explanation: {
+    en: "`super().__init__(x)` sets `self.x = 3`, and `self.y = 4`. `Derived.process` calls the parent's version (`3 * 2 = 6`) and adds `y`: $6 + 4 = 10$.",
+    ar: "`super().__init__(x)` تضبط `self.x = 3`، ثم `self.y = 4`. ودالة `process` في الابن تستدعي نسخة الأب (`3 * 2 = 6`) وتضيف `y`: ‏$6 + 4 = 10$."
+  } },
+{ id: "py-381", src: "KA AI Mock Placement Exam Q10", lesson: "L7", isCompilation: true,
+  text: "A developer implements operator overloading. What is printed?",
+  code: "class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n    def __mul__(self, scalar):\n        return Vector(self.x * scalar, self.y * scalar)\n    def __repr__(self):\n        return f\"({self.x}, {self.y})\"\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nresult = v1 + v2 * 2\nprint(result)",
+  options: ["(4, 6)", "(7, 10)", "(5, 8)", "(6, 9)"],
+  answer: 1,
+  explanation: {
+    en: "`*` is applied before `+`, as usual: `v2 * 2` calls `__mul__` → (6, 8). Then `v1 + (6, 8)` calls `__add__` → (7, 10), printed through `__repr__`.",
+    ar: "`*` تُنفَّذ قبل `+` كالمعتاد: `v2 * 2` تستدعي `__mul__` ← (6, 8). ثم `v1 + (6, 8)` تستدعي `__add__` ← (7, 10)، وتُطبع عبر `__repr__`."
+  } },
+{ id: "py-382", src: "KA AI Mock Placement Exam Q23", lesson: "L7", isCompilation: true,
+  text: "A developer implements multiple inheritance. What is printed?",
+  code: "class A:\n    def method(self):\n        return \"A\"\n\nclass B(A):\n    def method(self):\n        return \"B\"\n\nclass C(A):\n    def method(self):\n        return \"C\"\n\nclass D(B, C):\n    pass\n\nobj = D()\nprint(obj.method())",
+  options: ["A", "B", "C", "Error"],
+  answer: 1,
+  explanation: {
+    en: "Python searches the classes in the method resolution order, D → B → C → A, and uses the first `method` it finds — in B. Parents listed first win.",
+    ar: "بايثون تبحث في الأصناف حسب ترتيب حل الدوال D ← B ← C ← A، وتستخدم أول `method` تجدها — في B. الأب المكتوب أولًا له الأولوية."
+  } },
+{ id: "py-383", src: "KA AI Mock Placement Exam Q29", lesson: "L7", isCompilation: true,
+  text: "A developer creates a simple class. What is printed?",
+  code: "class Calculator:\n    def __init__(self, value=0):\n        self.value = value\n    def add(self, x):\n        self.value += x\n        return self\n    def multiply(self, x):\n        self.value *= x\n        return self\n\ncalc = Calculator(5)\nresult = calc.add(3).multiply(2).value\nprint(result)",
+  options: ["10", "16", "20", "26"],
+  answer: 1,
+  explanation: {
+    en: "Each method returns `self`, so the calls chain on the same object: $5 + 3 = 8$, then $8 \\times 2 = 16$.",
+    ar: "كل دالة ترجع `self` فتتسلسل الاستدعاءات على نفس الكائن: $5 + 3 = 8$ ثم $8 \\times 2 = 16$."
+  } },
 { id: "py-071", src: "p77", lesson: "L8",
   text: "`np.clip(np.array([-5, 50, 120]), 0, 100)` returns an array holding 0, 50 and 100. Why does the lecture warn against using `np.clip` as a general way to clean data?",
   options: ["It silently turns bad values into plausible ones, hiding the problem", "It raises an error whenever a value falls outside the range", "It removes out-of-range values, so the array becomes shorter", "It always converts the array to floats, changing its dtype"],
@@ -2823,7 +2896,7 @@ window.QUESTION_BANK["python"] = {
     en: "`-5` and `120` are probably data errors, but clipping turns them into `0` and `100`, which look like real scores. No error or warning appears, so the bad data is hidden instead of investigated.",
     ar: "القيمتان `-5` و`120` غالبًا أخطاء في البيانات، لكن `clip` تحوّلهما إلى `0` و`100` فتبدوان درجات حقيقية، دون خطأ أو تحذير، فتُخفى المشكلة بدل معالجتها."
   } },
-{ id: "py-072", src: "p78 + p79 (fourth option visible only in p79)", lesson: "L8",
+{ id: "py-072", src: "p78 + p79 (fourth option visible only in p79)", lesson: "L8", isCompilation: true,
   text: "What does this print?",
   code: "import numpy as np\nL = [0, 1, 2, 3, 4]\npart = L[0:2]\npart[0] = 99\na = np.arange(5)\np = a[0:2]\np[0] = 99\nprint(L[0], a[0])",
   options: ["`99 99`", "`0 0`", "`99 0`", "`0 99`"],
@@ -2890,7 +2963,7 @@ window.QUESTION_BANK["python"] = {
     en: "`(3, 3) + (3,)` broadcasts: `bonus` is added to **every row**, column by column. Row 0: `[88+2, 74+0, 90+5]` = `[90 74 95]`.",
     ar: "`(3, 3) + (3,)` يتم بالبث (broadcasting): تُضاف `bonus` إلى **كل صف** عمودًا بعمود. الصف 0: `[88+2, 74+0, 90+5]` = `[90 74 95]`."
   } },
-{ id: "py-080", src: "p87", lesson: "L8",
+{ id: "py-080", src: "p87", lesson: "L8", isCompilation: true,
   text: "What does this print?",
   code: "import numpy as np\na = np.array([[11, 12, 13, 14],\n              [15, 16, 17, 18],\n              [19, 20, 21, 22]])\nprint(a[:, 1])\nprint(a[:][1])",
   options: ["`[12 16 20]` then `[12 16 20]`", "`[12 16 20]` then `[15 16 17 18]`", "`[15 16 17 18]` then `[12 16 20]`", "`[15 16 17 18]` then `[15 16 17 18]`"],
@@ -2961,7 +3034,7 @@ window.QUESTION_BANK["python"] = {
     en: "`mid + fin` = `[130, 171]` (int64). True division `/` always produces floats, so `avg` = `[65.0, 85.5]` with dtype `float64`, and `avg[0]` prints as `65.0`.",
     ar: "`mid + fin` = `[130, 171]` (int64). القسمة `/` تنتج دائمًا أعدادًا عشرية، لذا `avg` = `[65.0, 85.5]` بنوع `float64`، و`avg[0]` يُطبع `65.0`."
   } },
-{ id: "py-198", src: "Old exams (KAUST test bank) p.37 Q26", lesson: "L8",
+{ id: "py-198", src: "Old exams (KAUST test bank) p.37 Q26", lesson: "L8", isCompilation: true,
   text: "What will be the shape of x in the code below",
   code: "x = np.random.rand(3,4,5)\nx = x.reshape(-1,1)",
   options: ["(3,4,5)", "(60,1)", "(1,60)", "None of the above"],
@@ -2970,7 +3043,7 @@ window.QUESTION_BANK["python"] = {
     en: "The array has $3 \\times 4 \\times 5 = 60$ elements. `reshape(-1, 1)` asks for 1 column and lets NumPy infer the rows: 60 → `(60, 1)`.",
     ar: "المصفوفة فيها $3 \\times 4 \\times 5 = 60$ عنصرًا. `reshape(-1, 1)` تطلب عمودًا واحدًا وتترك NumPy يحسب الصفوف: 60 ← `(60, 1)`."
   } },
-{ id: "py-199", src: "Old exams (KAUST test bank) p.38 Q27", lesson: "L8",
+{ id: "py-199", src: "Old exams (KAUST test bank) p.38 Q27", lesson: "L8", isCompilation: true,
   text: "What would be shape of x in the code below",
   code: "x = np.random.rand(1,4,5,1,2)\nx = np.squeeze(x)",
   options: ["(1,4,5,1,2)", "(4,5,2)", "(4,5,1,2)", "None of the above"],
@@ -2979,7 +3052,7 @@ window.QUESTION_BANK["python"] = {
     en: "`np.squeeze` removes **every** axis of size 1. Dropping both 1s from `(1, 4, 5, 1, 2)` leaves `(4, 5, 2)`.",
     ar: "`np.squeeze` تحذف **كل** محور طوله 1. بحذف الواحدين من `(1, 4, 5, 1, 2)` يبقى `(4, 5, 2)`."
   } },
-{ id: "py-200", src: "SEVENTEEN test bank (Python) Q33", lesson: "L8",
+{ id: "py-200", src: "SEVENTEEN test bank (Python) Q33", lesson: "L8", isCompilation: true,
   text: "What does this code print?",
   code: "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.shape, a.ndim, a.size)",
   options: ["(2, 3) 3 6", "(2, 3) 2 6", "(3, 2) 2 6", "(2, 3) 6 2"],
@@ -2988,7 +3061,7 @@ window.QUESTION_BANK["python"] = {
     en: "2 rows × 3 columns → `shape (2, 3)`; two axes → `ndim 2`; total elements $2 \\times 3$ → `size 6`.",
     ar: "صفان × 3 أعمدة ← `shape (2, 3)`؛ محوران ← `ndim 2`؛ عدد العناصر $2 \\times 3$ ← `size 6`."
   } },
-{ id: "py-201", src: "SEVENTEEN test bank (Python) Q34", lesson: "L8",
+{ id: "py-201", src: "SEVENTEEN test bank (Python) Q34", lesson: "L8", isCompilation: true,
   text: "`scores` has shape (4, 3): 4 students in rows and 3 subjects in columns. Which call gives one average per student, and what is its shape?",
   options: ["`scores.mean(axis=0)`, shape (4,)", "`scores.mean(axis=0)`, shape (3,)", "`scores.mean(axis=1)`, shape (4,)", "`scores.mean(axis=1)`, shape (3,)"],
   answer: 2,
@@ -2996,7 +3069,7 @@ window.QUESTION_BANK["python"] = {
     en: "One average per student means averaging **across each row** — collapse the column axis, `axis=1`. That axis disappears, leaving one value per row: shape `(4,)`. (`axis=0` gives one average per subject, shape `(3,)`.)",
     ar: "متوسط لكل طالب يعني المتوسط **عبر كل صف** — نطوي محور الأعمدة `axis=1`، فيختفي ويبقى قيمة لكل صف: الشكل `(4,)`. (`axis=0` تعطي متوسطًا لكل مادة بالشكل `(3,)`.)"
   } },
-{ id: "py-202", src: "SEVENTEEN test bank (Python) Q36", lesson: "L8",
+{ id: "py-202", src: "SEVENTEEN test bank (Python) Q36", lesson: "L8", isCompilation: true,
   text: "With `a = np.array([10, 20, 30, 40, 50])`, which expression returns `[20 30 40]`?",
   options: ["`a[(a > 15) and (a < 45)]`", "`a[(a > 15) & (a < 45)]`", "`a[a > 15 & a < 45]`", "`a[(a > 15) | (a < 45)]`"],
   answer: 1,
@@ -3004,7 +3077,7 @@ window.QUESTION_BANK["python"] = {
     en: "Boolean arrays are combined element-wise with `&`, and each comparison needs parentheses. `and` fails on arrays (ambiguous truth value); without parentheses `&` binds before `>`; and `|` (or) would keep everything.",
     ar: "المصفوفات المنطقية تُدمج عنصرًا بعنصر بـ `&` مع أقواس حول كل مقارنة. `and` تفشل مع المصفوفات، وبدون أقواس تُنفَّذ `&` قبل `>`، و`|` (أو) تُبقي كل العناصر."
   } },
-{ id: "py-203", src: "SEVENTEEN test bank (Python) Q37", lesson: "L8",
+{ id: "py-203", src: "SEVENTEEN test bank (Python) Q37", lesson: "L8", isCompilation: true,
   text: "A data loader hands over image batches of shape (n, 28, 28), where the last batch size n might be smaller than 32. Why write `x.reshape(-1, 784)` instead of `x.reshape(32, 784)`?",
   options: ["-1 tells NumPy to automatically infer the batch size from the data", "-1 pads the last batch with zeros until it has 32 rows", "-1 allows reshape to change the total number of elements", "-1 flattens the array into a 1D vector"],
   answer: 0,
@@ -3012,7 +3085,7 @@ window.QUESTION_BANK["python"] = {
     en: "`-1` means \"work this dimension out\": with 784 columns, NumPy uses $n \\cdot 28 \\cdot 28 / 784 = n$ rows, so a smaller last batch still fits. Hard-coding 32 would fail. Reshape never pads or changes the element count.",
     ar: "`-1` تعني \"احسب هذا البعد\": مع 784 عمودًا يستخدم NumPy عدد صفوف $n \\cdot 28 \\cdot 28 / 784 = n$، فتعمل الدفعة الأخيرة الأصغر. أما 32 الثابتة فتفشل. والـ reshape لا تضيف أصفارًا ولا تغيّر عدد العناصر."
   } },
-{ id: "py-204", src: "SEVENTEEN test bank (Python) Q38", lesson: "L8",
+{ id: "py-204", src: "SEVENTEEN test bank (Python) Q38", lesson: "L8", isCompilation: true,
   text: "What does this code print?",
   code: "import numpy as np\nimg = np.array([250, 255], dtype=np.uint8)\nbrighter = img + 1\nprint(brighter[1])",
   options: ["256", "255", "0", "An OverflowError is raised"],
@@ -3021,7 +3094,7 @@ window.QUESTION_BANK["python"] = {
     en: "`uint8` holds only 0–255. The result keeps the `uint8` type, and `255 + 1` wraps around to `0` silently (no error). Convert to a wider type first, or use `np.clip`, to avoid this.",
     ar: "`uint8` تحمل القيم من 0 إلى 255 فقط. الناتج يبقى `uint8` و`255 + 1` يلتف إلى `0` بدون أي خطأ. لتجنب ذلك نحوّل لنوع أوسع أولًا أو نستخدم `np.clip`."
   } },
-{ id: "py-205", src: "SEVENTEEN test bank (Python) Q39", lesson: "L8",
+{ id: "py-205", src: "SEVENTEEN test bank (Python) Q39", lesson: "L8", isCompilation: true,
   text: "What does this code print?",
   code: "import numpy as np\na = np.ones((3, 4))\ns1 = a.sum().shape\ns2 = a.sum(axis=0).shape\ns3 = a.sum(axis=1, keepdims=True).shape\nprint(s1, s2, s3)",
   options: ["() (3,) (1, 4)", "(1,) (4,) (3, 1)", "() (4,) (3, 1)", "() (4,) (3,)"],
@@ -3030,7 +3103,7 @@ window.QUESTION_BANK["python"] = {
     en: "1. `sum()` of everything is a scalar → shape `()`\n2. `axis=0` collapses the 3 rows → `(4,)`\n3. `axis=1` collapses the 4 columns, but `keepdims=True` keeps that axis as size 1 → `(3, 1)`",
     ar: "1. `sum()` لكل العناصر قيمة مفردة ← الشكل `()`\n2. `axis=0` يطوي الصفوف الثلاثة ← `(4,)`\n3. `axis=1` يطوي الأعمدة الأربعة، و`keepdims=True` يُبقي المحور بطول 1 ← `(3, 1)`"
   } },
-{ id: "py-206", src: "Collections questions Q39", lesson: "L8",
+{ id: "py-206", src: "Collections questions Q39", lesson: "L8", isCompilation: true,
   text: "How do you concatenate two NumPy arrays horizontally?",
   options: ["`np.vstack()`", "`np.hstack()`", "`np.concat_h()`", "`np.append()`"],
   answer: 1,
@@ -3038,7 +3111,7 @@ window.QUESTION_BANK["python"] = {
     en: "`np.hstack` joins side by side (along columns); `np.vstack` stacks on top (along rows). `np.concat_h` does not exist.",
     ar: "`np.hstack` تدمج جنبًا إلى جنب (على الأعمدة)، و`np.vstack` فوق بعض (على الصفوف). و`np.concat_h` غير موجودة."
   } },
-{ id: "py-207", src: "Collections questions Q40", lesson: "L8",
+{ id: "py-207", src: "Collections questions Q40", lesson: "L8", isCompilation: true,
   text: "What is the output shape of `x.reshape(-1, 1)` if `x` has 12 elements?",
   options: ["(1, 12)", "(12, 1)", "(12,)", "Error"],
   answer: 1,
@@ -3046,7 +3119,7 @@ window.QUESTION_BANK["python"] = {
     en: "1 column is fixed, and `-1` lets NumPy infer the rows: $12 / 1 = 12$ → a column vector of shape `(12, 1)`.",
     ar: "العمود الواحد ثابت، و`-1` تترك NumPy يحسب الصفوف: $12 / 1 = 12$ ← متجه عمودي بالشكل `(12, 1)`."
   } },
-{ id: "py-208", src: "Collections questions Q41", lesson: "L8",
+{ id: "py-208", src: "Collections questions Q41", lesson: "L8", isCompilation: true,
   text: "What does `np.squeeze()` do?",
   options: ["Compresses the array memory", "Removes dimensions of size 1", "Flattens the array", "Removes NaN values"],
   answer: 1,
@@ -3054,7 +3127,7 @@ window.QUESTION_BANK["python"] = {
     en: "`squeeze` drops axes of length 1: `(1, 3, 1)` → `(3,)`. It does not flatten other axes: `(2, 1, 3)` → `(2, 3)`.",
     ar: "`squeeze` تحذف المحاور التي طولها 1: `(1, 3, 1)` ← `(3,)`. ولا تسطّح المحاور الأخرى: `(2, 1, 3)` ← `(2, 3)`."
   } },
-{ id: "py-209", src: "Collections questions Q82", lesson: "L8",
+{ id: "py-209", src: "Collections questions Q82", lesson: "L8", isCompilation: true,
   text: "Which NumPy function calculates the mean of an array?",
   options: ["`np.average_val()`", "`np.mean()`", "`np.median()`", "`np.mode()`"],
   answer: 1,
@@ -3062,7 +3135,7 @@ window.QUESTION_BANK["python"] = {
     en: "`np.mean(a)` (or `a.mean()`) gives the average. `np.median` gives the middle value, and NumPy has no `np.mode` or `np.average_val`.",
     ar: "`np.mean(a)` (أو `a.mean()`) تعطي المتوسط. أما `np.median` فتعطي الوسيط، ولا يوجد في NumPy دالة `np.mode` أو `np.average_val`."
   } },
-{ id: "py-210", src: "Collections questions Q110", lesson: "L8",
+{ id: "py-210", src: "Collections questions Q110", lesson: "L8", isCompilation: true,
   text: "To create a sequence of numbers from 0 to 10 with a step of 2 in NumPy:",
   options: ["`np.range(0, 10, 2)`", "`np.arange(0, 11, 2)`", "`np.linspace(0, 10, 2)`", "`np.seq(0, 10, 2)`"],
   answer: 1,
@@ -3070,7 +3143,7 @@ window.QUESTION_BANK["python"] = {
     en: "`np.arange` excludes the stop value, so to include 10 the stop must be past it: `np.arange(0, 11, 2)` → `[0 2 4 6 8 10]`. `np.linspace(0, 10, 2)` gives just 2 points, `[0. 10.]`.",
     ar: "`np.arange` لا تشمل قيمة النهاية، فلكي تدخل 10 نجعل النهاية بعدها: `np.arange(0, 11, 2)` ← `[0 2 4 6 8 10]`. أما `np.linspace(0, 10, 2)` فتعطي نقطتين فقط `[0. 10.]`."
   } },
-{ id: "py-211", src: "Collections questions Q122", lesson: "L8",
+{ id: "py-211", src: "Collections questions Q122", lesson: "L8", isCompilation: true,
   text: "What does `np.zeros((3,3))` create?",
   options: ["A 3x3 matrix of null values", "A 3x3 matrix of 0s", "A 3x3 matrix of 1s", "An empty list"],
   answer: 1,
@@ -3078,7 +3151,7 @@ window.QUESTION_BANK["python"] = {
     en: "`np.zeros(shape)` fills an array of that shape with `0.` (float zeros). The 1s version is `np.ones`.",
     ar: "`np.zeros(shape)` تنشئ مصفوفة بهذا الشكل مملوءة بالأصفار `0.`. ونسخة الواحدات هي `np.ones`."
   } },
-{ id: "py-212", src: "Collections questions Q140", lesson: "L8",
+{ id: "py-212", src: "Collections questions Q140", lesson: "L8", isCompilation: true,
   text: "How do you import the NumPy library?",
   options: ["`include numpy`", "`import numpy as np`", "`using numpy`", "`from numpy import *`"],
   answer: 1,
@@ -3207,6 +3280,60 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "`max()` is 95, `argmax()` is its index 2, and `(s >= 70).sum()` counts the True values (88, 95, 73): 3.",
     ar: "`max()` تساوي 95، و`argmax()` فهرسها 2، و`(s >= 70).sum()` تعد قيم True (88 و95 و73): 3."
+  } },
+{ id: "py-384", src: "KA AI Mock Placement Exam Q5", lesson: "L8", isCompilation: true,
+  text: "A researcher uses NumPy for array operations. What is the result?",
+  code: "import numpy as np\n\narr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nmask = arr > 5\nresult = arr[mask].sum() + arr[~mask].mean()\nprint(int(result))",
+  options: ["30", "33", "36", "39"],
+  answer: 1,
+  explanation: {
+    en: "`arr[mask]` keeps 6, 7, 8, 9 → sum 30. `~mask` keeps 1–5 → mean 3. Total $30 + 3 = 33$.",
+    ar: "`arr[mask]` تُبقي 6 و7 و8 و9 ← المجموع 30. و`~mask` تُبقي 1 إلى 5 ← المتوسط 3. المجموع $30 + 3 = 33$."
+  } },
+{ id: "py-385", src: "KA AI Mock Placement Exam Q9", lesson: "L8", isCompilation: true,
+  text: "A student performs advanced NumPy broadcasting. What is the output?",
+  code: "import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([10, 20])\nresult = a + b[:, np.newaxis]\nprint(result[1, 0])",
+  options: ["11", "13", "23", "24"],
+  answer: 2,
+  explanation: {
+    en: "`b[:, np.newaxis]` turns `b` into a column `[[10], [20]]` (shape `(2, 1)`), so 10 is added to row 0 and 20 to row 1: `[[11, 12], [23, 24]]`. `result[1, 0]` is 23.",
+    ar: "`b[:, np.newaxis]` تحوّل `b` إلى عمود `[[10], [20]]` (الشكل `(2, 1)`)، فيُضاف 10 للصف 0 و20 للصف 1: `[[11, 12], [23, 24]]`. و`result[1, 0]` يساوي 23."
+  } },
+{ id: "py-386", src: "KA AI Mock Placement Exam Q14", lesson: "L8", isCompilation: true,
+  text: "A researcher uses NumPy for matrix operations. What is the result?",
+  code: "import numpy as np\n\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nresult = np.trace(A @ B) - np.trace(B @ A)\nprint(result)",
+  options: ["0", "19", "43", "70"],
+  answer: 0,
+  explanation: {
+    en: "Even though $AB \\ne BA$, their traces are always equal: $\\text{tr}(AB) = \\text{tr}(BA)$. Here both are 69, so the difference is 0.",
+    ar: "رغم أن $AB \\ne BA$ فإن أثرهما متساوٍ دائمًا: $\\text{tr}(AB) = \\text{tr}(BA)$. وهنا كلاهما 69، فالفرق 0."
+  } },
+{ id: "py-387", src: "KA AI Mock Placement Exam Q17", lesson: "L8", isCompilation: true,
+  text: "A student performs NumPy advanced indexing. What is the result?",
+  code: "import numpy as np\n\narr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nrows = np.array([0, 2])\ncols = np.array([1, 2])\nresult = arr[rows, cols].sum()\nprint(result)",
+  options: ["10", "12", "11", "20"],
+  answer: 2,
+  explanation: {
+    en: "Index arrays are paired element by element: `arr[0, 1] = 2` and `arr[2, 2] = 9` (not a 2×2 block). Sum $2 + 9 = 11$.",
+    ar: "مصفوفتا الفهارس تُقرنان عنصرًا بعنصر: `arr[0, 1] = 2` و`arr[2, 2] = 9` (وليس كتلة 2×2). المجموع $2 + 9 = 11$."
+  } },
+{ id: "py-388", src: "KA AI Mock Placement Exam Q20", lesson: "L8", isCompilation: true,
+  text: "A student performs NumPy array manipulation. What is the output?",
+  code: "import numpy as np\n\narr = np.arange(12).reshape(3, 4)\nresult = arr[arr % 3 == 0].sum()\nprint(result)",
+  options: ["9", "18", "27", "36"],
+  answer: 1,
+  explanation: {
+    en: "The array holds 0–11. The mask keeps the multiples of 3: 0, 3, 6, 9. Their sum is 18 (the reshape does not change the values).",
+    ar: "المصفوفة تحمل 0 إلى 11. القناع يُبقي مضاعفات 3: ‏0 و3 و6 و9، ومجموعها 18 (الـ reshape لا يغيّر القيم)."
+  } },
+{ id: "py-389", src: "KA AI Mock Placement Exam Q27", lesson: "L8", isCompilation: true,
+  text: "A researcher uses basic NumPy operations. What is the result?",
+  code: "import numpy as np\n\narr = np.array([1, 2, 3, 4, 5, 6])\nresult = arr[arr > 3].mean()\nprint(int(result))",
+  options: ["3", "4", "5", "6"],
+  answer: 2,
+  explanation: {
+    en: "`arr > 3` keeps 4, 5, 6, whose mean is 5.0; `int` prints 5.",
+    ar: "`arr > 3` تُبقي 4 و5 و6، ومتوسطها 5.0، و`int` تطبع 5."
   } }
   ]
 };
