@@ -218,6 +218,7 @@
       const tags = h("div", { class: "q-tags" });
       if (opts.showSubject) tags.appendChild(h("span", { class: "tag" }, esc(SUBJ[q._subject].name)));
       if (opts.showLesson && lessonOf(q)) tags.appendChild(h("span", { class: "tag" }, esc(shortLesson(lessonOf(q)))));
+      if (q.isCompilation) tags.appendChild(h("span", { class: "tag tag-ar", lang: "ar", dir: "rtl" }, "تجميعات"));
       if (q.flag) tags.appendChild(h("span", { class: "tag flag", title: "Flagged for review" }, "Review"));
       const bm = h("button", { class: "bookmark" + (isSaved(q.id) ? " on" : ""), "aria-label": "Save question", "aria-pressed": String(isSaved(q.id)), title: "Save question" }, BOOKMARK_SVG);
       bm.addEventListener("click", () => {
@@ -393,6 +394,7 @@
     { id: "incorrect", label: "Incorrect" },
     { id: "correct", label: "Correct" },
     { id: "saved", label: "Saved" },
+    { id: "compilation", label: "تجميعات", ar: true },   // questions with isCompilation: true
     { id: "quiz", label: "Random Quiz" }
   ];
   const session = {}; // per scope key: { mode, list:[ids], idx, quiz }
@@ -408,6 +410,7 @@
       case "incorrect": list = qs.filter(q => getP(q.id) && !getP(q.id).c); break;
       case "correct": list = qs.filter(q => getP(q.id) && getP(q.id).c); break;
       case "saved": list = qs.filter(q => isSaved(q.id)); break;
+      case "compilation": list = qs.filter(q => q.isCompilation); break;
       default: list = qs.slice();
     }
     list = list.map(q => q.id);
@@ -421,6 +424,7 @@
       case "incorrect": return qs.filter(q => getP(q.id) && !getP(q.id).c).length;
       case "correct": return qs.filter(q => getP(q.id) && getP(q.id).c).length;
       case "saved": return qs.filter(q => isSaved(q.id)).length;
+      case "compilation": return qs.filter(q => q.isCompilation).length;
       default: return "";
     }
   }
@@ -485,7 +489,7 @@
       MODES.forEach(m => {
         const c = modeCount(QS, m.id);
         const b = h("button", { class: "mode" + (S.mode === m.id ? " active" : ""), role: "tab", "aria-selected": String(S.mode === m.id) },
-          esc(m.id === "all" && lesson ? "All in Lesson" : m.label) + (c !== "" ? `<span class="count">${c}</span>` : ""));
+          (m.ar ? `<span lang="ar" dir="rtl" class="mode-ar">${esc(m.label)}</span>` : esc(m.id === "all" && lesson ? "All in Lesson" : m.label)) + (c !== "" ? `<span class="count">${c}</span>` : ""));
         b.addEventListener("click", () => {
           S.mode = m.id; S.quiz = null;
           if (m.id !== "quiz") { S.list = buildList(QS, key, m.id); S.idx = 0; }
@@ -539,6 +543,7 @@
           unanswered: "You've answered every question. 🎉",
           incorrect: "No incorrect answers right now.",
           correct: "No correct answers yet.",
+          compilation: lesson ? "No تجميعات (compilation) questions in this lesson yet." : "No تجميعات (compilation) questions in this subject yet.",
           saved: lesson ? "No saved questions in this lesson. Tap the bookmark icon on any question to save it." : "No saved questions in this subject. Tap the bookmark icon on any question to save it.",
           all: lesson ? "No questions have been added to this lesson yet." : "No questions have been added to this subject yet."
         }[S.mode];
@@ -612,13 +617,13 @@
           <div class="row"><label class="small muted" for="qzN">Questions</label>
             <select id="qzN"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">All</option></select>
             <label class="small muted" for="qzFrom">From</label>
-            <select id="qzFrom"><option value="all">All questions</option><option value="unanswered">Unanswered</option><option value="incorrect">Incorrect</option><option value="saved">Saved</option></select>
+            <select id="qzFrom"><option value="all">All questions</option><option value="unanswered">Unanswered</option><option value="incorrect">Incorrect</option><option value="saved">Saved</option><option value="compilation">تجميعات</option></select>
           </div>`;
         const start = h("button", { class: "btn btn-primary", style: "margin-top:16px" }, "Start quiz");
         start.addEventListener("click", () => {
           const n = +box.querySelector("#qzN").value;
           const from = box.querySelector("#qzFrom").value;
-          let pool = qs.filter(q => from === "all" ? true : from === "unanswered" ? !getP(q.id) : from === "incorrect" ? (getP(q.id) && !getP(q.id).c) : isSaved(q.id));
+          let pool = qs.filter(q => from === "all" ? true : from === "unanswered" ? !getP(q.id) : from === "incorrect" ? (getP(q.id) && !getP(q.id).c) : from === "compilation" ? q.isCompilation : isSaved(q.id));
           if (!pool.length) { toast("No questions in that pool"); return; }
           const pick = shuffle(pool.map(q => q.id)).slice(0, n || pool.length);
           pick.forEach(id => delete store.progress[id]); // fresh attempt for quiz questions
