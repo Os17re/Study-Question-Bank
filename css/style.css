@@ -209,6 +209,9 @@ details.grid-wrap[open] summary::after { content: "–"; }
 
 .empty { border: 1px dashed var(--border-strong); border-radius: 10px; padding: 34px 20px; text-align: center; color: var(--muted); }
 
+/* ---------- تجميعات (compilation) filter ---------- */
+.mode-ar, .tag-ar { font-family: var(--font-ar); }
+
 /* ---------- Lessons ---------- */
 .crumbs { font-size: 14px; margin: -4px 0 10px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
