@@ -240,7 +240,7 @@ window.QUESTION_BANK["python"] = {
     en: "The counter holds what is needed right now, like memory (RAM). The pantry is long-term storage, and the chef doing the work is the CPU.",
     ar: "الطاولة تحمل ما نحتاجه الآن، مثل الذاكرة (RAM). أما المخزن فهو التخزين الدائم، والطاهي الذي ينفذ العمل هو المعالج."
   } },
-{ id: "py-229", src: "Lecture 1 – Introduction to Python & Programming assessment Q22", lesson: "L1",
+{ id: "py-229", src: "Lecture 1 – Introduction to Python & Programming assessment Q22", lesson: "L1", isCompilation: true,
   text: "Interactive Python notebooks, such as the ones used in Google Colab, are saved with which file extension?",
   options: ["`.pyc`", "`.ipynb`", "`.py`", "`.md`"],
   answer: 1,
@@ -311,6 +311,46 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "Colab runs in a web browser with nothing to install. It needs internet, and runtime files are temporary.",
     ar: "Colab يعمل في المتصفح بدون تثبيت. يحتاج اتصالًا بالإنترنت، وملفات بيئة التشغيل مؤقتة."
+  } },
+{ id: "py-390", src: "Today's Exam Q13", lesson: "L1", isCompilation: true,
+  text: "Before the Python Virtual Machine runs your code, what is it turned into?",
+  options: ["Bytecode", "Machine code", "HTML", "Assembly language"],
+  answer: 0,
+  explanation: {
+    en: "Python first compiles the \\`.py\\` source into **bytecode**, and the Python Virtual Machine then runs that bytecode.",
+    ar: "بايثون تحوّل الكود المصدري \\`.py\\` أولًا إلى **bytecode**، ثم تنفّذه الآلة الافتراضية لبايثون (PVM)."
+  } },
+{ id: "py-391", src: "Today's Exam Q15", lesson: "L1", isCompilation: true,
+  text: "Which part of the computer is responsible for executing instructions?",
+  options: ["Keyboard", "Memory", "Device", "CPU"],
+  answer: 3,
+  explanation: {
+    en: "The **CPU** (processor) fetches and executes instructions. Memory only stores data and programs.",
+    ar: "**المعالج (CPU)** هو الذي يجلب التعليمات وينفّذها. أما الذاكرة فتخزّن البيانات والبرامج فقط."
+  } },
+{ id: "py-392", src: "Exam online Q56", lesson: "L1", isCompilation: true,
+  text: "Why can a CPU not run a `.py` file directly?",
+  options: ["The file is too large for memory", "A CPU can only read notebooks", "Python files contain no instructions", "A CPU only understands machine code"],
+  answer: 3,
+  explanation: {
+    en: "A CPU executes only low-level **machine code**. Python source must first be translated (to bytecode, run by the Python interpreter).",
+    ar: "المعالج لا ينفّذ إلا **لغة الآلة**. لذلك يجب ترجمة كود بايثون أولًا (إلى bytecode يشغّله مفسّر بايثون)."
+  } },
+{ id: "py-393", src: "Exam online Q62", lesson: "L1", isCompilation: true,
+  text: "A notebook (`.ipynb` file) is made of...",
+  options: ["Machine code only", "Byte code files", "Cells that hold code or text", "One long script with no output"],
+  answer: 2,
+  explanation: {
+    en: "A Jupyter notebook is a list of **cells**: code cells you can run, and text (Markdown) cells. Outputs appear under the code cells.",
+    ar: "دفتر Jupyter مكوّن من **خلايا**: خلايا كود قابلة للتشغيل وخلايا نص (Markdown)، وتظهر المخرجات تحت خلايا الكود."
+  } },
+{ id: "py-394", src: "Exam online Q68", lesson: "L1", isCompilation: true,
+  text: "Compared with storage, memory (RAM) is...",
+  options: ["Faster, and it keeps data without power", "Faster, but cleared when the power is off", "The part that executes instructions", "Slower, but it keeps data without power"],
+  answer: 1,
+  explanation: {
+    en: "RAM is much **faster** than disk storage but **volatile**: its contents are lost when the power is off. Storage keeps data; the CPU executes instructions.",
+    ar: "الذاكرة RAM **أسرع** بكثير من التخزين لكنها **مؤقتة**: تُمسح عند انقطاع الكهرباء. أما التخزين فيحفظ البيانات، والمعالج هو الذي ينفّذ."
   } },
 { id: "py-011", src: "p11", lesson: "L2", isCompilation: true,
   text: "Which expression computes 2 to the power of 3 (that is, 8) in Python?",
@@ -935,6 +975,95 @@ window.QUESTION_BANK["python"] = {
     en: "Immutable means a string cannot be changed in place: `word[0] = \"J\"` raises a TypeError. You can still build new strings and reassign the variable.",
     ar: "غير قابل للتعديل يعني أن النص لا يتغير في مكانه: `word[0] = \"J\"` تعطي TypeError. لكن يمكنك إنشاء نص جديد وإسناده للمتغير."
   } },
+{ id: "py-395", src: "Today's Exam Q5", lesson: "L2", isCompilation: true,
+  text: "What is the output of `print(3 == 3.0)`?",
+  options: ["True", "False", "It raises a TypeError", "3"],
+  answer: 0,
+  explanation: {
+    en: "\\`==\\` compares values. The int 3 and the float 3.0 have the same value, so the result is \\`True\\`.",
+    ar: "\\`==\\` تقارن القيم. العدد الصحيح 3 والعشري 3.0 لهما نفس القيمة، فالناتج \\`True\\`."
+  } },
+{ id: "py-396", src: "Today's Exam Q11", lesson: "L2", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "print(\"a\", \"b\", \"c\", end=\"-\")",
+  options: ["`abc-`", "`a b c-`", "`a b c`", "`a-b-c-`"],
+  answer: 1,
+  explanation: {
+    en: "The items are separated by the default \\`sep=\" \"\\` (a space), and \\`end=\"-\"\\` replaces the newline at the end: \\`a b c-\\`.",
+    ar: "العناصر يفصل بينها \\`sep=\" \"\\` الافتراضي (مسافة)، و\\`end=\"-\"\\` تحل محل السطر الجديد في النهاية: \\`a b c-\\`."
+  } },
+{ id: "py-397", src: "Today's Exam Q12", lesson: "L2", isCompilation: true,
+  text: "If the user types `2`, what is the output of this code?",
+  code: "x = input()\nprint(x * 5)",
+  options: ["22222", "It raises a TypeError", "2", "10"],
+  answer: 0,
+  explanation: {
+    en: "\\`input()\\` always returns a **string**. A string times 5 repeats it: \\`\"2\" * 5\\` is \\`\"22222\"\\`. To get 10 you would need \\`int(input())\\`.",
+    ar: "\\`input()\\` ترجع دائمًا **نصًا**. وضرب النص في 5 يكرره: \\`\"2\" * 5\\` تعطي \\`\"22222\"\\`. للحصول على 10 نحتاج \\`int(input())\\`."
+  } },
+{ id: "py-398", src: "Today's Exam Q20", lesson: "L2", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "print(\"data\".toUpper())",
+  options: ["Data", "It raises an AttributeError", "data", "DATA"],
+  answer: 1,
+  explanation: {
+    en: "Python strings have \\`.upper()\\`, not \\`toUpper()\\` (that name comes from other languages). Calling a method that does not exist raises an **AttributeError**.",
+    ar: "النصوص في بايثون فيها \\`.upper()\\` وليس \\`toUpper()\\` (هذا الاسم من لغات أخرى). واستدعاء دالة غير موجودة يرفع **AttributeError**."
+  } },
+{ id: "py-399", src: "Exam 13 Dec Q2", lesson: "L2", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "print(20 - 2 * 3 ** 2)",
+  options: ["162", "-16", "38", "2"],
+  answer: 3,
+  explanation: {
+    en: "Order of operations: \\`**\\` first ($3^2 = 9$), then \\`*\\` ($2 \\times 9 = 18$), then \\`-\\` ($20 - 18 = 2$).",
+    ar: "ترتيب العمليات: \\`**\\` أولًا ($3^2 = 9$)، ثم \\`*\\` ($2 \\times 9 = 18$)، ثم \\`-\\` ($20 - 18 = 2$)."
+  } },
+{ id: "py-400", src: "Exam 13 Dec Q6 · Exam online Q51", lesson: "L2", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "print(1 == \"1\")",
+  options: ["It raises a TypeError", "1", "True", "False"],
+  answer: 3,
+  explanation: {
+    en: "The int 1 and the string \"1\" are different types, so \\`==\\` gives \\`False\\`. There is no error: comparing different types with \\`==\\` is allowed.",
+    ar: "العدد 1 والنص \"1\" من نوعين مختلفين، لذلك \\`==\\` تعطي \\`False\\`. ولا يوجد خطأ: المقارنة بـ \\`==\\` بين نوعين مختلفين مسموحة."
+  } },
+{ id: "py-401", src: "Exam online Q44", lesson: "L2", isCompilation: true,
+  text: "What does this code print?",
+  code: "print(20 == 2 * 3 ** 2)",
+  options: ["True", "False", "20", "18"],
+  answer: 1,
+  explanation: {
+    en: "\\`**\\` runs first ($3^2 = 9$), then \\`*\\` ($2 \\times 9 = 18$), and the comparison comes last: \\`20 == 18\\` is \\`False\\`.",
+    ar: "\\`**\\` تُنفَّذ أولًا ($3^2 = 9$)، ثم \\`*\\` ($2 \\times 9 = 18$)، والمقارنة في الأخير: \\`20 == 18\\` تعطي \\`False\\`."
+  } },
+{ id: "py-402", src: "Exam online Q64", lesson: "L2", isCompilation: true,
+  text: "What happens when this code runs?",
+  code: "price = \"12\"\nprint(price / 2)",
+  options: ["It prints 6", "It prints 6.0", "A TypeError is raised", "A NameError is raised"],
+  answer: 2,
+  explanation: {
+    en: "\\`price\\` is a **string**, and Python cannot divide a \\`str\\` by an \\`int\\`, so it raises a **TypeError**. (\\`int(price) / 2\\` would give 6.0.)",
+    ar: "\\`price\\` **نص**، وبايثون لا تقسم \\`str\\` على \\`int\\`، فيظهر **TypeError**. (أما \\`int(price) / 2\\` فتعطي 6.0.)"
+  } },
+{ id: "py-403", src: "Exam online Q71", lesson: "L2", isCompilation: true,
+  text: "What does this code print?",
+  code: "a = 4\nb = 6\nprint(f\"{a} + {b} = {a + b}\")",
+  options: ["`a + b = 10`", "`{a} + {b} = {a + b}`", "`4 + 6 = 10`", "`4 + 6 = 46`"],
+  answer: 2,
+  explanation: {
+    en: "An f-string evaluates each expression inside \\`{ }\\`: \\`{a}\\` → 4, \\`{b}\\` → 6, \\`{a + b}\\` → 10. Text outside the braces is printed as is.",
+    ar: "الـ f-string تحسب كل تعبير داخل \\`{ }\\`: ‏\\`{a}\\` ← 4 و\\`{b}\\` ← 6 و\\`{a + b}\\` ← 10، والنص خارج الأقواس يُطبع كما هو."
+  } },
+{ id: "py-404", src: "Exam online Q72", lesson: "L2", isCompilation: true,
+  text: "What does this code print?",
+  code: "print(17 // 5)",
+  options: ["2", "3.4", "4", "3"],
+  answer: 3,
+  explanation: {
+    en: "\\`//\\` is floor division: $17 \\div 5 = 3.4$, rounded down to 3. (\\`/\\` would give 3.4.)",
+    ar: "\\`//\\` قسمة صحيحة: $17 \\div 5 = 3.4$ وتُقرّب للأسفل إلى 3. (أما \\`/\\` فتعطي 3.4.)"
+  } },
 { id: "py-021", src: "p21", lesson: "L3", isCompilation: true,
   text: "What happens when this code runs?",
   code: "grades = {\"Aisha\": 88, \"Omar\": 92}\nprint(grades[0])",
@@ -1411,6 +1540,112 @@ window.QUESTION_BANK["python"] = {
     en: "`data['level1']` has two inner dictionaries; their `'value'` entries are 10 and 20, and `sum` adds them: 30.",
     ar: "`data['level1']` فيه قاموسان داخليان، وقيمتا `'value'` فيهما 10 و20، و`sum` تجمعهما: 30."
   } },
+{ id: "py-405", src: "Today's Exam Q8", lesson: "L3", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "L = {\"a\": [1, 2, 3, 4]}\nprint(L[\"a\"][1])",
+  options: ["1", "2", "`[1, 2, 3, 4]`", "KeyError"],
+  answer: 1,
+  explanation: {
+    en: "\\`L[\"a\"]\\` is the list \\`[1, 2, 3, 4]\\`, and \\`[1]\\` takes index 1 (the second item): 2.",
+    ar: "\\`L[\"a\"]\\` هي القائمة \\`[1, 2, 3, 4]\\`، و\\`[1]\\` تأخذ العنصر في الفهرس 1 (الثاني): 2."
+  } },
+{ id: "py-406", src: "Today's Exam Q17", lesson: "L3", isCompilation: true,
+  text: "Which Python collection stores data as key–value pairs?",
+  options: ["tuple", "dictionary", "set", "list"],
+  answer: 1,
+  explanation: {
+    en: "A **dictionary** maps keys to values, e.g. \\`{\"name\": \"Ali\"}\\`.",
+    ar: "**القاموس (dictionary)** يربط كل مفتاح بقيمة، مثل \\`{\"name\": \"Ali\"}\\`."
+  } },
+{ id: "py-407", src: "Today's Exam Q18", lesson: "L3", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "x = {\"a\": [1, 2, 3], \"b\": [4, 5, 6]}\nprint(x[\"a\"][1])",
+  options: ["5", "1", "`[1, 2, 3]`", "2"],
+  answer: 3,
+  explanation: {
+    en: "\\`x[\"a\"]\\` is \\`[1, 2, 3]\\`, and index 1 is the second item: 2.",
+    ar: "\\`x[\"a\"]\\` هي \\`[1, 2, 3]\\`، والفهرس 1 هو العنصر الثاني: 2."
+  } },
+{ id: "py-408", src: "Today's Exam Q19", lesson: "L3", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "s = \"PYTHON\"\nprint(s[1])",
+  options: ["Y", "T", "P", "It raises an IndexError"],
+  answer: 0,
+  explanation: {
+    en: "Indexing starts at 0: P is index 0, so index 1 is Y.",
+    ar: "الفهرسة تبدأ من 0: ‏P في الفهرس 0، إذن الفهرس 1 هو Y."
+  } },
+{ id: "py-409", src: "Today's Exam Q22", lesson: "L3", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "s = {1, 1, 2, 2, 3, 3}\nprint(len(s))",
+  options: ["6", "3", "KeyError", "None"],
+  answer: 1,
+  explanation: {
+    en: "A set keeps only unique values, so the duplicates are dropped: \\`{1, 2, 3}\\`. Its length is 3.",
+    ar: "المجموعة (set) تحتفظ بالقيم الفريدة فقط، فتُحذف المكررات: \\`{1, 2, 3}\\`، وطولها 3."
+  } },
+{ id: "py-410", src: "Exam 13 Dec Q5 · Exam online Q40", lesson: "L3", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "s = set(\"hello\")\nprint(len(s))",
+  options: ["1", "4", "5", "It raises an error"],
+  answer: 1,
+  explanation: {
+    en: "\\`set(\"hello\")\\` splits the string into letters and removes duplicates: {'h', 'e', 'l', 'o'}. The two l's count once, so the length is 4.",
+    ar: "\\`set(\"hello\")\\` تقسم النص إلى حروف وتحذف المكرر: {'h', 'e', 'l', 'o'}. حرفا l يُحسبان مرة واحدة، فالطول 4."
+  } },
+{ id: "py-411", src: "Exam online Q45", lesson: "L3", isCompilation: true,
+  text: "What does this code print?",
+  code: "a = [2, 5, 8, 10]\nprint(sum(a[-2:]))",
+  options: ["8", "9", "7", "18"],
+  answer: 3,
+  explanation: {
+    en: "\\`a[-2:]\\` takes the last two items, \\`[8, 10]\\`, and their sum is 18.",
+    ar: "\\`a[-2:]\\` تأخذ آخر عنصرين \\`[8, 10]\\`، ومجموعهما 18."
+  } },
+{ id: "py-412", src: "Exam online Q46", lesson: "L3", isCompilation: true,
+  text: "What does this code print?",
+  code: "s = {\"math\": 90, \"art\": 88}\ns[\"math\"] = 95\nprint(s[\"math\"])",
+  options: ["88", "185", "95", "90"],
+  answer: 2,
+  explanation: {
+    en: "Assigning to an existing key **replaces** its value, so \\`s[\"math\"]\\` becomes 95.",
+    ar: "الإسناد إلى مفتاح موجود **يستبدل** قيمته، فيصبح \\`s[\"math\"]\\` يساوي 95."
+  } },
+{ id: "py-413", src: "Exam online Q48", lesson: "L3", isCompilation: true,
+  text: "What does this code print?",
+  code: "a = [8]\na.append(9)\na.append(8)\nprint(a)",
+  options: ["`[8, 9, 8]`", "`[9, 8]`", "`[8, 9]`", "`[8, 8, 9]`"],
+  answer: 0,
+  explanation: {
+    en: "\\`.append()\\` adds each item to the **end** of the list, in order: \\`[8, 9, 8]\\`. Lists keep duplicates.",
+    ar: "\\`.append()\\` تضيف كل عنصر إلى **نهاية** القائمة بالترتيب: \\`[8, 9, 8]\\`. والقائمة تسمح بالتكرار."
+  } },
+{ id: "py-414", src: "Exam online Q61", lesson: "L3", isCompilation: true,
+  text: "What does this code print?",
+  code: "s = \"vector\"\nprint(s[-2])",
+  options: ["o", "e", "r", "t"],
+  answer: 0,
+  explanation: {
+    en: "Negative indexes count from the end: \\`s[-1]\\` is \"r\", so \\`s[-2]\\` is \"o\".",
+    ar: "الفهارس السالبة تعدّ من النهاية: \\`s[-1]\\` هو \"r\"، إذن \\`s[-2]\\` هو \"o\"."
+  } },
+{ id: "py-415", src: "Exam online Q65", lesson: "L3", isCompilation: true,
+  text: "Which statement about lists and tuples is true?",
+  options: ["Both remove duplicate values", "Neither can hold strings", "A list can be changed; a tuple cannot", "A tuple can be changed; a list cannot"],
+  answer: 2,
+  explanation: {
+    en: "Lists are **mutable** (you can change, add or remove items); tuples are **immutable**. Both keep duplicates and can hold any type.",
+    ar: "القائمة **قابلة للتعديل** (تغيير وإضافة وحذف)، والـ tuple **غير قابل للتعديل**. وكلاهما يسمح بالتكرار ويحمل أي نوع."
+  } },
+{ id: "py-416", src: "Exam online Q70", lesson: "L3", isCompilation: true,
+  text: "What does this code print?",
+  code: "t = (3, 5, 9)\nprint(t[0] + t[-1])",
+  options: ["8", "12", "14", "`(3, 9)`"],
+  answer: 1,
+  explanation: {
+    en: "\\`t[0]\\` is 3 and \\`t[-1]\\` is the last item, 9. Their sum is 12.",
+    ar: "\\`t[0]\\` يساوي 3، و\\`t[-1]\\` هو آخر عنصر 9، ومجموعهما 12."
+  } },
 { id: "py-031", src: "p31", lesson: "L4",
   text: "What does this code print?",
   code: "x = 5\nif 1 < x < 3:\n    print(\"In range\")\nelse:\n    print(\"Out of range\")",
@@ -1723,6 +1958,40 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "`input()` always returns a string, even when the user types digits: `<class 'str'>`.",
     ar: "`input()` ترجع نصًا دائمًا حتى لو كتب المستخدم أرقامًا: `<class 'str'>`."
+  } },
+{ id: "py-417", src: "Today's Exam Q10", lesson: "L4", isCompilation: true,
+  text: "Which of the following Python boolean expressions evaluates to True?",
+  options: ["`(3 > 2) and (1 > 2)`", "`(4 > 5) or (2 > 3)`", "`(1 > 2) or (3 > 2)`", "`(2 > 3) and (3 > 2)`"],
+  answer: 2,
+  explanation: {
+    en: "\\`or\\` needs only one True side: \\`False or True\\` is \\`True\\`. Each \\`and\\` option has a False side, and option B has two False sides.",
+    ar: "\\`or\\` يكفيه طرف واحد صحيح: \\`False or True\\` تساوي \\`True\\`. أما خيارات \\`and\\` ففيها طرف خاطئ، والخيار B طرفاه خاطئان."
+  } },
+{ id: "py-418", src: "Exam online Q50", lesson: "L4", isCompilation: true,
+  text: "Given `a = True` and `b = False`, which expression evaluates to True?",
+  options: ["`not a`", "`a or b`", "`a and b`", "`b and not a`"],
+  answer: 1,
+  explanation: {
+    en: "\\`or\\` is True when at least one side is True: \\`True or False\\` → \\`True\\`. The others give False.",
+    ar: "\\`or\\` تكون True إذا كان أحد الطرفين True: ‏\\`True or False\\` ← \\`True\\`. والبقية تعطي False."
+  } },
+{ id: "py-419", src: "Exam online Q63", lesson: "L4", isCompilation: true,
+  text: "What does this code print?",
+  code: "color = \"red\"\nif color == \"green\":\n    print(\"go\")\nelif color == \"red\":\n    print(\"stop\")\nelse:\n    print(\"wait\")",
+  options: ["stop wait", "stop", "go", "wait"],
+  answer: 1,
+  explanation: {
+    en: "The \\`elif\\` condition is True, so it prints \\`stop\\`. Once one branch runs, the rest of the chain (the \\`else\\`) is skipped.",
+    ar: "شرط \\`elif\\` صحيح فيُطبع \\`stop\\`. وبمجرد تنفيذ فرع واحد تُتجاوز بقية السلسلة (\\`else\\`)."
+  } },
+{ id: "py-420", src: "Exam online Q67", lesson: "L4", isCompilation: true,
+  text: "What does this code print?",
+  code: "print(bool(\"\"))",
+  options: ["False", "`\"\"`", "None", "True"],
+  answer: 0,
+  explanation: {
+    en: "An empty string is **falsy**, so \\`bool(\"\")\\` is \\`False\\`. Any non-empty string, even \\`\" \"\\`, is True.",
+    ar: "النص الفارغ قيمته المنطقية **False**، فـ \\`bool(\"\")\\` تعطي \\`False\\`. وأي نص غير فارغ، حتى \\`\" \"\\`، قيمته True."
   } },
 { id: "py-041", src: "p42", lesson: "L5",
   text: "What does this code print?",
@@ -2088,6 +2357,60 @@ window.QUESTION_BANK["python"] = {
     en: "Only Ali (85) and Sara (92) have a score above 80, so the list has 2 names.",
     ar: "فقط علي (85) وسارة (92) درجتهما فوق 80، فالقائمة فيها اسمان."
   } },
+{ id: "py-421", src: "Today's Exam Q2", lesson: "L5", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "count = 0\nfor i in range(3):\n    for j in range(2):\n        count += 1\nprint(count)",
+  options: ["5", "6", "3", "2"],
+  answer: 1,
+  explanation: {
+    en: "The outer loop runs 3 times, and each time the inner loop runs 2 times: $3 \\times 2 = 6$ increments.",
+    ar: "الحلقة الخارجية تدور 3 مرات، وفي كل مرة تدور الداخلية مرتين: $3 \\times 2 = 6$."
+  } },
+{ id: "py-422", src: "Today's Exam Q4", lesson: "L5", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "scores = [1, 2, 4]\nl = [x*2 for x in scores]\nprint(l)",
+  options: ["`[1, 2, 4]`", "`[2, 4, 8]`", "`[1, 2, 4, 1, 2, 4]`", "`14`"],
+  answer: 1,
+  explanation: {
+    en: "The list comprehension doubles each item: \\`[2, 4, 8]\\`. (Compare: \\`scores * 2\\` would repeat the list.)",
+    ar: "الـ list comprehension تضاعف كل عنصر: \\`[2, 4, 8]\\`. (أما \\`scores * 2\\` فتكرر القائمة.)"
+  } },
+{ id: "py-423", src: "Exam 13 Dec Q1", lesson: "L5", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "total = 0\nfor i, x in enumerate([5, 5, 5]):\n    total += i\nprint(total)",
+  options: ["10", "15", "3", "0"],
+  answer: 2,
+  explanation: {
+    en: "\\`enumerate\\` gives the index \\`i\\` = 0, 1, 2 along with each value. Only \\`i\\` is added: $0 + 1 + 2 = 3$. The values (5) are not used.",
+    ar: "\\`enumerate\\` تعطي الفهرس \\`i\\` = ‏0، 1، 2 مع كل قيمة. ونجمع \\`i\\` فقط: $0 + 1 + 2 = 3$، والقيم (5) لا تُستخدم."
+  } },
+{ id: "py-424", src: "Exam online Q41", lesson: "L5", isCompilation: true,
+  text: "What does this code print?",
+  code: "total = 0\nfor i, v in enumerate([10, 20, 30]):\n    total += i\nprint(total)",
+  options: ["2", "3", "15", "6"],
+  answer: 1,
+  explanation: {
+    en: "\\`enumerate\\` yields the indices \\`i\\` = 0, 1, 2. Only the indices are added: $0 + 1 + 2 = 3$ (the values 10, 20, 30 are ignored).",
+    ar: "\\`enumerate\\` تعطي الفهارس \\`i\\` = ‏0، 1، 2، ونجمع الفهارس فقط: $0 + 1 + 2 = 3$ (القيم 10 و20 و30 لا تُستخدم)."
+  } },
+{ id: "py-425", src: "Exam online Q49", lesson: "L5", isCompilation: true,
+  text: "What does this code print?",
+  code: "c = 0\nfor x in [2, 7, 4, 10]:\n    if x > 5:\n        break\n    c += 1\nprint(c)",
+  options: ["1", "2", "4", "3"],
+  answer: 0,
+  explanation: {
+    en: "For \\`x = 2\\`, \\`c\\` becomes 1. At \\`x = 7\\` (greater than 5), \\`break\\` leaves the loop immediately, so 4 and 10 are never checked. It prints 1.",
+    ar: "عند \\`x = 2\\` يصبح \\`c\\` = 1. وعند \\`x = 7\\` (أكبر من 5) تخرج \\`break\\` من الحلقة فورًا، فلا يُفحص 4 و10. يُطبع 1."
+  } },
+{ id: "py-426", src: "Exam online Q58", lesson: "L5", isCompilation: true,
+  text: "What does this code print?",
+  code: "total = 0\nfor x in [5, 5, 10]:\n    total += x\nprint(total)",
+  options: ["0", "20", "5510", "10"],
+  answer: 1,
+  explanation: {
+    en: "The loop adds every item to \\`total\\`: $5 + 5 + 10 = 20$. They are numbers, so they are added, not joined as text.",
+    ar: "الحلقة تضيف كل عنصر إلى \\`total\\`: $5 + 5 + 10 = 20$. وهي أعداد فتُجمع ولا تُلصق كنص."
+  } },
 { id: "py-051", src: "p53", lesson: "L6",
   text: "In this recursive function, what is the job of the lines `if n == 1:` and `return 1`?",
   code: "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)",
@@ -2407,6 +2730,60 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "A docstring is a string literal placed as the **first** statement inside the function body. A `#` comment is not a docstring, and a string before `def` or after `return` is not attached to the function.",
     ar: "الـ docstring نص يُكتب كأول سطر **داخل** جسم الدالة. التعليق بـ `#` ليس docstring، والنص قبل `def` أو بعد `return` لا يرتبط بالدالة."
+  } },
+{ id: "py-427", src: "Today's Exam Q1", lesson: "L6", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "x = 10\ndef find():\n    x = 5\nfind()\nprint(x)",
+  options: ["5", "10", "None", "It raises an error"],
+  answer: 1,
+  explanation: {
+    en: "\\`x = 5\\` inside the function creates a new **local** variable. The global \\`x\\` is never changed, so \\`print(x)\\` shows 10.",
+    ar: "\\`x = 5\\` داخل الدالة تنشئ متغيرًا **محليًا** جديدًا، ولا تغيّر \\`x\\` العام، لذلك يُطبع 10."
+  } },
+{ id: "py-428", src: "Today's Exam Q3", lesson: "L6", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "def double(x):\n    x + 5\nprint(double(5))",
+  options: ["10", "5", "None", "It raises an error"],
+  answer: 2,
+  explanation: {
+    en: "The function computes \\`x + 5\\` but never **returns** it. A function with no \\`return\\` gives back \\`None\\`.",
+    ar: "الدالة تحسب \\`x + 5\\` لكنها لا **ترجع** الناتج. والدالة التي ليس فيها \\`return\\` ترجع \\`None\\`."
+  } },
+{ id: "py-429", src: "Exam online Q47", lesson: "L6", isCompilation: true,
+  text: "What does this code print?",
+  code: "def tag(word, mark=\"!\"):\n    return word + mark\nprint(tag(\"go\", \"?\"))",
+  options: ["go!", "go", "go?", "!go"],
+  answer: 2,
+  explanation: {
+    en: "Passing \\`\"?\"\\` overrides the default \\`mark=\"!\"\\`, so the function returns \\`\"go\" + \"?\"\\` = \\`go?\\`.",
+    ar: "تمرير \\`\"?\"\\` يلغي القيمة الافتراضية \\`mark=\"!\"\\`، فترجع الدالة \\`\"go\" + \"?\"\\` = \\`go?\\`."
+  } },
+{ id: "py-430", src: "Exam online Q54", lesson: "L6", isCompilation: true,
+  text: "What does this code print?",
+  code: "def f(x):\n    if x == 0:\n        return \"zero\"\n    return \"other\"\nprint(f(0))",
+  options: ["zero", "other", "0", "None"],
+  answer: 0,
+  explanation: {
+    en: "For \\`f(0)\\` the condition \\`x == 0\\` is True, so the function returns \\`\"zero\"\\` right away; the second \\`return\\` never runs.",
+    ar: "عند \\`f(0)\\` يكون الشرط \\`x == 0\\` صحيحًا، فترجع الدالة \\`\"zero\"\\` فورًا، ولا يصل التنفيذ إلى \\`return\\` الثانية."
+  } },
+{ id: "py-431", src: "Exam online Q57", lesson: "L6", isCompilation: true,
+  text: "What does this code print?",
+  code: "def last(items):\n    return items[-1]\nprint(last([4, 5, 6]))",
+  options: ["4", "5", "6", "`[6]`"],
+  answer: 2,
+  explanation: {
+    en: "Index \\`-1\\` is the last element, so the function returns 6 (a single number, not a list).",
+    ar: "الفهرس \\`-1\\` هو آخر عنصر، فترجع الدالة 6 (عددًا وليس قائمة)."
+  } },
+{ id: "py-432", src: "Exam online Q60", lesson: "L6", isCompilation: true,
+  text: "What does this code print?",
+  code: "msg = \"hi\"\ndef change():\n    msg = \"bye\"\nchange()\nprint(msg)",
+  options: ["hi bye", "hi", "bye", "None"],
+  answer: 1,
+  explanation: {
+    en: "\\`msg = \"bye\"\\` inside \\`change()\\` creates a **local** variable. The global \\`msg\\` stays \\`\"hi\"\\`.",
+    ar: "\\`msg = \"bye\"\\` داخل \\`change()\\` تنشئ متغيرًا **محليًا**، ويبقى \\`msg\\` العام \\`\"hi\"\\`."
   } },
 { id: "py-061", src: "p64", lesson: "L7",
   text: "What does this code print?",
@@ -2888,6 +3265,76 @@ window.QUESTION_BANK["python"] = {
     en: "Each method returns `self`, so the calls chain on the same object: $5 + 3 = 8$, then $8 \\times 2 = 16$.",
     ar: "كل دالة ترجع `self` فتتسلسل الاستدعاءات على نفس الكائن: $5 + 3 = 8$ ثم $8 \\times 2 = 16$."
   } },
+{ id: "py-433", src: "Today's Exam Q6", lesson: "L7", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "class Dog:\n    def __init__(self, name):\n        self.name = name\n    def sound(self):\n        print(f\"{self.name} woof\")\n\nmy_dog = Dog(\"Rex\")\nmy_dog.sound()",
+  options: ["woof", "Rex woof", "name woof", "It raises an error"],
+  answer: 1,
+  explanation: {
+    en: "\\`__init__\\` stores \"Rex\" in \\`self.name\\`, and the f-string puts that value before \"woof\": \\`Rex woof\\`.",
+    ar: "\\`__init__\\` تخزّن \"Rex\" في \\`self.name\\`، والـ f-string تضع قيمتها قبل \"woof\": \\`Rex woof\\`."
+  } },
+{ id: "py-434", src: "Today's Exam Q7", lesson: "L7", isCompilation: true,
+  text: "How many attributes are defined in the following Python class?",
+  code: "class Car:\n    def __init__(self, brand, year):\n        self.brand = brand\n        self.year = year\n    def start_engine(self):\n        print(\"Engine started\")",
+  options: ["1", "2", "3", "4"],
+  answer: 1,
+  explanation: {
+    en: "Attributes are the values stored on \\`self\\`: \\`brand\\` and \\`year\\`. \\`start_engine\\` is a method, not an attribute.",
+    ar: "الخصائص (attributes) هي القيم المخزنة على \\`self\\`: ‏\\`brand\\` و\\`year\\`. أما \\`start_engine\\` فهي دالة (method) وليست خاصية."
+  } },
+{ id: "py-435", src: "Today's Exam Q9", lesson: "L7", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "class Counter:\n    def __init__(self):\n        self.count = 0\n    def add(self):\n        self.count += 1\n\nc = Counter()\nc.add()\nc.add()\nprint(c.count)",
+  options: ["0", "1", "2", "Error"],
+  answer: 2,
+  explanation: {
+    en: "\\`count\\` starts at 0 and each \\`add()\\` call adds 1 to the same object. Two calls give 2.",
+    ar: "\\`count\\` يبدأ من 0، وكل استدعاء لـ \\`add()\\` يزيده 1 على نفس الكائن. استدعاءان ← 2."
+  } },
+{ id: "py-436", src: "Today's Exam Q21", lesson: "L7", isCompilation: true,
+  text: "What is the main purpose of the `__init__` method in a class?",
+  options: ["It makes the class inherit from another class", "It deletes an object", "It runs automatically when a new object is created, to set its starting attributes", "It prints the object"],
+  answer: 2,
+  explanation: {
+    en: "\\`__init__\\` is the constructor: Python calls it automatically when you create an object, and it usually sets the starting attributes on \\`self\\`.",
+    ar: "\\`__init__\\` هي دالة البناء: تستدعيها بايثون تلقائيًا عند إنشاء كائن جديد، وغالبًا تضبط الخصائص الأولية على \\`self\\`."
+  } },
+{ id: "py-437", src: "Exam 13 Dec Q7 · Exam online Q43", lesson: "L7", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "class Light:\n    def __init__(self):\n        self.on = False\n    def flip(self):\n        self.on = not self.on\n\nx = Light()\nx.flip()\nx.flip()\nx.flip()\nprint(x.on)",
+  options: ["False", "It raises an AttributeError", "None", "True"],
+  answer: 3,
+  explanation: {
+    en: "\\`on\\` starts as False and each \\`flip()\\` switches it: True, False, True. An odd number of flips ends at \\`True\\`.",
+    ar: "\\`on\\` يبدأ False وكل \\`flip()\\` يقلبه: True ثم False ثم True. عدد فردي من القلبات ينتهي بـ \\`True\\`."
+  } },
+{ id: "py-438", src: "Exam online Q42", lesson: "L7", isCompilation: true,
+  text: "A variable stored on an object, such as `self.name`, is called...",
+  options: ["A class", "An attribute", "A loop", "A method"],
+  answer: 1,
+  explanation: {
+    en: "Data stored on an object through \\`self\\` is an **attribute**. A method is a function defined in the class.",
+    ar: "البيانات المخزنة على الكائن عبر \\`self\\` تسمى **خاصية (attribute)**. أما الـ method فهي دالة معرّفة داخل الصنف."
+  } },
+{ id: "py-439", src: "Exam online Q52", lesson: "L7", isCompilation: true,
+  text: "What does this code print?",
+  code: "class Word:\n    def __init__(self, text):\n        self.text = text\n    def size(self):\n        return len(self.text)\n\nw = Word(\"model\")\nprint(w.size())",
+  options: ["5", "4", "6", "0"],
+  answer: 0,
+  explanation: {
+    en: "\\`w.size()\\` returns \\`len(self.text)\\` = \\`len(\"model\")\\`, which is 5 characters.",
+    ar: "\\`w.size()\\` ترجع \\`len(self.text)\\` أي \\`len(\"model\")\\`، وهي 5 حروف."
+  } },
+{ id: "py-440", src: "Exam online Q59", lesson: "L7", isCompilation: true,
+  text: "How many methods does the class `Song` define, counting the one that runs when an object is created?",
+  code: "class Song:\n    def __init__(self, title, secs):\n        self.title = title\n        self.secs = secs\n    def minutes(self):\n        return self.secs / 60",
+  options: ["4", "3", "1", "2"],
+  answer: 3,
+  explanation: {
+    en: "Each \\`def\\` inside the class is a method: \\`__init__\\` (the constructor) and \\`minutes\\`. That is 2. \\`title\\` and \\`secs\\` are attributes.",
+    ar: "كل \\`def\\` داخل الصنف دالة (method): ‏\\`__init__\\` (البناء) و\\`minutes\\`، أي 2. أما \\`title\\` و\\`secs\\` فهي خصائص."
+  } },
 { id: "py-071", src: "p77", lesson: "L8",
   text: "`np.clip(np.array([-5, 50, 120]), 0, 100)` returns an array holding 0, 50 and 100. Why does the lecture warn against using `np.clip` as a general way to clean data?",
   options: ["It silently turns bad values into plausible ones, hiding the problem", "It raises an error whenever a value falls outside the range", "It removes out-of-range values, so the array becomes shorter", "It always converts the array to floats, changing its dtype"],
@@ -3334,6 +3781,69 @@ window.QUESTION_BANK["python"] = {
   explanation: {
     en: "`arr > 3` keeps 4, 5, 6, whose mean is 5.0; `int` prints 5.",
     ar: "`arr > 3` تُبقي 4 و5 و6، ومتوسطها 5.0، و`int` تطبع 5."
+  } },
+{ id: "py-441", src: "Today's Exam Q16", lesson: "L8", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "import numpy as np\na = np.array([9, 2, 5, 1, 6])\nprint(a[a > 4])",
+  options: ["`[2 1]`", "`[9 2 5 1 6]`", "`[9 5 6]`", "`[True False True False True]`"],
+  answer: 2,
+  explanation: {
+    en: "\\`a > 4\\` builds a True/False mask, and \\`a[mask]\\` keeps only the values where it is True (boolean indexing): \\`[9 5 6]\\`.",
+    ar: "\\`a > 4\\` تبني قناعًا من True/False، و\\`a[mask]\\` تُبقي القيم التي قناعها True فقط: \\`[9 5 6]\\`."
+  } },
+{ id: "py-442", src: "Exam 13 Dec Q3 · Exam online Q66", lesson: "L8", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "import numpy as np\nA = np.arange(12).reshape(3, 4)\nprint(A.shape)",
+  options: ["`(4, 3)`", "`(3, 4)`", "It raises a ValueError", "12"],
+  answer: 1,
+  explanation: {
+    en: "\\`arange(12)\\` makes 12 numbers and \\`reshape(3, 4)\\` puts them in 3 rows × 4 columns. \\`.shape\\` is (rows, columns) = \\`(3, 4)\\`. The sizes must match ($3 \\times 4 = 12$), otherwise you get a ValueError.",
+    ar: "\\`arange(12)\\` تنشئ 12 عددًا، و\\`reshape(3, 4)\\` ترتبها في 3 صفوف × 4 أعمدة. و\\`.shape\\` هو (الصفوف، الأعمدة) = \\`(3, 4)\\`. ولا بد أن يتطابق العدد ($3 \\times 4 = 12$) وإلا ظهر ValueError."
+  } },
+{ id: "py-443", src: "Exam 13 Dec Q4 · Exam online Q53", lesson: "L8", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "import numpy as np\nA = np.array([1, 3, 2])\nprint(A * A)",
+  options: ["It raises an error", "14", "`[1 9 4]`", "`[2 6 4]`"],
+  answer: 2,
+  explanation: {
+    en: "\\`*\\` on NumPy arrays multiplies **element by element**: $1 \\cdot 1, 3 \\cdot 3, 2 \\cdot 2$ → \\`[1 9 4]\\`. A dot product would need \\`A @ A\\` or \\`np.dot\\`, which gives 14.",
+    ar: "\\`*\\` على مصفوفات NumPy تضرب **عنصرًا بعنصر**: ‏\\`[1 9 4]\\`. أما الضرب النقطي فيحتاج \\`A @ A\\` أو \\`np.dot\\` ويعطي 14."
+  } },
+{ id: "py-444", src: "Exam 13 Dec Q8", lesson: "L8", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nprint(np.sum(A, axis=0))",
+  options: ["`[1 2 3 4]`", "`[4 6]`", "10", "`[3 7]`"],
+  answer: 1,
+  explanation: {
+    en: "\\`axis=0\\` adds **down** the rows, giving one result per column: $1 + 3 = 4$ and $2 + 4 = 6$. (\\`axis=1\\` would add across each row: \\`[3 7]\\`.)",
+    ar: "\\`axis=0\\` تجمع **نزولًا** عبر الصفوف، فتعطي ناتجًا لكل عمود: $1 + 3 = 4$ و$2 + 4 = 6$. (أما \\`axis=1\\` فتجمع كل صف: \\`[3 7]\\`.)"
+  } },
+{ id: "py-445", src: "Exam 13 Dec Q9", lesson: "L8", isCompilation: true,
+  text: "What is the output of this code?",
+  code: "import numpy as np\na = np.array([1, 2, 3, 4, 5, 6])\nprint(a[a % 2 == 0])",
+  options: ["`[1 3 5]`", "`[False True False True False True]`", "`[2 4 6]`", "`[0 0 0]`"],
+  answer: 2,
+  explanation: {
+    en: "\\`a % 2 == 0\\` is True for even numbers. Using that mask inside \\`a[ ]\\` keeps only the even values: \\`[2 4 6]\\`.",
+    ar: "\\`a % 2 == 0\\` تكون True للأعداد الزوجية، واستخدام هذا القناع داخل \\`a[ ]\\` يُبقي الزوجية فقط: \\`[2 4 6]\\`."
+  } },
+{ id: "py-446", src: "Exam online Q55", lesson: "L8", isCompilation: true,
+  text: "What does this code print?",
+  code: "import numpy as np\nm = np.array([[1, 1], [2, 2], [3, 3]])\nprint(m.sum(axis=0))",
+  options: ["`[6 6]`", "12", "`(2, 3)`", "`[2 4 6]`"],
+  answer: 0,
+  explanation: {
+    en: "\\`axis=0\\` sums down each column: $1 + 2 + 3 = 6$ for both columns → \\`[6 6]\\`. (\\`axis=1\\` would give \\`[2 4 6]\\`.)",
+    ar: "\\`axis=0\\` تجمع كل عمود نزولًا: $1 + 2 + 3 = 6$ لكلا العمودين ← \\`[6 6]\\`. (أما \\`axis=1\\` فتعطي \\`[2 4 6]\\`.)"
+  } },
+{ id: "py-447", src: "Exam online Q69", lesson: "L8", isCompilation: true,
+  text: "What does this code print?",
+  code: "import numpy as np\na = np.array([3, 4, 6, 9])\nprint(a[a % 2 == 0])",
+  options: ["`[9 3]`", "`[False True True False]`", "`[4 6]`", "2"],
+  answer: 2,
+  explanation: {
+    en: "The mask \\`a % 2 == 0\\` is True for the even numbers 4 and 6, and \\`a[mask]\\` returns those values: \\`[4 6]\\`. (The mask alone would print \\`[False True True False]\\`.)",
+    ar: "القناع \\`a % 2 == 0\\` يكون True للعددين الزوجيين 4 و6، و\\`a[mask]\\` ترجع هذه القيم: \\`[4 6]\\`. (القناع وحده يطبع \\`[False True True False]\\`.)"
   } }
   ]
 };

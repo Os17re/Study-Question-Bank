@@ -227,6 +227,47 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "$\\mathbf{v} - \\mathbf{u} = -(\\mathbf{u} - \\mathbf{v})$, so every entry changes sign: $(-3, 1, -2)$.",
     ar: "$\\mathbf{v} - \\mathbf{u} = -(\\mathbf{u} - \\mathbf{v})$، فتنعكس إشارة كل عنصر: $(-3, 1, -2)$."
   } },
+{ id: "la-460", src: "Today's Exam Q30", lesson: "1.1", isCompilation: true,
+  text: "In $\\mathbb{R}^3$, what is the standard basis vector $\\mathbf{e}_2$?",
+  options: ["(1, 0, 0)", "(0, 1, 0)", "(0, 0, 1)", "(1, 1, 0)"],
+  answer: 1,
+  explanation: {
+    en: "$\\mathbf{e}_k$ has a 1 in position $k$ and 0 elsewhere, so $\\mathbf{e}_2 = (0, 1, 0)$.",
+    ar: "$\\mathbf{e}_k$ فيه 1 في الموضع $k$ وأصفار في الباقي، إذن $\\mathbf{e}_2 = (0, 1, 0)$."
+  } },
+{ id: "la-461", src: "Exam online Q7", lesson: "1.1", isCompilation: true,
+  text: "What do you get when you multiply a vector of size 3 by the scalar 0?",
+  options: ["The ones vector (1, 1, 1)", "The zero vector (0, 0, 0)", "The number 0", "The same vector"],
+  answer: 1,
+  explanation: {
+    en: "Scalar multiplication multiplies every component by 0, so the result is still a vector: the zero vector $(0, 0, 0)$, not the number 0.",
+    ar: "الضرب في عدد يضرب كل مكوّن في 0، فالناتج متجه: المتجه الصفري $(0, 0, 0)$، وليس العدد 0."
+  } },
+{ id: "la-462", src: "Exam online Q9", lesson: "1.1", isCompilation: true,
+  text: "Let u = (0, 2), v = (1, 1) and w = (4, 6). Which values give au + bv = w?",
+  options: ["a = 1, b = 4", "a = 4, b = 1", "a = 4, b = 6", "a = 2, b = 4"],
+  answer: 0,
+  explanation: {
+    en: "First coordinate: $0a + 1b = 4 \\Rightarrow b = 4$. Second: $2a + 4 = 6 \\Rightarrow a = 1$. Check: $1(0, 2) + 4(1, 1) = (4, 6)$.",
+    ar: "الإحداثي الأول: $0a + b = 4 \\Rightarrow b = 4$. الثاني: $2a + 4 = 6 \\Rightarrow a = 1$. تحقق: $1(0, 2) + 4(1, 1) = (4, 6)$."
+  } },
+{ id: "la-463", src: "Exam online Q18", lesson: "1.1", isCompilation: true,
+  text: "Which vector is in the span of u = (1, 1, 0) and v = (0, 0, 1)?",
+  options: ["(2, 2, 7)", "(0, 0, 1)", "(1, 2, 0)", "(2, 1, 7)"],
+  answer: 0,
+  explanation: {
+    en: "Every combination is $c_1(1, 1, 0) + c_2(0, 0, 1) = (c_1, c_1, c_2)$: the first two coordinates must be equal. $(2, 2, 7) = 2\\mathbf{u} + 7\\mathbf{v}$ works, and so does $(0, 0, 1) = \\mathbf{v}$. Options C and D fail.",
+    ar: "كل تركيبة هي $c_1(1, 1, 0) + c_2(0, 0, 1) = (c_1, c_1, c_2)$، أي أن الإحداثيين الأولين متساويان. $(2, 2, 7) = 2\\mathbf{u} + 7\\mathbf{v}$ ينجح، وكذلك $(0, 0, 1) = \\mathbf{v}$. أما C وD فلا."
+  },
+  flag: "Option B, $(0, 0, 1) = \\mathbf{v}$, is also in the span (any vector is in its own span). The source keys option A, which is correct; B is a second correct option, so A is kept as the answer." },
+{ id: "la-464", src: "Exam online Q31", lesson: "1.1", isCompilation: true,
+  text: "Let u = (1, 1, 0) and v = (0, 2, 1). What is 3u − 2v?",
+  options: ["(2, 7, 3)", "(3, 4, -2)", "(3, -1, -2)", "(3, 9, 3)"],
+  answer: 2,
+  explanation: {
+    en: "$3\\mathbf{u} - 2\\mathbf{v} = (3, 3, 0) - (0, 4, 2) = (3, -1, -2)$.",
+    ar: "$3\\mathbf{u} - 2\\mathbf{v} = (3, 3, 0) - (0, 4, 2) = (3, -1, -2)$."
+  } },
 { id: "la-011", src: "p26", lesson: "1.2",
   text: "What is the norm $\\|\\mathbf{u}\\|$ of $\\mathbf{u} = (3, 4)$?",
   options: ["$\\sqrt{7}$", "$25$", "$5$", "$7$"],
@@ -564,6 +605,46 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Before activation the output is $\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 0.5(1) - 0.3(2) + 0.1 = 0.5 - 0.6 + 0.1 = 0$.",
     ar: "قبل دالة التفعيل يكون الناتج $\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 0.5 - 0.6 + 0.1 = 0$."
   } },
+{ id: "la-465", src: "Today's Exam Q36", lesson: "1.2", isCompilation: true,
+  text: "If the norm of vector $\\mathbf{u}$ is 3 ($\\|\\mathbf{u}\\| = 3$), what is the value of $\\mathbf{u} \\cdot \\mathbf{u}$?",
+  options: ["3", "27", "9", "$\\sqrt{3}$"],
+  answer: 2,
+  explanation: {
+    en: "$\\mathbf{u} \\cdot \\mathbf{u} = \\|\\mathbf{u}\\|^2 = 3^2 = 9$.",
+    ar: "$\\mathbf{u} \\cdot \\mathbf{u} = \\|\\mathbf{u}\\|^2 = 3^2 = 9$."
+  } },
+{ id: "la-466", src: "Exam online Q8", lesson: "1.2", isCompilation: true,
+  text: "What is the dot product of u = (2, 2, 1) and v = (3, -1, 4)?",
+  options: ["(6, -2, 4)", "8", "12", "10"],
+  answer: 1,
+  explanation: {
+    en: "$\\mathbf{u} \\cdot \\mathbf{v} = 2(3) + 2(-1) + 1(4) = 6 - 2 + 4 = 8$. The dot product is a number, not a vector.",
+    ar: "$\\mathbf{u} \\cdot \\mathbf{v} = 2(3) + 2(-1) + 1(4) = 8$. والضرب النقطي عدد وليس متجهًا."
+  } },
+{ id: "la-467", src: "Exam online Q10", lesson: "1.2", isCompilation: true,
+  text: "What is the distance between u = (1, 1, 1) and v = (3, 4, 7)?",
+  options: ["7", "11", "49", "5"],
+  answer: 0,
+  explanation: {
+    en: "$\\|\\mathbf{v} - \\mathbf{u}\\| = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$. (49 is the squared distance.)",
+    ar: "$\\|\\mathbf{v} - \\mathbf{u}\\| = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{49} = 7$. (و49 هو مربع المسافة.)"
+  } },
+{ id: "la-468", src: "Exam online Q12", lesson: "1.2", isCompilation: true,
+  text: "What is the norm (length) of v = (2, 4, 4)?",
+  options: ["6", "36", "$\\sqrt{10}$", "10"],
+  answer: 0,
+  explanation: {
+    en: "$\\|\\mathbf{v}\\| = \\sqrt{2^2 + 4^2 + 4^2} = \\sqrt{4 + 16 + 16} = \\sqrt{36} = 6$.",
+    ar: "$\\|\\mathbf{v}\\| = \\sqrt{4 + 16 + 16} = \\sqrt{36} = 6$."
+  } },
+{ id: "la-469", src: "Exam online Q17", lesson: "1.2", isCompilation: true,
+  text: "The dot product of two vectors of size 3 is...",
+  options: ["A vector of size 3", "A vector of size 6", "A 3 × 3 matrix", "A single number"],
+  answer: 3,
+  explanation: {
+    en: "The dot product multiplies matching entries and **adds** them, so the result is a single number (a scalar).",
+    ar: "الضرب النقطي يضرب العناصر المتقابلة ثم **يجمعها**، فالناتج عدد واحد."
+  } },
 { id: "la-030", src: "p46", lesson: "2.1",
   text: "A matrix has 24 entries arranged in 6 columns. What is its size?",
   options: ["$24 \\times 6$", "$6 \\times 4$", "$18 \\times 6$", "$4 \\times 6$"],
@@ -876,6 +957,46 @@ window.QUESTION_BANK["linear-algebra"] = {
   explanation: {
     en: "$(\\mathbf{A} + \\mathbf{B})^{\\mathsf T} = \\mathbf{A}^{\\mathsf T} + \\mathbf{B}^{\\mathsf T} = \\mathbf{A} + \\mathbf{B}$, so the sum of two symmetric matrices is always symmetric.",
     ar: "$(\\mathbf{A} + \\mathbf{B})^{\\mathsf T} = \\mathbf{A}^{\\mathsf T} + \\mathbf{B}^{\\mathsf T} = \\mathbf{A} + \\mathbf{B}$، فمجموع مصفوفتين متماثلتين متماثل دائمًا."
+  } },
+{ id: "la-470", src: "Today's Exam Q24", lesson: "2.1", isCompilation: true,
+  text: "Which of the following 2×2 matrices is symmetric?",
+  options: ["$\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$", "$\\begin{bmatrix} 3 & -5 \\\\ -5 & 8 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & 4 \\\\ -4 & 0 \\end{bmatrix}$", "$\\begin{bmatrix} 6 & 1 \\\\ 7 & 6 \\end{bmatrix}$"],
+  answer: 1,
+  explanation: {
+    en: "Symmetric means $\\mathbf{A} = \\mathbf{A}^{\\mathsf T}$: the entries mirror across the diagonal. Only the second matrix has the same value ($-5$) in both off-diagonal corners. The third is skew-symmetric ($4$ and $-4$).",
+    ar: "المصفوفة المتماثلة تحقق $\\mathbf{A} = \\mathbf{A}^{\\mathsf T}$، أي أن العناصر متطابقة حول القطر. فقط الثانية فيها نفس القيمة ($-5$) في الركنين. والثالثة متماثلة عكسيًا ($4$ و$-4$)."
+  } },
+{ id: "la-471", src: "Exam 13 Dec Q10 · Exam online Q23", lesson: "2.1", isCompilation: true,
+  text: "What is a matrix called when most of its entries are zero?",
+  options: ["Dense matrix", "Symmetric matrix", "Identity matrix", "Sparse matrix"],
+  answer: 3,
+  explanation: {
+    en: "**Sparse** = mostly zeros; **dense** = mostly non-zero values. The identity matrix has zeros off the diagonal, but the word for \"mostly zeros\" is sparse.",
+    ar: "**المصفوفة المتناثرة (Sparse)** معظم عناصرها أصفار، و**الكثيفة (Dense)** معظمها غير صفري. مصفوفة الوحدة فيها أصفار خارج القطر، لكن الاسم العام لـ\"معظمها أصفار\" هو Sparse."
+  } },
+{ id: "la-472", src: "Exam online Q24", lesson: "2.1", isCompilation: true,
+  text: "Can a 2 × 3 matrix be symmetric?",
+  options: ["Yes, if it has zeros on the diagonal", "Yes, if all of its entries are equal", "Yes, every matrix is symmetric", "No, because it is not square"],
+  answer: 3,
+  explanation: {
+    en: "Symmetric means $\\mathbf{A} = \\mathbf{A}^{\\mathsf T}$. A $2 \\times 3$ matrix has a $3 \\times 2$ transpose, so they can never be equal: only square matrices can be symmetric.",
+    ar: "التماثل يعني $\\mathbf{A} = \\mathbf{A}^{\\mathsf T}$. ومنقول مصفوفة $2 \\times 3$ يكون $3 \\times 2$، فلا يمكن أن يتساويا: فقط المصفوفات المربعة يمكن أن تكون متماثلة."
+  } },
+{ id: "la-473", src: "Exam online Q25", lesson: "2.1", isCompilation: true,
+  text: "A matrix has 2 rows and 5 columns. Which word describes its shape?",
+  options: ["Tall", "Wide", "Symmetric", "Square"],
+  answer: 1,
+  explanation: {
+    en: "More columns than rows (5 > 2) makes a **wide** matrix. More rows than columns would be tall.",
+    ar: "عدد الأعمدة أكبر من الصفوف (5 > 2)، فهي مصفوفة **عريضة (wide)**. ولو كانت الصفوف أكثر لكانت طويلة (tall)."
+  } },
+{ id: "la-474", src: "Exam online Q29", lesson: "2.1", isCompilation: true,
+  text: "Let $\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 0 & -1 \\end{bmatrix}$ and $\\mathbf{B} = \\begin{bmatrix} 2 & 0 \\\\ 4 & 1 \\end{bmatrix}$. What is $3\\mathbf{A} + \\mathbf{B}$?",
+  options: ["$\\begin{bmatrix} 0 & 12 \\\\ 6 & 9 \\end{bmatrix}$", "$\\begin{bmatrix} 4 & -4 \\\\ 6 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & -4 \\\\ 6 & 5 \\end{bmatrix}$", "$\\begin{bmatrix} 5 & 6 \\\\ 4 & -2 \\end{bmatrix}$"],
+  answer: 3,
+  explanation: {
+    en: "$3\\mathbf{A} = \\begin{bmatrix} 3 & 6 \\\\ 0 & -3 \\end{bmatrix}$. Adding $\\mathbf{B}$ entry by entry: $\\begin{bmatrix} 5 & 6 \\\\ 4 & -2 \\end{bmatrix}$.",
+    ar: "$3\\mathbf{A} = \\begin{bmatrix} 3 & 6 \\\\ 0 & -3 \\end{bmatrix}$، ثم نجمع $\\mathbf{B}$ عنصرًا بعنصر: $\\begin{bmatrix} 5 & 6 \\\\ 4 & -2 \\end{bmatrix}$."
   } },
 { id: "la-040", src: "p57", lesson: "2.2",
   text: "$\\mathbf{A}$ is a $3 \\times 5$ matrix, and the vector $\\mathbf{x}$ is treated as a matrix with one column. For $\\mathbf{A}\\mathbf{x}$ to be defined:",
@@ -1261,6 +1382,70 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Check by multiplying: row 1 of $\\mathbf{A}$ times column 3 of option A is $1(5) + 2(-4) + 3(1) = 0$, and every other entry of $\\mathbf{AA}^{-1}$ also matches $\\mathbf{I}$. Option C fails there: $-5 - 8 + 3 = -10 \\ne 0$.",
     ar: "نتحقق بالضرب: الصف 1 من $\\mathbf{A}$ في العمود 3 من الخيار A يعطي $5 - 8 + 3 = 0$، وبقية عناصر $\\mathbf{AA}^{-1}$ تطابق $\\mathbf{I}$ أيضًا. أما الخيار C فيفشل: $-5 - 8 + 3 = -10 \\ne 0$."
   } },
+{ id: "la-475", src: "Today's Exam Q33", lesson: "2.2", isCompilation: true,
+  text: "If A is 2×3 and B is 3×2, what is the size of AB?",
+  options: ["Undefined", "2×3", "3×3", "2×2"],
+  answer: 3,
+  explanation: {
+    en: "$(2 \\times 3)(3 \\times 2)$: the inner sizes match ($3 = 3$), and the result takes the **outer** sizes: $2 \\times 2$. (BA would be $3 \\times 3$.)",
+    ar: "$(2 \\times 3)(3 \\times 2)$: البعدان الداخليان متساويان ($3 = 3$)، والناتج يأخذ البعدين **الخارجيين**: $2 \\times 2$. (أما BA فتكون $3 \\times 3$.)"
+  } },
+{ id: "la-476", src: "Exam online Q2", lesson: "2.2", isCompilation: true,
+  text: "A is 3 × 5. For AB to be defined, B must have...",
+  options: ["3 columns", "5 columns", "5 rows", "3 rows"],
+  answer: 2,
+  explanation: {
+    en: "$AB$ needs the inner sizes to match: A has 5 **columns**, so B must have 5 **rows**.",
+    ar: "$AB$ يتطلب تساوي البعدين الداخليين: A فيها 5 **أعمدة**، إذن B يجب أن يكون فيها 5 **صفوف**."
+  } },
+{ id: "la-477", src: "Exam online Q3", lesson: "2.2", isCompilation: true,
+  text: "B is 4 × 2. For AB to be defined, A must have...",
+  options: ["2 rows", "2 columns", "4 rows", "4 columns"],
+  answer: 3,
+  explanation: {
+    en: "B has 4 **rows**, so A must have 4 **columns** for the inner sizes to match.",
+    ar: "B فيها 4 **صفوف**، إذن A يجب أن يكون فيها 4 **أعمدة** حتى يتساوى البعدان الداخليان."
+  } },
+{ id: "la-478", src: "Exam online Q11", lesson: "2.2", isCompilation: true,
+  text: "A and B are square matrices with AB = BA = I. What is B called?",
+  options: ["The identity of A", "The transpose of A", "The inverse of A", "The diagonal of A"],
+  answer: 2,
+  explanation: {
+    en: "By definition, a matrix $\\mathbf{B}$ with $\\mathbf{AB} = \\mathbf{BA} = \\mathbf{I}$ is the **inverse** $\\mathbf{A}^{-1}$.",
+    ar: "بالتعريف، المصفوفة $\\mathbf{B}$ التي تحقق $\\mathbf{AB} = \\mathbf{BA} = \\mathbf{I}$ هي **المعكوس** $\\mathbf{A}^{-1}$."
+  } },
+{ id: "la-479", src: "Exam online Q19", lesson: "2.2", isCompilation: true,
+  text: "Let $\\mathbf{A} = \\begin{bmatrix} 1 & 3 \\\\ 2 & 0 \\end{bmatrix}$ and $\\mathbf{x} = (2, 1)$. What is $\\mathbf{A}\\mathbf{x}$?",
+  options: ["(4, 5)", "(4, 6)", "(5, 4)", "(7, 2)"],
+  answer: 2,
+  explanation: {
+    en: "Row 1: $1(2) + 3(1) = 5$. Row 2: $2(2) + 0(1) = 4$. So $\\mathbf{A}\\mathbf{x} = (5, 4)$.",
+    ar: "الصف 1: $1(2) + 3(1) = 5$. الصف 2: $2(2) + 0(1) = 4$. إذن $\\mathbf{A}\\mathbf{x} = (5, 4)$."
+  } },
+{ id: "la-480", src: "Exam online Q30", lesson: "2.2", isCompilation: true,
+  text: "$\\mathbf{A}$ has columns $\\mathbf{a}_1$ and $\\mathbf{a}_2$, and $\\mathbf{x} = (4, 4)$. What is $\\mathbf{A}\\mathbf{x}$?",
+  options: ["$16\\mathbf{a}_1$", "$4\\mathbf{a}_1 + 4\\mathbf{a}_2$", "$4\\mathbf{a}_1 - 4\\mathbf{a}_2$", "$8\\mathbf{a}_1$"],
+  answer: 1,
+  explanation: {
+    en: "$\\mathbf{A}\\mathbf{x}$ is a combination of the columns of $\\mathbf{A}$ weighted by the entries of $\\mathbf{x}$: $4\\mathbf{a}_1 + 4\\mathbf{a}_2$.",
+    ar: "$\\mathbf{A}\\mathbf{x}$ هو تركيبة من أعمدة $\\mathbf{A}$ بأوزان هي عناصر $\\mathbf{x}$: ‏$4\\mathbf{a}_1 + 4\\mathbf{a}_2$."
+  } },
+{ id: "la-481", src: "Exam online Q36", lesson: "2.2", isCompilation: true,
+  text: "What is the inverse of $\\mathbf{A} = \\begin{bmatrix} 4 & 3 \\\\ 1 & 1 \\end{bmatrix}$?",
+  options: ["$\\begin{bmatrix} 1 & -1 \\\\ 3 & -4 \\end{bmatrix}$", "$\\begin{bmatrix} 4 & 1 \\\\ 3 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 4 & -1 \\\\ -3 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & -3 \\\\ -1 & 4 \\end{bmatrix}$"],
+  answer: 3,
+  explanation: {
+    en: "$\\det\\mathbf{A} = 4(1) - 3(1) = 1$. For a $2 \\times 2$ matrix, swap the diagonal entries, negate the off-diagonal ones and divide by the determinant: $\\begin{bmatrix} 1 & -3 \\\\ -1 & 4 \\end{bmatrix}$.",
+    ar: "$\\det\\mathbf{A} = 4 - 3 = 1$. لمصفوفة $2 \\times 2$: نبدّل عنصري القطر، ونعكس إشارة العنصرين الآخرين، ونقسم على المحدد: $\\begin{bmatrix} 1 & -3 \\\\ -1 & 4 \\end{bmatrix}$."
+  } },
+{ id: "la-482", src: "Exam online Q39", lesson: "2.2", isCompilation: true,
+  text: "Let $\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 0 \\end{bmatrix}$ and $\\mathbf{B} = \\begin{bmatrix} 2 & 1 \\\\ 0 & 1 \\end{bmatrix}$. What is $\\mathbf{AB}$?",
+  options: ["$\\begin{bmatrix} 0 & 1 \\\\ 4 & 3 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 3 \\\\ 2 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 0 & 0 \\\\ 2 & 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 1 \\\\ 3 & 3 \\end{bmatrix}$"],
+  answer: 1,
+  explanation: {
+    en: "Row 1: $[1(2) + 2(0),\\ 1(1) + 2(1)] = [2, 3]$. Row 2: $[1(2) + 0(0),\\ 1(1) + 0(1)] = [2, 1]$.",
+    ar: "الصف 1: $[2 + 0,\\ 1 + 2] = [2, 3]$. الصف 2: $[2 + 0,\\ 1 + 0] = [2, 1]$."
+  } },
 { id: "la-050", src: "p68", lesson: "3.1",
   text: "In 3D space, each of the equations $x_1 + x_2 = 1$ and $x_2 + x_3 = 2$ describes a plane. Their common solutions $(t - 1, 2 - t, t)$, $t \\in \\mathbb{R}$, form which set?",
   options: ["all of $\\mathbb{R}^3$", "a single point", "a line", "a plane"],
@@ -1589,6 +1774,54 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "The solution is $x = 3$, $y = 1$. The third equation must also hold there: $2(3) + 1 = 7$ ✓. The others give 7 ≠ 5, $-2 \\ne 2$ and $5 \\ne 6$.",
     ar: "الحل هو $x = 3$ و$y = 1$، ويجب أن تتحقق المعادلة الثالثة عنده: $2(3) + 1 = 7$ ✓. والبقية تعطي 7 ≠ 5 و$-2 \\ne 2$ و$5 \\ne 6$."
   } },
+{ id: "la-483", src: "Today's Exam Q26", lesson: "3.1", isCompilation: true,
+  text: "Consider the system $2x - y = 1$ and $3x + 4y = 5$. If it is written as $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$, what is the coefficient matrix $\\mathbf{A}$?",
+  options: ["$\\begin{bmatrix} 2 & -1 \\\\ 3 & 4 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 1 \\\\ 3 & 4 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & -1 & 1 \\\\ 3 & 4 & 5 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 3 \\\\ -1 & 4 \\end{bmatrix}$"],
+  answer: 0,
+  explanation: {
+    en: "Each row holds the coefficients of one equation, with their signs: $(2, -1)$ and $(3, 4)$. The constants 1 and 5 belong in $\\mathbf{b}$, not in $\\mathbf{A}$ (option C is the augmented matrix).",
+    ar: "كل صف يحمل معاملات معادلة واحدة بإشاراتها: $(2, -1)$ و$(3, 4)$. والثابتان 1 و5 مكانهما $\\mathbf{b}$ وليس $\\mathbf{A}$ (الخيار C هو المصفوفة الموسّعة)."
+  } },
+{ id: "la-484", src: "Today's Exam Q34", lesson: "3.1", isCompilation: true,
+  text: "How many solutions does the system $x - y = 2,\\ 2x - y = 3$ have?",
+  options: ["Unique solution (one solution)", "Infinitely many solutions", "No solution", "Two solutions"],
+  answer: 0,
+  explanation: {
+    en: "Subtract the first equation from the second: $x = 1$, then $y = -1$. Also $\\det = 1(-1) - (-1)(2) = 1 \\ne 0$, so there is exactly one solution. A linear system never has exactly two solutions.",
+    ar: "نطرح المعادلة الأولى من الثانية: $x = 1$، ثم $y = -1$. كذلك $\\det = 1(-1) - (-1)(2) = 1 \\ne 0$، إذن يوجد حل واحد فقط. والنظام الخطي لا يكون له حلان بالضبط أبدًا."
+  } },
+{ id: "la-485", src: "Exam online Q5", lesson: "3.1", isCompilation: true,
+  text: "The system $x - 2y = 4$ and $3x + y = 5$ is written as $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$. What is $\\mathbf{A}$?",
+  options: ["$\\begin{bmatrix} 1 & 3 \\\\ -2 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & -2 \\\\ 3 & 1 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & -2 & 4 \\\\ 3 & 1 & 5 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 3 \\\\ 2 & 1 \\end{bmatrix}$"],
+  answer: 1,
+  explanation: {
+    en: "Row $i$ of $\\mathbf{A}$ holds the coefficients of equation $i$: row 1 is $(1, -2)$ and row 2 is $(3, 1)$. Option A is the transpose and option C includes $\\mathbf{b}$.",
+    ar: "الصف $i$ في $\\mathbf{A}$ يحمل معاملات المعادلة $i$: الصف 1 هو $(1, -2)$ والصف 2 هو $(3, 1)$. الخيار A هو المنقول، والخيار C يضم $\\mathbf{b}$."
+  } },
+{ id: "la-486", src: "Exam online Q14", lesson: "3.1", isCompilation: true,
+  text: "How many solutions does the system 3x + y = 4 and 6x + 2y = 9 have?",
+  options: ["Exactly one", "Infinitely many", "None", "Exactly two"],
+  answer: 2,
+  explanation: {
+    en: "Doubling the first equation gives $6x + 2y = 8$, which contradicts $6x + 2y = 9$. The lines are parallel, so there is **no solution**.",
+    ar: "مضاعفة المعادلة الأولى تعطي $6x + 2y = 8$، وهذا يناقض $6x + 2y = 9$. الخطان متوازيان، إذن **لا يوجد حل**."
+  } },
+{ id: "la-487", src: "Exam online Q22", lesson: "3.1", isCompilation: true,
+  text: "For which value of k does the system x + 4y = 1 and 2x + ky = 9 have no solution?",
+  options: ["4", "8", "9", "2"],
+  answer: 1,
+  explanation: {
+    en: "Doubling the first equation gives $2x + 8y = 2$. With $k = 8$ the left sides match but $2 \\ne 9$: parallel lines, no solution.",
+    ar: "مضاعفة الأولى تعطي $2x + 8y = 2$. عند $k = 8$ يتطابق الطرف الأيسر لكن $2 \\ne 9$: خطان متوازيان ولا حل."
+  } },
+{ id: "la-488", src: "Exam online Q32", lesson: "3.1", isCompilation: true,
+  text: "What is the solution of the system x + 3y = 5 and 2x − y = 3?",
+  options: ["x = 5, y = 0", "x = 2, y = 1", "x = 2, y = -1", "x = 1, y = 2"],
+  answer: 1,
+  explanation: {
+    en: "From $x = 5 - 3y$: $2(5 - 3y) - y = 3 \\Rightarrow 10 - 7y = 3 \\Rightarrow y = 1$, then $x = 2$. Check: $2 + 3 = 5$ and $4 - 1 = 3$.",
+    ar: "من $x = 5 - 3y$: ‏$2(5 - 3y) - y = 3 \\Rightarrow y = 1$، ثم $x = 2$. تحقق: $2 + 3 = 5$ و$4 - 1 = 3$."
+  } },
 { id: "la-060", src: "p78", lesson: "3.2",
   text: "In Gaussian elimination, what is a pivot?",
   options: ["the last entry of a row, the one in the right-hand side column", "a zero entry of a row that has to be removed by a row operation", "the largest entry of a row, used to make zeros above it", "the first nonzero entry of a row, used to make zeros below it"],
@@ -1885,6 +2118,38 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "A row exchange brings a nonzero entry into the pivot position, and elimination continues. Only if every entry below is also 0 does that column end up without a pivot.",
     ar: "تبديل الصفوف يضع عنصرًا غير صفري في موقع المحور ويستمر الحذف. وفقط إذا كانت كل العناصر تحته أصفارًا يبقى ذلك العمود بلا محور."
   } },
+{ id: "la-489", src: "Today's Exam Q32", lesson: "3.2", isCompilation: true,
+  text: "What is the main benefit of putting a matrix in (row) echelon form?",
+  options: ["It changes the solution of the system", "It turns the matrix into an upper-triangular form, so the system is easy to solve by back substitution", "It always makes the determinant 1", "It makes the matrix symmetric"],
+  answer: 1,
+  explanation: {
+    en: "Elimination creates zeros below the pivots (an upper-triangular shape), so the last equation has one unknown and you can solve upward by **back substitution**. Row operations do **not** change the solution.",
+    ar: "الحذف يصنع أصفارًا تحت المحاور (شكل مثلثي علوي)، فتصبح المعادلة الأخيرة بمجهول واحد ونحل صعودًا **بالتعويض الخلفي**. وعمليات الصفوف **لا** تغيّر الحل."
+  } },
+{ id: "la-490", src: "Exam 13 Dec Q11", lesson: "3.2", isCompilation: true,
+  text: "For $\\mathbf{A} = \\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix}$, apply the row operation $R_2 \\leftarrow R_2 - 2R_1$. What is the new second row?",
+  options: ["$(-1,\\ -1)$", "$(0,\\ -2)$", "$(0,\\ 2)$", "$(1,\\ 1)$"],
+  answer: 1,
+  explanation: {
+    en: "$R_2 - 2R_1 = (2, 4) - 2(1, 3) = (2 - 2,\\ 4 - 6) = (0, -2)$. Row 1 stays the same. This elimination step creates a zero under the pivot.",
+    ar: "$R_2 - 2R_1 = (2, 4) - 2(1, 3) = (0, -2)$. والصف الأول يبقى كما هو. هذه خطوة حذف تصنع صفرًا تحت المحور."
+  } },
+{ id: "la-491", src: "Exam online Q6", lesson: "3.2", isCompilation: true,
+  text: "Solve this system of equations: 2x + z = 4, y + z = 7, 3z = 6. What is x?",
+  options: ["2", "5", "1", "4"],
+  answer: 2,
+  explanation: {
+    en: "Back substitution from the bottom: $3z = 6 \\Rightarrow z = 2$. Then $2x + 2 = 4 \\Rightarrow x = 1$. (Also $y = 5$.)",
+    ar: "تعويض خلفي من الأسفل: $3z = 6 \\Rightarrow z = 2$، ثم $2x + 2 = 4 \\Rightarrow x = 1$. (و$y = 5$.)"
+  } },
+{ id: "la-492", src: "Exam online Q13", lesson: "3.2", isCompilation: true,
+  text: "The augmented matrix of a system is $\\begin{bmatrix} 1 & 4 & 1 \\\\ 2 & 9 & 5 \\end{bmatrix}$. Row 2 is replaced by (row 2) − 2(row 1). What is the new row 2?",
+  options: ["[0, 1, 5]", "[0, 1, 3]", "[0, 5, 4]", "[0, 1, 4]"],
+  answer: 1,
+  explanation: {
+    en: "$[2, 9, 5] - 2[1, 4, 1] = [2 - 2,\\ 9 - 8,\\ 5 - 2] = [0, 1, 3]$. The right-hand side changes too.",
+    ar: "$[2, 9, 5] - 2[1, 4, 1] = [0, 1, 3]$. والعمود الأيمن (الثوابت) يتغير أيضًا."
+  } },
 { id: "la-070", src: "p88", lesson: "3.3",
   text: "Solve the system by elimination:\n$$\\begin{aligned} 2x + y &= 5 \\\\ 4x + 3y &= 13 \\end{aligned}$$",
   options: ["$x = -4, y = 13$", "$x = 2, y = 1$", "$x = 1, y = 3$", "$x = 3, y = -1$"],
@@ -2140,6 +2405,14 @@ window.QUESTION_BANK["linear-algebra"] = {
   explanation: {
     en: "Both equations have the same left side, $w_0 + 2w_1$, but must equal 5 and 7. Subtracting gives $0 = 2$. A function cannot give two outputs for the same $x$.",
     ar: "المعادلتان لهما نفس الطرف الأيسر $w_0 + 2w_1$ لكن يجب أن يساوي 5 و7. بالطرح نحصل على $0 = 2$. والدالة لا تعطي قيمتين لنفس $x$."
+  } },
+{ id: "la-493", src: "Exam online Q21", lesson: "3.3", isCompilation: true,
+  text: "After elimination, a variable whose column has no pivot is called...",
+  options: ["A unit vector", "A free variable", "A pivot variable", "A row swap"],
+  answer: 1,
+  explanation: {
+    en: "Columns without a pivot give **free variables**: they can take any value, and the pivot variables are then solved in terms of them.",
+    ar: "الأعمدة التي ليس فيها محور تعطي **متغيرات حرة**: تأخذ أي قيمة، ثم تُحسب متغيرات المحاور بدلالتها."
   } },
 { id: "la-080", src: "p98", lesson: "4.1", isCompilation: true,
   text: "What is the rank of a matrix $\\mathbf{A}$?",
@@ -2533,6 +2806,62 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "Rank = number of pivots (nonzero rows) in echelon form: pivots in columns 1 and 3 → rank 2. Column 2 is twice column 1.",
     ar: "الرتبة = عدد المحاور (الصفوف غير الصفرية) في الشكل الدرجي: محوران في العمودين 1 و3 ← الرتبة 2. والعمود 2 ضعف العمود 1."
   } },
+{ id: "la-494", src: "Today's Exam Q23", lesson: "4.1", isCompilation: true,
+  text: "What is the rank of the matrix $\\mathbf{A} = \\begin{bmatrix} 8 & 1 \\\\ 3 & 2 \\end{bmatrix}$?",
+  options: ["0", "1", "2", "3"],
+  answer: 2,
+  explanation: {
+    en: "$\\det\\mathbf{A} = 8 \\cdot 2 - 1 \\cdot 3 = 13 \\ne 0$, so the two rows are independent and the rank is 2 (full rank).",
+    ar: "$\\det\\mathbf{A} = 8 \\cdot 2 - 1 \\cdot 3 = 13 \\ne 0$، إذن الصفان مستقلان والرتبة 2 (رتبة كاملة)."
+  } },
+{ id: "la-495", src: "Today's Exam Q25", lesson: "4.1", isCompilation: true,
+  text: "Which of the following pairs of vectors is linearly dependent?",
+  options: ["$\\mathbf{u} = (1, 0),\\ \\mathbf{v} = (0, 1)$", "$\\mathbf{u} = (2, 3),\\ \\mathbf{v} = (4, 6)$", "$\\mathbf{u} = (1, 2),\\ \\mathbf{v} = (2, 1)$", "$\\mathbf{u} = (3, 1),\\ \\mathbf{v} = (1, 4)$"],
+  answer: 1,
+  explanation: {
+    en: "Two vectors are dependent when one is a multiple of the other: $(4, 6) = 2(2, 3)$. No other pair has this property.",
+    ar: "يكون المتجهان مرتبطين خطيًا إذا كان أحدهما مضاعفًا للآخر: $(4, 6) = 2(2, 3)$. ولا يوجد زوج آخر بهذه الخاصية."
+  } },
+{ id: "la-496", src: "Today's Exam Q27", lesson: "4.1", isCompilation: true,
+  text: "Given $\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 3 & 6 \\end{bmatrix}$ and $\\mathbf{b} = (b_1, b_2)$, for which $\\mathbf{b}$ is the system $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ consistent (has a solution)?",
+  options: ["$\\mathbf{b} = (2, 3)$", "$\\mathbf{b} = (2, 6)$", "$\\mathbf{b} = (1, 5)$", "$\\mathbf{b} = (4, 8)$"],
+  answer: 1,
+  explanation: {
+    en: "Row 2 is 3 × row 1, so a solution exists only if $b_2 = 3b_1$ (i.e. $\\mathbf{b}$ is in the column space). Only $(2, 6)$ satisfies $6 = 3 \\times 2$.",
+    ar: "الصف 2 = 3 × الصف 1، فيوجد حل فقط إذا كان $b_2 = 3b_1$ (أي أن $\\mathbf{b}$ في فضاء الأعمدة). فقط $(2, 6)$ يحقق $6 = 3 \\times 2$."
+  } },
+{ id: "la-497", src: "Exam online Q4", lesson: "4.1", isCompilation: true,
+  text: "Let $\\mathbf{A} = \\begin{bmatrix} 3 & 6 \\\\ 1 & 2 \\end{bmatrix}$. For which vector $\\mathbf{b}$ does $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ have a solution?",
+  options: ["(6, 2)", "(5, 1)", "(6, 3)", "(3, 3)"],
+  answer: 0,
+  explanation: {
+    en: "Both columns are multiples of $(3, 1)$, so the column space is the line through $(3, 1)$. $\\mathbf{b}$ must be a multiple of $(3, 1)$: only $(6, 2) = 2(3, 1)$ works.",
+    ar: "العمودان كلاهما مضاعفان لـ $(3, 1)$، ففضاء الأعمدة هو الخط المار بـ $(3, 1)$. يجب أن يكون $\\mathbf{b}$ مضاعفًا له: فقط $(6, 2) = 2(3, 1)$."
+  } },
+{ id: "la-498", src: "Exam online Q16", lesson: "4.1", isCompilation: true,
+  text: "What is the rank of $\\mathbf{A} = \\begin{bmatrix} 2 & 6 \\\\ 1 & 3 \\end{bmatrix}$?",
+  options: ["2", "0", "1", "4"],
+  answer: 2,
+  explanation: {
+    en: "Row 1 is 2 × row 2 ($[2, 6] = 2[1, 3]$), so there is only one independent row: rank 1. (Also $\\det = 6 - 6 = 0$.)",
+    ar: "الصف 1 = 2 × الصف 2، فيوجد صف مستقل واحد فقط: الرتبة 1. (كذلك $\\det = 6 - 6 = 0$.)"
+  } },
+{ id: "la-499", src: "Exam online Q20", lesson: "4.1", isCompilation: true,
+  text: "If b is not in the column space of A, then the system Ax = b has...",
+  options: ["The solution x = 0", "No solution", "Exactly one solution", "Infinitely many solutions"],
+  answer: 1,
+  explanation: {
+    en: "$\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ is solvable exactly when $\\mathbf{b}$ is a combination of the columns of $\\mathbf{A}$ (in the column space). If it is not, there is **no solution**.",
+    ar: "النظام $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ له حل فقط إذا كان $\\mathbf{b}$ تركيبة من أعمدة $\\mathbf{A}$ (في فضاء الأعمدة). وإن لم يكن كذلك **فلا حل**."
+  } },
+{ id: "la-500", src: "Exam online Q34", lesson: "4.1", isCompilation: true,
+  text: "A 3 × 3 matrix has rank 3. What can you say about its columns?",
+  options: ["They are linearly independent", "One column is the zero vector", "They are linearly dependent", "They are all equal"],
+  answer: 0,
+  explanation: {
+    en: "Rank 3 with 3 columns means every column has a pivot, so the columns are **linearly independent** (the matrix is invertible).",
+    ar: "الرتبة 3 مع 3 أعمدة تعني أن لكل عمود محورًا، فالأعمدة **مستقلة خطيًا** (والمصفوفة قابلة للعكس)."
+  } },
 { id: "la-090", src: "p108", lesson: "4.2",
   text: "Let $\\mathbf{b} = \\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}$. What are the projections of $\\mathbf{b}$ onto the $x$-axis and onto the $yz$-plane, in that order?",
   options: ["$\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$ and $\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$", "$\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$", "$\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}$", "$\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $\\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}$"],
@@ -2812,6 +3141,46 @@ window.QUESTION_BANK["linear-algebra"] = {
   explanation: {
     en: "$\\mathbf{p}_1 = (0, 0, z)$ and $\\mathbf{p}_2 = (x, y, 0)$ add up to $(x, y, z) = \\mathbf{b}$, because $\\mathbf{P}_1 + \\mathbf{P}_2 = \\mathbf{I}$.",
     ar: "$\\mathbf{p}_1 = (0, 0, z)$ و$\\mathbf{p}_2 = (x, y, 0)$ مجموعهما $(x, y, z) = \\mathbf{b}$، لأن $\\mathbf{P}_1 + \\mathbf{P}_2 = \\mathbf{I}$."
+  } },
+{ id: "la-501", src: "Today's Exam Q35", lesson: "4.2", isCompilation: true,
+  text: "In least squares approximation (or vector projection), if the optimal coefficient $\\hat{x} = 0$ (or the projection $\\mathbf{p} = \\mathbf{0}$), what is the geometric relationship between vector $\\mathbf{a}$ and vector $\\mathbf{b}$?",
+  options: ["They are orthogonal (perpendicular)", "They are parallel", "They are identical", "They are linearly dependent"],
+  answer: 0,
+  explanation: {
+    en: "$\\hat{x} = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}}$ is 0 only when $\\mathbf{a} \\cdot \\mathbf{b} = 0$, which means $\\mathbf{a}$ and $\\mathbf{b}$ are perpendicular: $\\mathbf{b}$ casts no \"shadow\" on $\\mathbf{a}$.",
+    ar: "$\\hat{x} = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}}$ يساوي 0 فقط إذا كان $\\mathbf{a} \\cdot \\mathbf{b} = 0$، أي أن المتجهين متعامدان، فلا \"ظل\" لـ $\\mathbf{b}$ على $\\mathbf{a}$."
+  } },
+{ id: "la-502", src: "Exam online Q26", lesson: "4.2", isCompilation: true,
+  text: "What is the projection of b = (4, 6) onto a = (0, 3)?",
+  options: ["(0, 6)", "(0, 54)", "(4, 0)", "(0, 18)"],
+  answer: 0,
+  explanation: {
+    en: "$\\mathbf{p} = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}}\\,\\mathbf{a} = \\dfrac{0 + 18}{9}(0, 3) = 2(0, 3) = (0, 6)$.",
+    ar: "$\\mathbf{p} = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}}\\,\\mathbf{a} = \\dfrac{18}{9}(0, 3) = (0, 6)$."
+  } },
+{ id: "la-503", src: "Exam online Q28", lesson: "4.2", isCompilation: true,
+  text: "The projection of b = (6, 5) onto a = (3, 0) is p = ca. What is the number c?",
+  options: ["9", "18", "1/2", "2"],
+  answer: 3,
+  explanation: {
+    en: "$c = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}} = \\dfrac{3(6) + 0(5)}{3^2} = \\dfrac{18}{9} = 2$, so $\\mathbf{p} = (6, 0)$.",
+    ar: "$c = \\dfrac{\\mathbf{a} \\cdot \\mathbf{b}}{\\mathbf{a} \\cdot \\mathbf{a}} = \\dfrac{18}{9} = 2$، إذن $\\mathbf{p} = (6, 0)$."
+  } },
+{ id: "la-504", src: "Exam online Q33", lesson: "4.2", isCompilation: true,
+  text: "What is the projection of b = (7, 1, 5) onto the y-axis?",
+  options: ["(5, 0, 0)", "(0, 1, 0)", "(0, 1, 7)", "(5, 0, 7)"],
+  answer: 1,
+  explanation: {
+    en: "The y-axis is the line through $\\mathbf{e}_2 = (0, 1, 0)$. $\\mathbf{p} = (\\mathbf{b} \\cdot \\mathbf{e}_2)\\,\\mathbf{e}_2 = 1 \\cdot (0, 1, 0) = (0, 1, 0)$: keep the y-component, set x and z to 0.",
+    ar: "محور y هو الخط المار بـ $\\mathbf{e}_2 = (0, 1, 0)$. ‏$\\mathbf{p} = (\\mathbf{b} \\cdot \\mathbf{e}_2)\\,\\mathbf{e}_2 = (0, 1, 0)$: نُبقي مركبة y ونجعل x وz صفرًا."
+  } },
+{ id: "la-505", src: "Exam online Q38", lesson: "4.2", isCompilation: true,
+  text: "You project b onto a and get p. You then project p onto a. What do you get?",
+  options: ["p again", "2p", "b", "The zero vector"],
+  answer: 0,
+  explanation: {
+    en: "$\\mathbf{p}$ already lies on the line through $\\mathbf{a}$, so projecting it again changes nothing: you get $\\mathbf{p}$ ($\\mathbf{P}^2 = \\mathbf{P}$).",
+    ar: "$\\mathbf{p}$ يقع أصلًا على الخط المار بـ $\\mathbf{a}$، فإسقاطه مرة أخرى لا يغيّره: نحصل على $\\mathbf{p}$ ($\\mathbf{P}^2 = \\mathbf{P}$)."
   } },
 { id: "la-100", src: "p118", lesson: "4.3",
   text: "For which matrices $\\mathbf{A}$ is $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ guaranteed to be invertible?",
@@ -3134,6 +3503,38 @@ window.QUESTION_BANK["linear-algebra"] = {
     en: "A plane is spanned by two independent vectors. Putting them as the **columns** of a $3 \\times 2$ matrix makes the plane equal to $\\text{Col}(\\mathbf{A})$. Three independent vectors would span all of $\\mathbb{R}^3$, one only a line.",
     ar: "المستوى يولّده متجهان مستقلان. وضعهما **كأعمدة** في مصفوفة $3 \\times 2$ يجعل المستوى هو $\\text{Col}(\\mathbf{A})$. أما ثلاثة متجهات مستقلة فتولّد $\\mathbb{R}^3$ كله، ومتجه واحد يولّد خطًا فقط."
   } },
+{ id: "la-506", src: "Today's Exam Q28", lesson: "4.3", isCompilation: true,
+  text: "In least squares, which equations give the best approximate solution $\\hat{\\mathbf{x}}$ of $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$?",
+  options: ["$\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{b}$", "$\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$", "$\\mathbf{A}\\mathbf{A}^{\\mathsf T}\\hat{\\mathbf{x}} = \\mathbf{b}$", "$\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$"],
+  answer: 1,
+  explanation: {
+    en: "These are the **normal equations**: $\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$, so $\\hat{\\mathbf{x}} = (\\mathbf{A}^{\\mathsf T}\\mathbf{A})^{-1}\\mathbf{A}^{\\mathsf T}\\mathbf{b}$. Option A has no exact solution in general — that is why we need least squares.",
+    ar: "هذه هي **المعادلات العادية**: $\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$، ومنها $\\hat{\\mathbf{x}} = (\\mathbf{A}^{\\mathsf T}\\mathbf{A})^{-1}\\mathbf{A}^{\\mathsf T}\\mathbf{b}$. أما الخيار A فلا حل دقيق له عادةً، ولهذا نستخدم المربعات الصغرى."
+  } },
+{ id: "la-507", src: "Today's Exam Q31", lesson: "4.3", isCompilation: true,
+  text: "What is the orthogonal projection of the point (0, 1, 3) onto the xy-plane?",
+  options: ["(0, 1, 0)", "(0, 0, 3)", "(0, 1, 3)", "(1, 0, 3)"],
+  answer: 0,
+  explanation: {
+    en: "Projecting onto the xy-plane keeps $x$ and $y$ and sets $z$ to 0: $(0, 1, 0)$. The removed part $(0, 0, 3)$ is perpendicular to the plane.",
+    ar: "الإسقاط على المستوى xy يُبقي $x$ و$y$ ويجعل $z = 0$: ‏$(0, 1, 0)$. والجزء المحذوف $(0, 0, 3)$ عمودي على المستوى."
+  } },
+{ id: "la-508", src: "Exam online Q15", lesson: "4.3", isCompilation: true,
+  text: "In least squares, the vector $\\mathbf{A}\\hat{\\mathbf{x}}$ closest to $\\mathbf{b}$ is the projection of $\\mathbf{b}$ onto...",
+  options: ["The column space of A", "The first column of A only", "The vector (1, 1, 1)", "The zero vector"],
+  answer: 0,
+  explanation: {
+    en: "Every $\\mathbf{A}\\mathbf{x}$ is a combination of the columns of $\\mathbf{A}$, so it lies in the column space. The closest one to $\\mathbf{b}$ is the orthogonal projection of $\\mathbf{b}$ onto $C(\\mathbf{A})$.",
+    ar: "كل $\\mathbf{A}\\mathbf{x}$ هو تركيبة من أعمدة $\\mathbf{A}$، أي أنه في فضاء الأعمدة. وأقربها إلى $\\mathbf{b}$ هو الإسقاط العمودي لـ $\\mathbf{b}$ على $C(\\mathbf{A})$."
+  } },
+{ id: "la-509", src: "Exam online Q27", lesson: "4.3", isCompilation: true,
+  text: "In the normal equations $\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\mathbf{x} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}$, $\\mathbf{A}$ is 3 × 2. What is the size of $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$?",
+  options: ["3 × 2", "2 × 2", "2 × 3", "3 × 3"],
+  answer: 1,
+  explanation: {
+    en: "$\\mathbf{A}^{\\mathsf T}$ is $2 \\times 3$ and $\\mathbf{A}$ is $3 \\times 2$, so $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ is $2 \\times 2$ — one row and column per unknown.",
+    ar: "$\\mathbf{A}^{\\mathsf T}$ أبعادها $2 \\times 3$ و$\\mathbf{A}$ أبعادها $3 \\times 2$، فيكون $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ بأبعاد $2 \\times 2$ — صف وعمود لكل مجهول."
+  } },
 { id: "la-110", src: "p128", lesson: "5.1",
   text: "$\\mathbf{A}$ is $5 \\times 2$ and $\\mathbf{b}$ is in $\\mathbb{R}^5$. What are the sizes of $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$ and $\\mathbf{A}^{\\mathsf T}\\mathbf{b}$?",
   options: ["$2 \\times 2$ and $5 \\times 1$", "$5 \\times 5$ and $5 \\times 1$", "$5 \\times 5$ and $2 \\times 1$", "$2 \\times 2$ and $2 \\times 1$"],
@@ -3415,6 +3816,30 @@ window.QUESTION_BANK["linear-algebra"] = {
   explanation: {
     en: "$\\mathbf{A}^{\\mathsf T}\\mathbf{e} = \\mathbf{0}$, and the first row of $\\mathbf{A}^{\\mathsf T}$ is all ones, so $\\sum e_i = 0$ always. The squared error is zero only if the data lie exactly on a line.",
     ar: "$\\mathbf{A}^{\\mathsf T}\\mathbf{e} = \\mathbf{0}$، والصف الأول في $\\mathbf{A}^{\\mathsf T}$ كله واحدات، إذن $\\sum e_i = 0$ دائمًا. أما مجموع المربعات فيكون صفرًا فقط إذا كانت البيانات على خط تمامًا."
+  } },
+{ id: "la-510", src: "Today's Exam Q29", lesson: "5.1", isCompilation: true,
+  text: "The method of Least Squares tries to find the minimum of which quantity?",
+  options: ["Sum of errors", "Sum of squared errors", "Sum of absolute errors", "Product of squared errors"],
+  answer: 1,
+  explanation: {
+    en: "Least squares minimises the **sum of squared errors** $\\sum (y_i - \\hat{y}_i)^2 = \\|\\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}\\|^2$ (the same idea as MSE).",
+    ar: "المربعات الصغرى تجعل **مجموع مربعات الأخطاء** $\\sum (y_i - \\hat{y}_i)^2$ أصغر ما يمكن (نفس فكرة MSE)."
+  } },
+{ id: "la-511", src: "Exam online Q1", lesson: "5.1", isCompilation: true,
+  text: "Using least squares, which line y = c + dt best fits the points (t, y) = (-1, 0), (0, 1), (1, 8)?",
+  options: ["y = 4 + 4t", "y = 3 + 8t", "y = 1 + 4t", "y = 3 + 4t"],
+  answer: 3,
+  explanation: {
+    en: "The $t$ values $-1, 0, 1$ have mean 0, so the normal equations separate:\n1. $c = \\bar{y} = (0 + 1 + 8)/3 = 3$\n2. $d = \\dfrac{\\sum t_i y_i}{\\sum t_i^2} = \\dfrac{(-1)(0) + 0(1) + 1(8)}{1 + 0 + 1} = 4$\nSo the best line is $y = 3 + 4t$.",
+    ar: "قيم $t$ وهي $-1, 0, 1$ متوسطها 0، فتنفصل المعادلات العادية:\n1. $c = \\bar{y} = (0 + 1 + 8)/3 = 3$\n2. $d = \\dfrac{\\sum t_i y_i}{\\sum t_i^2} = \\dfrac{8}{2} = 4$\nإذن أفضل خط هو $y = 3 + 4t$."
+  } },
+{ id: "la-512", src: "Exam online Q37", lesson: "5.1", isCompilation: true,
+  text: "We fit the line $y = c + dt$ to the points $(t, y) = (2, 1), (3, 5), (5, 6)$. The equations are written $\\mathbf{A}\\mathbf{x} = \\mathbf{b}$ with $\\mathbf{x} = (c, d)$. What is $\\mathbf{A}$?",
+  options: ["$\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\\\ 1 & 5 \\end{bmatrix}$", "$\\begin{bmatrix} 2 & 5 \\\\ 3 & 5 \\\\ 5 & 6 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 1 \\\\ 1 & 5 \\\\ 1 & 6 \\end{bmatrix}$", "$\\begin{bmatrix} 1 & 5 \\\\ 1 & 3 \\\\ 1 & 2 \\end{bmatrix}$"],
+  answer: 0,
+  explanation: {
+    en: "Each point gives $c + d\\,t_i = y_i$, so row $i$ is $[1,\\ t_i]$: $[1, 2], [1, 3], [1, 5]$. The $y$ values go into $\\mathbf{b} = (1, 5, 6)$.",
+    ar: "كل نقطة تعطي $c + d\\,t_i = y_i$، فالصف $i$ هو $[1,\\ t_i]$: ‏$[1, 2], [1, 3], [1, 5]$. وقيم $y$ تذهب إلى $\\mathbf{b} = (1, 5, 6)$."
   } },
 { id: "la-120", src: "p138", lesson: "5.2",
   text: "For the 11 years $1950, 1955, \\dots, 2000$, what are the top-left entry and the off-diagonal entry of $\\mathbf{A}^{\\mathsf T}\\mathbf{A}$?",
