@@ -4,8 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Study Question Bank</title>
-  <meta name="description" content="Interactive question bank for Linear Algebra and Python Fundamentals.">
+  <meta name="description" content="Interactive question bank: Linear Algebra, Python Fundamentals, Statistics and Calculus.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <script>
+    /* VERSION: change this after every update so browsers (including Telegram's) load the new files. */
+    window.SQB_VERSION = "2026-12-14";
+
+    /* Theme: apply the saved choice (or the system setting) before the page is drawn, so there is no flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("studyQuestionBank.theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#121212" : "#ffffff");
+      document.write('<link rel="stylesheet" href="css/style.css?v=' + window.SQB_VERSION + '">');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="css/style.css"></noscript>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,26 +33,27 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 
-  <!-- highlight.js (Python syntax highlighting, light theme) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github.min.css">
+  <!-- highlight.js (Python syntax highlighting; colours for both themes are in css/style.css) -->
   <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/highlight.min.js"></script>
-
-  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#/">Study Question Bank</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
       <nav class="nav" id="nav">
         <a href="#/" data-nav="home">Home</a>
-        <a href="#/subject/linear-algebra" data-nav="linear-algebra">Linear Algebra</a>
-        <a href="#/subject/python" data-nav="python">Python Fundamentals</a>
+        <a href="#/stage/stage-1" data-nav="stage-1">Stage 1</a>
+        <a href="#/stage/stage-2" data-nav="stage-2">Stage 2</a>
         <a href="#/saved" data-nav="saved">Saved Questions</a>
         <a href="#/progress" data-nav="progress">Progress</a>
       </nav>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -51,9 +69,14 @@
     </a>
   </footer>
 
-  <!-- Question data: edit these files to add questions -->
-  <script src="data/linear-algebra.js"></script>
-  <script src="data/python.js"></script>
-  <script defer src="js/app.js"></script>
+  <!-- data/subjects.js lists the stages and subjects; app.js then loads each subject's question file. -->
+  <script>
+    ["data/subjects.js", "js/app.js"].forEach(function (src) {
+      var s = document.createElement("script");
+      s.src = src + "?v=" + window.SQB_VERSION;
+      s.async = false;
+      document.body.appendChild(s);
+    });
+  </script>
 </body>
 </html>
