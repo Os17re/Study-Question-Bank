@@ -3,39 +3,98 @@
   "use strict";
 
   /* ------------------------------------------------------------------ *
-   * Subjects & data
+   * Stages & subjects (from data/subjects.js) and question data
    * ------------------------------------------------------------------ */
-  const BANK = window.QUESTION_BANK || {};
-  const SUBJECTS = [
-    { id: "linear-algebra", name: "Linear Algebra", ar: "الجبر الخطي" },
-    { id: "python", name: "Python Fundamentals", ar: "أساسيات بايثون" }
-  ].map(s => {
-    const qs = (BANK[s.id] && BANK[s.id].questions) || [];
-    qs.forEach((q, i) => { q._n = i + 1; q._subject = s.id; });
-    // Lessons, in the order given by the data file. Questions without a known lesson
-    // still appear under "All Questions".
-    const lessons = ((BANK[s.id] && BANK[s.id].lessons) || []).map(l => ({ id: String(l.id), title: l.title, questions: [] }));
-    const LBY = Object.fromEntries(lessons.map(l => [l.id, l]));
-    qs.forEach(q => {
-      const l = LBY[q.lesson];
-      if (l) { l.questions.push(q); q._ln = l.questions.length; }
+  const VERSION = window.SQB_VERSION || "";
+  // Used only if data/subjects.js is missing, so the site still works.
+  const DEFAULT_CONFIG = {
+    stages: [
+      { id: "stage-1", name: "Stage 1", ar: "المرحلة الأولى", subjects: [
+        { id: "linear-algebra", name: "Linear Algebra", ar: "الجبر الخطي", file: "data/linear-algebra.js" },
+        { id: "python", name: "Python Fundamentals", ar: "أساسيات بايثون", file: "data/python.js" },
+        { id: "statistics", name: "Statistics", ar: "الإحصاء", file: "data/statistics.js" },
+        { id: "calculus", name: "Calculus", ar: "التفاضل والتكامل", file: "data/calculus.js" }
+      ] },
+      { id: "stage-2", name: "Stage 2", ar: "المرحلة الثانية", subjects: [] }
+    ]
+  };
+  const CONFIG = window.SITE_CONFIG && Array.isArray(window.SITE_CONFIG.stages) ? window.SITE_CONFIG : DEFAULT_CONFIG;
+  const STAGES = CONFIG.stages.filter(st => st && st.id).map(st => ({
+    id: String(st.id), name: st.name || String(st.id), ar: st.ar || "",
+    defs: Array.isArray(st.subjects) ? st.subjects.filter(d => d && d.id) : [], subjects: []
+  }));
+  const STAGE = Object.fromEntries(STAGES.map(st => [st.id, st]));
+
+  const DIFFS = [
+    { id: "easy", label: "Easy" },
+    { id: "medium", label: "Medium" },
+    { id: "hard", label: "Hard" }
+  ];
+  const RANK = { easy: 0, medium: 1, hard: 2 };
+
+  let SUBJECTS = [], SUBJ = {}, QBYID = {};
+  function buildModel() {
+    const BANK = window.QUESTION_BANK || {};
+    STAGES.forEach(st => {
+      st.subjects = [];
+      st.defs.forEach(d => {
+        if (SUBJ[d.id]) return; // the same subject listed twice: keep the first
+        const data = BANK[d.id] || {};
+        let qs = Array.isArray(data.questions) ? data.questions.slice() : [];
+        const lessons = (Array.isArray(data.lessons) ? data.lessons : []).map(l => ({ id: String(l.id), title: l.title, questions: [] }));
+        const hasDiff = qs.some(q => q.difficulty in RANK);
+        // Subjects without lessons are ordered easy → medium → hard (stable within each level).
+        if (!lessons.length && hasDiff) {
+          const r = q => q.difficulty in RANK ? RANK[q.difficulty] : 3;
+          qs = qs.map((q, i) => [q, i]).sort((a, b) => r(a[0]) - r(b[0]) || a[1] - b[1]).map(x => x[0]);
+        }
+        qs.forEach((q, i) => { q._n = i + 1; q._subject = d.id; });
+        // Questions without a known lesson still appear under "All Questions".
+        const LBY = Object.fromEntries(lessons.map(l => [l.id, l]));
+        qs.forEach(q => { const l = LBY[q.lesson]; if (l) { l.questions.push(q); q._ln = l.questions.length; } });
+        const s = {
+          id: d.id, name: d.name || data.title || d.id, ar: d.ar || "", stage: st.id,
+          questions: qs, lessons, lessonById: LBY, hasDiff, loaded: !!BANK[d.id]
+        };
+        st.subjects.push(s); SUBJECTS.push(s); SUBJ[s.id] = s;
+      });
     });
-    return Object.assign(s, { questions: qs, lessons, lessonById: LBY });
-  });
-  const SUBJ = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
-  const QBYID = {};
-  SUBJECTS.forEach(s => s.questions.forEach(q => { QBYID[q.id] = q; }));
-  const lessonOf = q => SUBJ[q._subject].lessonById[q.lesson];
+    SUBJECTS.forEach(s => s.questions.forEach(q => { if (!QBYID[q.id]) QBYID[q.id] = q; }));
+  }
+  const lessonOf = q => SUBJ[q._subject] && SUBJ[q._subject].lessonById[q.lesson];
+  const stageQs = st => st.subjects.reduce((a, s) => a.concat(s.questions), []);
+  const allQs = () => SUBJECTS.reduce((a, s) => a.concat(s.questions), []);
+
+  // Load every subject's data file (with the version, so updated files are not served from cache).
+  function loadData(done) {
+    const files = [];
+    STAGES.forEach(st => st.defs.forEach(d => {
+      if (d.file && !(window.QUESTION_BANK && window.QUESTION_BANK[d.id]) && files.indexOf(d.file) < 0) files.push(d.file);
+    }));
+    if (!files.length) return done();
+    let left = files.length;
+    files.forEach(f => {
+      const s = document.createElement("script");
+      s.src = f + (VERSION ? (f.indexOf("?") < 0 ? "?" : "&") + "v=" + encodeURIComponent(VERSION) : "");
+      s.async = false;
+      s.onload = s.onerror = () => { if (--left === 0) done(); };
+      document.body.appendChild(s);
+    });
+  }
 
   /* ------------------------------------------------------------------ *
-   * Storage (localStorage, versioned, fail-safe)
+   * Storage (localStorage, versioned, fail-safe) — same key and shape as before
    * ------------------------------------------------------------------ */
   const KEY = "studyQuestionBank.v1";
   const blank = () => ({ progress: {}, saved: {}, pos: {}, shuffle: {} });
   let store = blank();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) store = Object.assign(blank(), JSON.parse(raw));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") store = Object.assign(blank(), parsed);
+      ["progress", "saved", "pos", "shuffle"].forEach(k => { if (!store[k] || typeof store[k] !== "object") store[k] = {}; });
+    }
   } catch (e) { /* storage unavailable: run in memory */ }
   let saveTimer = null;
   function persist() {
@@ -67,6 +126,38 @@
       completion: total ? Math.round((answered / total) * 100) : 0,
       saved: qs.filter(q => isSaved(q.id)).length
     };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Theme (light / dark). The first paint is set by the script in index.html.
+   * ------------------------------------------------------------------ */
+  const THEME_KEY = "studyQuestionBank.theme";
+  function savedTheme() { try { const t = localStorage.getItem(THEME_KEY); return t === "light" || t === "dark" ? t : null; } catch (e) { return null; } }
+  const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#121212" : "#ffffff");
+    const btn = document.getElementById("themeBtn");
+    if (btn) {
+      const label = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      btn.setAttribute("aria-label", label); btn.setAttribute("title", label);
+    }
+  }
+  function setupTheme() {
+    applyTheme(savedTheme() || (systemDark && systemDark.matches ? "dark" : "light"));
+    const btn = document.getElementById("themeBtn");
+    if (btn) btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+    });
+    // Follow the system setting until the user picks a theme.
+    if (systemDark) {
+      const onSys = e => { if (!savedTheme()) applyTheme(e.matches ? "dark" : "light"); };
+      if (systemDark.addEventListener) systemDark.addEventListener("change", onSys);
+      else if (systemDark.addListener) systemDark.addListener(onSys);
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -171,8 +262,14 @@
     const parts = String(l.title).split(/\s+[–-]\s+/);
     return parts.length > 1 ? parts.slice(1).join(" – ") : "";
   }
-  const scopeHref = (sid, scope) => scope === "all" ? `#/subject/${sid}/all` : `#/subject/${sid}/lesson/${encodeURIComponent(scope)}`;
+  const lessonWord = s => s.lessons.length && /^lecture/i.test(String(s.lessons[0].title)) ? "lectures" : "lessons";
+  const scopeHref = (sid, scope) => {
+    if (scope === "all") return SUBJ[sid] && SUBJ[sid].lessons.length ? `#/subject/${sid}/all` : `#/subject/${sid}`;
+    return `#/subject/${sid}/lesson/${encodeURIComponent(scope)}`;
+  };
+  const diffLabel = d => (DIFFS.find(x => x.id === d) || {}).label || "";
   const BOOKMARK_SVG = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.2a.3.3 0 0 1-.48.24L12 16l-6.02 4.44a.3.3 0 0 1-.48-.24V4a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const SOON_AR = "سيتم إضافة المحتوى لاحقًا";
 
   function shuffle(a) {
     a = a.slice();
@@ -201,10 +298,26 @@
     return b;
   }
 
+  // Breadcrumbs: [[label, href], …, [label]] (the last item is the current page)
+  function crumbs(items) {
+    const nav = h("nav", { class: "crumbs", "aria-label": "Breadcrumb" });
+    nav.innerHTML = items.map((it, i) => i < items.length - 1 && it[1]
+      ? `<a href="${it[1]}">${esc(it[0])}</a><span class="sep" aria-hidden="true">›</span>`
+      : `<span aria-current="page">${esc(it[0])}</span>`).join("");
+    return nav;
+  }
+  const stageCrumb = st => [st.name, `#/stage/${st.id}`];
+  const subjectCrumb = s => [s.name, `#/subject/${s.id}`];
+
+  function miniProgress(st) {
+    return `<span>${st.answered}/${st.total} answered</span><span class="good">${st.correct} correct</span><span class="bad">${st.incorrect} incorrect</span><span>${st.accuracy}% accuracy</span>`;
+  }
+  const barHTML = (pct, label) => `<div class="bar" role="img" aria-label="${esc(label || "Completion")} ${pct}%"><span style="width:${pct}%"></span></div>`;
+
   /* ------------------------------------------------------------------ *
    * Question card
    * ------------------------------------------------------------------ */
-  // opts: { label, onChange(type), showSubject, extraActions(el) }
+  // opts: { label, onChange(type), showSubject, showLesson, showDiff, extraActions(el) }
   function questionCard(q, opts) {
     opts = opts || {};
     const card = h("article", { class: "q-card", "data-id": q.id });
@@ -216,8 +329,9 @@
       const top = h("div", { class: "q-top" });
       top.appendChild(h("div", { class: "q-num" }, opts.label || `Question ${q._n}`));
       const tags = h("div", { class: "q-tags" });
-      if (opts.showSubject) tags.appendChild(h("span", { class: "tag" }, esc(SUBJ[q._subject].name)));
+      if (opts.showSubject && SUBJ[q._subject]) tags.appendChild(h("span", { class: "tag" }, esc(SUBJ[q._subject].name)));
       if (opts.showLesson && lessonOf(q)) tags.appendChild(h("span", { class: "tag" }, esc(shortLesson(lessonOf(q)))));
+      if (q.difficulty in RANK && opts.showDiff !== false) tags.appendChild(h("span", { class: "tag diff diff-" + q.difficulty }, diffLabel(q.difficulty)));
       if (q.isCompilation) tags.appendChild(h("span", { class: "tag tag-ar", lang: "ar", dir: "rtl" }, "تجميعات"));
       if (q.flag) tags.appendChild(h("span", { class: "tag flag", title: "Flagged for review" }, "Review"));
       const bm = h("button", { class: "bookmark" + (isSaved(q.id) ? " on" : ""), "aria-label": "Save question", "aria-pressed": String(isSaved(q.id)), title: "Save question" }, BOOKMARK_SVG);
@@ -233,14 +347,14 @@
       if (q.flag) card.appendChild(h("div", { class: "flag-note" }, "<strong>Flagged for review:</strong> " + fmt(q.flag, { inline: true })));
 
       card.appendChild(h("div", { class: "q-text" }, fmt(q.text) + (q.code ? fmt("```" + (q.lang || "python") + "\n" + q.code + "\n```") : "")));
-      if (q.note) card.appendChild(h("p", { class: "muted small", style: "margin:-8px 0 14px" }, "Note: " + fmt(q.note, { inline: true })));
+      if (q.note) card.appendChild(h("p", { class: "muted small q-note" }, "Note: " + fmt(q.note, { inline: true })));
 
       const list = h("div", { class: "options", role: "radiogroup", "aria-label": "Answer choices" });
       q.options.forEach((opt, i) => {
         let cls = "option", mark = "";
         if (answered) {
-          if (i === q.answer) { cls += " correct"; mark = "Correct"; }
-          else if (i === p.s) { cls += " wrong"; mark = "Your answer"; }
+          if (i === q.answer) { cls += " correct"; mark = "✓ Correct"; }
+          else if (i === p.s) { cls += " wrong"; mark = "✗ Your answer"; }
           else cls += " dim";
         }
         const b = h("button", { class: cls, role: "radio", "aria-checked": String(answered && i === p.s), disabled: answered ? "" : false },
@@ -301,14 +415,17 @@
     document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
     $app.innerHTML = "";
     if (parts[0] === "subject" && SUBJ[parts[1]]) {
-      const sid = parts[1];
-      setActiveNav(sid);
+      const sid = parts[1], subj = SUBJ[sid];
+      setActiveNav(subj.stage);
+      const lid = decodeURIComponent(parts[3] || "");
       if (parts[2] === "all") viewSubject(sid, "all", params);
-      else if (parts[2] === "lesson" && SUBJ[sid].lessonById[decodeURIComponent(parts[3] || "")]) viewSubject(sid, decodeURIComponent(parts[3]), params);
-      // older links (#/subject/x?q=5 or ?mode=incorrect) open the All Questions view
-      else if (params.get("q") || params.get("mode") || !SUBJ[sid].lessons.length) viewSubject(sid, "all", params);
+      else if (parts[2] === "lesson" && subj.lessonById[lid]) viewSubject(sid, lid, params);
+      // older links (#/subject/x?q=5 or ?mode=incorrect) open the All Questions view;
+      // subjects without lessons open their questions directly
+      else if (params.get("q") || params.get("mode") || !subj.lessons.length) viewSubject(sid, "all", params);
       else viewLessons(sid);
     }
+    else if (parts[0] === "stage" && STAGE[parts[1]]) { setActiveNav(parts[1]); viewStage(parts[1]); }
     else if (parts[0] === "saved") { setActiveNav("saved"); viewSaved(params); }
     else if (parts[0] === "progress") { setActiveNav("progress"); viewProgress(); }
     else { setActiveNav("home"); viewHome(); }
@@ -316,25 +433,32 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Views: Home
+   * Views: Home → stages
    * ------------------------------------------------------------------ */
   function viewHome() {
     document.title = "Study Question Bank";
     $app.appendChild(h("h1", null, "Study Question Bank"));
-    $app.appendChild(h("p", { class: "subtitle" }, "Practice questions with instant feedback and bilingual explanations."));
-    const grid = h("div", { class: "subject-grid" });
-    SUBJECTS.forEach(s => {
-      const st = stats(s.id);
-      grid.appendChild(h("a", { class: "subject-card", href: `#/subject/${s.id}` }, `
-        <h2>${esc(s.name)}</h2>
-        <div class="ar-name" dir="rtl" lang="ar">${esc(s.ar)}</div>
-        <div class="bar" aria-label="Completion"><span style="width:${st.completion}%"></span></div>
+    $app.appendChild(h("p", { class: "subtitle" }, "Practice questions with instant feedback and bilingual explanations. Choose a stage to begin."));
+    const grid = h("div", { class: "subject-grid stage-grid" });
+    STAGES.forEach(st => {
+      if (!st.subjects.length) {
+        grid.appendChild(h("a", { class: "subject-card stage-card soon", href: `#/stage/${st.id}` }, `
+          <div class="card-head"><h2>${esc(st.name)}</h2><span class="badge">Coming Soon</span></div>
+          <div class="ar-name" dir="rtl" lang="ar">${esc(st.ar)}</div>
+          <p class="soon-ar" dir="rtl" lang="ar">${SOON_AR}</p>`));
+        return;
+      }
+      const s = statsOf(stageQs(st));
+      grid.appendChild(h("a", { class: "subject-card stage-card", href: `#/stage/${st.id}` }, `
+        <div class="card-head"><h2>${esc(st.name)}</h2></div>
+        <div class="ar-name" dir="rtl" lang="ar">${esc(st.ar)}</div>
+        <div class="card-subjects">${st.subjects.map(x => esc(x.name)).join(" · ")}</div>
+        ${barHTML(s.completion)}
         <div class="meta">
-          <span><strong>${st.total}</strong> questions</span>
-          ${s.lessons.length ? `<span>${s.lessons.length} lessons</span>` : ""}
-          <span>${st.answered} answered</span>
-          <span>${st.accuracy}% accuracy</span>
-          <span>${st.saved} saved</span>
+          <span><strong>${s.total}</strong> questions</span>
+          <span>${st.subjects.length} subjects</span>
+          <span>${s.answered} answered</span>
+          <span>${s.accuracy}% accuracy</span>
         </div>`));
     });
     $app.appendChild(grid);
@@ -346,17 +470,56 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * Views: Stage → subjects
+   * ------------------------------------------------------------------ */
+  function viewStage(stid) {
+    const st = STAGE[stid];
+    document.title = st.name + " · Study Question Bank";
+    $app.appendChild(crumbs([["Home", "#/"], [st.name]]));
+    const head = h("div", { class: "study-head" });
+    head.appendChild(h("div", null, `<h1>${esc(st.name)}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(st.ar)}</div>`));
+    $app.appendChild(head);
+    if (!st.subjects.length) {
+      $app.appendChild(h("div", { class: "empty soon-box" }, `<div class="soon-title">Coming Soon</div><div class="soon-ar" dir="rtl" lang="ar">${SOON_AR}</div>`));
+      return;
+    }
+    const s = statsOf(stageQs(st));
+    head.appendChild(h("div", { class: "mini-progress" }, miniProgress(s)));
+    $app.appendChild(h("div", { style: "margin-bottom:22px" }, barHTML(s.completion)));
+    const grid = h("div", { class: "subject-grid" });
+    st.subjects.forEach(x => {
+      const ss = stats(x.id);
+      const extra = x.lessons.length
+        ? `<span>${x.lessons.length} ${lessonWord(x)}</span>`
+        : x.hasDiff ? `<span>${DIFFS.map(d => x.questions.filter(q => q.difficulty === d.id).length + " " + d.label.toLowerCase()).join(" · ")}</span>` : "";
+      grid.appendChild(h("a", { class: "subject-card", href: `#/subject/${x.id}` }, `
+        <h2>${esc(x.name)}</h2>
+        <div class="ar-name" dir="rtl" lang="ar">${esc(x.ar)}</div>
+        ${barHTML(ss.completion)}
+        <div class="meta">
+          <span><strong>${ss.total}</strong> questions</span>
+          ${extra}
+          <span>${ss.answered} answered</span>
+          <span>${ss.accuracy}% accuracy</span>
+          <span>${ss.saved} saved</span>
+        </div>`));
+    });
+    $app.appendChild(grid);
+  }
+
+  /* ------------------------------------------------------------------ *
    * Views: Subject → lesson list
    * ------------------------------------------------------------------ */
   function viewLessons(sid) {
     const subj = SUBJ[sid];
     document.title = subj.name + " · Study Question Bank";
+    $app.appendChild(crumbs([["Home", "#/"], stageCrumb(STAGE[subj.stage]), [subj.name]]));
     const st = stats(sid);
     const head = h("div", { class: "study-head" });
     head.appendChild(h("div", null, `<h1>${esc(subj.name)}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(subj.ar)}</div>`));
-    head.appendChild(h("div", { class: "mini-progress" }, `<span>${st.answered}/${st.total} answered</span><span class="good">${st.correct} correct</span><span class="bad">${st.incorrect} incorrect</span><span>${st.accuracy}% accuracy</span>`));
+    head.appendChild(h("div", { class: "mini-progress" }, miniProgress(st)));
     $app.appendChild(head);
-    $app.appendChild(h("div", { class: "bar", style: "margin-bottom:22px" }, `<span style="width:${st.completion}%"></span>`));
+    $app.appendChild(h("div", { style: "margin-bottom:22px" }, barHTML(st.completion)));
 
     const card = (href, title, sub, s, extraCls) => {
       const label = s.answered === 0 ? "Start" : "Continue";
@@ -370,7 +533,7 @@
             <span>${s.completion}% complete</span>
             ${s.incorrect ? `<span class="bad">${s.incorrect} incorrect</span>` : ""}
           </div>
-          <div class="bar" aria-label="Completion ${s.completion}%"><span style="width:${s.completion}%"></span></div>
+          ${barHTML(s.completion)}
         </div>
         <span class="btn btn-sm ${s.answered === 0 ? "btn-primary" : ""} lc-btn">${label} →</span>`);
     };
@@ -397,36 +560,29 @@
     { id: "compilation", label: "تجميعات", ar: true },   // questions with isCompilation: true
     { id: "quiz", label: "Random Quiz" }
   ];
-  const session = {}; // per scope key: { mode, list:[ids], idx, quiz }
+  const session = {}; // per scope key: { mode, diff, list:[ids], idx, quiz }
   // Scope key: "<subject>" for All Questions (same key as before lessons existed, so
   // saved positions/shuffle carry over) and "<subject>:<lesson>" for a lesson.
   const scopeKey = (sid, scope) => scope === "all" ? sid : sid + ":" + scope;
   const scopeQs = (sid, scope) => scope === "all" ? SUBJ[sid].questions : SUBJ[sid].lessonById[scope].questions;
+  const byDiff = (qs, diff) => !diff || diff === "all" ? qs : qs.filter(q => q.difficulty === diff);
 
-  function buildList(qs, key, mode) {
-    let list;
+  function inMode(q, mode) {
     switch (mode) {
-      case "unanswered": list = qs.filter(q => !getP(q.id)); break;
-      case "incorrect": list = qs.filter(q => getP(q.id) && !getP(q.id).c); break;
-      case "correct": list = qs.filter(q => getP(q.id) && getP(q.id).c); break;
-      case "saved": list = qs.filter(q => isSaved(q.id)); break;
-      case "compilation": list = qs.filter(q => q.isCompilation); break;
-      default: list = qs.slice();
+      case "unanswered": return !getP(q.id);
+      case "incorrect": return !!getP(q.id) && !getP(q.id).c;
+      case "correct": return !!getP(q.id) && getP(q.id).c;
+      case "saved": return isSaved(q.id);
+      case "compilation": return !!q.isCompilation;
+      default: return true;
     }
-    list = list.map(q => q.id);
+  }
+  function buildList(qs, key, mode) {
+    const list = qs.filter(q => inMode(q, mode)).map(q => q.id);
     return store.shuffle[key] ? shuffle(list) : list;
   }
-
   function modeCount(qs, mode) {
-    switch (mode) {
-      case "all": return qs.length;
-      case "unanswered": return qs.filter(q => !getP(q.id)).length;
-      case "incorrect": return qs.filter(q => getP(q.id) && !getP(q.id).c).length;
-      case "correct": return qs.filter(q => getP(q.id) && getP(q.id).c).length;
-      case "saved": return qs.filter(q => isSaved(q.id)).length;
-      case "compilation": return qs.filter(q => q.isCompilation).length;
-      default: return "";
-    }
+    return mode === "quiz" ? "" : qs.filter(q => inMode(q, mode)).length;
   }
 
   function viewSubject(sid, scope, params) {
@@ -436,40 +592,48 @@
     const key = scopeKey(sid, scope);
     const num = q => lesson ? q._ln : q._n;   // number shown on the card
     const all = !lesson;
+    const hasLessons = subj.lessons.length > 0;
+    const useDiff = !lesson && subj.hasDiff;
     const li = lesson ? subj.lessons.indexOf(lesson) : -1;
     const nextLesson = li >= 0 ? subj.lessons[li + 1] || null : null;
     document.title = (lesson ? shortLesson(lesson) + " · " : "") + subj.name + " · Study Question Bank";
     const saved = store.pos[key] || {};
     let S = session[key];
     const reqMode = params.get("mode");
+    const validDiff = d => d === "all" || d in RANK;
     if (!S) {
       const mode = MODES.some(m => m.id === saved.mode) && saved.mode !== "quiz" ? saved.mode : "all";
-      S = session[key] = { mode, list: buildList(QS, key, mode), idx: 0 };
+      const diff = useDiff && validDiff(saved.diff) ? saved.diff : "all";
+      S = session[key] = { mode, diff, list: buildList(byDiff(QS, diff), key, mode), idx: 0 };
       if (saved.id) { const i = S.list.indexOf(saved.id); if (i >= 0) S.idx = i; }
     } else if (S.mode !== "all" && S.mode !== "quiz") {
       // filtered lists may be stale after answering in another view: rebuild, keep place
       const cur = S.list[S.idx];
-      S.list = buildList(QS, key, S.mode);
+      S.list = buildList(byDiff(QS, S.diff), key, S.mode);
       S.idx = Math.max(0, S.list.indexOf(cur));
     }
+    const pool = () => byDiff(QS, S.diff);
+    const remember = id => { store.pos[key] = { mode: S.mode, id: id, diff: S.diff }; if (!id) delete store.pos[key].id; persist(); };
     if (reqMode && MODES.some(m => m.id === reqMode) && reqMode !== S.mode) {
       S.mode = reqMode; S.quiz = null;
-      if (reqMode !== "quiz") { S.list = buildList(QS, key, reqMode); S.idx = 0; }
+      if (reqMode !== "quiz") { S.list = buildList(pool(), key, reqMode); S.idx = 0; }
     }
     const reqQ = parseInt(params.get("q"), 10);
     if (reqQ && QS[reqQ - 1]) {
       const id = QS[reqQ - 1].id;
-      if (S.mode === "quiz" || S.list.indexOf(id) < 0) { S.mode = "all"; S.quiz = null; S.list = buildList(QS, key, "all"); }
+      if (S.mode === "quiz" || S.list.indexOf(id) < 0) { S.mode = "all"; S.diff = "all"; S.quiz = null; S.list = buildList(QS, key, "all"); }
       S.idx = S.list.indexOf(id);
     }
     if (reqMode || reqQ) history.replaceState(null, "", scopeHref(sid, scope));
 
-    const crumbs = h("nav", { class: "crumbs", "aria-label": "Breadcrumb" });
-    crumbs.innerHTML = `<a href="#/subject/${sid}">← ${esc(subj.name)} lessons</a>`;
-    if (subj.lessons.length) $app.appendChild(crumbs);
+    const stage = STAGE[subj.stage];
+    const trail = [["Home", "#/"], stageCrumb(stage)];
+    if (hasLessons) trail.push(subjectCrumb(subj), [lesson ? shortLesson(lesson) : "All Questions"]);
+    else trail.push([subj.name]);
+    $app.appendChild(crumbs(trail));
     const head = h("div", { class: "study-head" });
     if (lesson) head.appendChild(h("div", null, `<h1 class="lesson-h1">${esc(lesson.title)}</h1><div class="muted">${esc(subj.name)} · <span class="ar" dir="rtl" lang="ar">${esc(subj.ar)}</span></div>`));
-    else head.appendChild(h("div", null, `<h1>${esc(subj.name)}${subj.lessons.length ? ` <span class="muted" style="font-weight:400">· All Questions</span>` : ""}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(subj.ar)}</div>`));
+    else head.appendChild(h("div", null, `<h1>${esc(subj.name)}${hasLessons ? ` <span class="muted" style="font-weight:400">· All Questions</span>` : ""}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(subj.ar)}</div>`));
     const mini = h("div", { class: "mini-progress" });
     head.appendChild(mini);
     $app.appendChild(head);
@@ -478,26 +642,45 @@
 
     const modesEl = h("div", { class: "modes", role: "tablist", "aria-label": "Study mode" });
     $app.appendChild(modesEl);
+    const diffEl = useDiff ? h("div", { class: "modes diffs", role: "group", "aria-label": "Difficulty" }) : null;
+    if (diffEl) $app.appendChild(diffEl);
     const body = h("div");
     $app.appendChild(body);
 
     function refreshHeader() {
       const st = statsOf(QS);
-      mini.innerHTML = `<span>${st.answered}/${st.total} answered</span><span class="good">${st.correct} correct</span><span class="bad">${st.incorrect} incorrect</span><span>${st.accuracy}% accuracy</span>`;
+      mini.innerHTML = miniProgress(st);
       bar.firstChild.style.width = st.completion + "%";
       modesEl.innerHTML = "";
+      const P = pool();
       MODES.forEach(m => {
-        const c = modeCount(QS, m.id);
+        const c = modeCount(P, m.id);
         const b = h("button", { class: "mode" + (S.mode === m.id ? " active" : ""), role: "tab", "aria-selected": String(S.mode === m.id) },
           (m.ar ? `<span lang="ar" dir="rtl" class="mode-ar">${esc(m.label)}</span>` : esc(m.id === "all" && lesson ? "All in Lesson" : m.label)) + (c !== "" ? `<span class="count">${c}</span>` : ""));
         b.addEventListener("click", () => {
           S.mode = m.id; S.quiz = null;
-          if (m.id !== "quiz") { S.list = buildList(QS, key, m.id); S.idx = 0; }
-          store.pos[key] = { mode: m.id }; persist();
+          if (m.id !== "quiz") { S.list = buildList(pool(), key, m.id); S.idx = 0; }
+          remember(null);
           render();
         });
         modesEl.appendChild(b);
       });
+      if (diffEl) {
+        diffEl.innerHTML = `<span class="filter-label">Difficulty</span>`;
+        [{ id: "all", label: "All levels" }].concat(DIFFS).forEach(d => {
+          const n = byDiff(QS, d.id).length;
+          const b = h("button", { class: "mode diff-chip" + (d.id !== "all" ? " diff-" + d.id : "") + (S.diff === d.id ? " active" : ""), "aria-pressed": String(S.diff === d.id) },
+            `${esc(d.label)}<span class="count">${n}</span>`);
+          b.addEventListener("click", () => {
+            S.diff = d.id;
+            if (S.mode === "quiz") S.quiz = null;
+            else { S.list = buildList(pool(), key, S.mode); S.idx = 0; }
+            remember(null);
+            render();
+          });
+          diffEl.appendChild(b);
+        });
+      }
     }
 
     function render() {
@@ -514,7 +697,7 @@
       shuf.addEventListener("click", () => {
         store.shuffle[key] = !store.shuffle[key]; persist();
         const cur = S.list[S.idx];
-        S.list = buildList(QS, key, S.mode);
+        S.list = buildList(pool(), key, S.mode);
         S.idx = store.shuffle[key] ? 0 : Math.max(0, S.list.indexOf(cur));
         render();
       });
@@ -525,39 +708,43 @@
       jump.addEventListener("submit", e => {
         e.preventDefault();
         const n = parseInt(jump.querySelector("input").value, 10);
-        if (!n || !QS[n - 1]) { toast(`Enter a number from 1 to ${QS.length}`); return; }
+        if (!n || !QS[n - 1]) { toast(QS.length ? `Enter a number from 1 to ${QS.length}` : "No questions here yet"); return; }
         const id = QS[n - 1].id;
         let i = S.list.indexOf(id);
-        if (i < 0) { S.mode = "all"; S.list = buildList(QS, key, "all"); i = S.list.indexOf(id); toast(lesson ? "Switched to All in Lesson" : "Switched to All Questions"); }
+        if (i < 0) { S.mode = "all"; S.diff = "all"; S.list = buildList(QS, key, "all"); i = S.list.indexOf(id); toast(lesson ? "Switched to All in Lesson" : "Switched to All Questions"); }
         S.idx = i; render();
       });
       tb.appendChild(jump);
       tb.appendChild(confirmBtn(lesson ? "Reset lesson" : "Reset progress", () => {
         QS.forEach(q => delete store.progress[q.id]);
-        persist(); S.list = buildList(QS, key, S.mode); S.idx = 0; toast("Progress reset"); render();
+        persist(); S.list = buildList(pool(), key, S.mode); S.idx = 0; toast("Progress reset"); render();
       }, "btn-sm"));
       body.appendChild(tb);
 
       if (!S.list.length) {
+        const where = lesson ? "this lesson" : "this subject";
+        const lvl = S.diff !== "all" ? ` at the ${diffLabel(S.diff)} level` : "";
         const msg = {
-          unanswered: "You've answered every question. 🎉",
-          incorrect: "No incorrect answers right now.",
-          correct: "No correct answers yet.",
-          compilation: lesson ? "No تجميعات (compilation) questions in this lesson yet." : "No تجميعات (compilation) questions in this subject yet.",
-          saved: lesson ? "No saved questions in this lesson. Tap the bookmark icon on any question to save it." : "No saved questions in this subject. Tap the bookmark icon on any question to save it.",
-          all: lesson ? "No questions have been added to this lesson yet." : "No questions have been added to this subject yet."
+          unanswered: QS.length ? `You've answered every question${lvl}. 🎉` : `No questions have been added to ${where} yet.`,
+          incorrect: `No incorrect answers${lvl} right now.`,
+          correct: `No correct answers${lvl} yet.`,
+          compilation: `No تجميعات (compilation) questions${lvl} in ${where} yet.`,
+          saved: `No saved questions${lvl} in ${where}. Tap the bookmark icon on any question to save it.`,
+          all: S.diff !== "all" && QS.length ? `No ${diffLabel(S.diff)} questions in ${where}.` : `No questions have been added to ${where} yet.`
         }[S.mode];
         body.appendChild(h("div", { class: "empty" }, esc(msg)));
         if (S.mode === "all" && nextLesson) body.appendChild(h("div", { class: "pager" }, `<span></span><a class="btn btn-primary" href="${scopeHref(sid, nextLesson.id)}">Next lesson: ${esc(shortLesson(nextLesson))} →</a>`));
         return;
       }
       if (S.idx >= S.list.length) S.idx = S.list.length - 1;
+      if (S.idx < 0) S.idx = 0;
       const q = QBYID[S.list[S.idx]];
-      store.pos[key] = { mode: S.mode, id: q.id }; persist();
+      remember(q.id);
 
+      const plain = S.mode === "all" && S.diff === "all" && !store.shuffle[key];
       const card = questionCard(q, {
-        label: `Question ${num(q)}<span class="of">${S.mode === "all" && !store.shuffle[key] ? "of " + QS.length : "· " + (S.idx + 1) + " of " + S.list.length + " in view"}</span>`,
-        showLesson: all && subj.lessons.length > 0,
+        label: `Question ${num(q)}<span class="of">${plain ? "of " + QS.length : "· " + (S.idx + 1) + " of " + S.list.length + " in view"}</span>`,
+        showLesson: all && hasLessons,
         onChange: () => { refreshHeader(); updateGrid(); }
       });
       body.appendChild(card);
@@ -582,7 +769,7 @@
       if (store.gridOpen) det.setAttribute("open", "");
       det.addEventListener("toggle", () => { store.gridOpen = det.open; persist(); });
       det.appendChild(h("summary", null, `Question navigator (${S.list.length})`));
-      det.appendChild(h("div", { class: "legend" }, '<span><i class="c"></i>Correct</span><span><i class="w"></i>Incorrect</span><span><i></i>Unanswered</span>'));
+      det.appendChild(h("div", { class: "legend" }, '<span><i class="c"></i>Correct ✓</span><span><i class="w"></i>Incorrect ✗</span><span><i></i>Unanswered</span>'));
       const grid = h("div", { class: "qgrid" });
       det.appendChild(grid);
       body.appendChild(det);
@@ -593,6 +780,7 @@
           const b = document.createElement("button");
           b.textContent = num(QBYID[id]);
           b.className = (p ? (p.c ? "c" : "w") : "") + (i === S.idx ? " cur" : "");
+          b.setAttribute("aria-label", `Question ${num(QBYID[id])}${p ? (p.c ? ", correct" : ", incorrect") : ""}`);
           b.dataset.i = i;
           frag.appendChild(b);
         });
@@ -610,10 +798,10 @@
     }
 
     function renderQuiz() {
-      const qs = QS;
       if (!S.quiz) {
         const box = h("div", { class: "quiz-setup" });
-        box.innerHTML = `<h2>Random Quiz</h2><p class="muted" style="margin:0">A random set of questions${lesson ? " from this lesson" : ""}. Your answers also count toward your progress.</p>
+        const lvl = S.diff !== "all" ? ` at the <strong>${diffLabel(S.diff)}</strong> level` : "";
+        box.innerHTML = `<h2>Random Quiz</h2><p class="muted" style="margin:0">A random set of questions${lesson ? " from this lesson" : ""}${lvl}. Your answers also count toward your progress.</p>
           <div class="row"><label class="small muted" for="qzN">Questions</label>
             <select id="qzN"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">All</option></select>
             <label class="small muted" for="qzFrom">From</label>
@@ -623,9 +811,9 @@
         start.addEventListener("click", () => {
           const n = +box.querySelector("#qzN").value;
           const from = box.querySelector("#qzFrom").value;
-          let pool = qs.filter(q => from === "all" ? true : from === "unanswered" ? !getP(q.id) : from === "incorrect" ? (getP(q.id) && !getP(q.id).c) : from === "compilation" ? q.isCompilation : isSaved(q.id));
-          if (!pool.length) { toast("No questions in that pool"); return; }
-          const pick = shuffle(pool.map(q => q.id)).slice(0, n || pool.length);
+          const qpool = pool().filter(q => inMode(q, from));
+          if (!qpool.length) { toast("No questions in that pool"); return; }
+          const pick = shuffle(qpool.map(q => q.id)).slice(0, n || qpool.length);
           pick.forEach(id => delete store.progress[id]); // fresh attempt for quiz questions
           persist();
           S.quiz = { ids: pick, idx: 0, answers: {} };
@@ -661,7 +849,7 @@
       tb.appendChild(confirmBtn("End quiz", () => { Z.idx = Z.ids.length; render(); }, "btn-sm"));
       const card = questionCard(QBYID[id], {
         label: `Question ${num(QBYID[id])}`,
-        showLesson: all && subj.lessons.length > 0,
+        showLesson: all && hasLessons,
         onChange: (type, ok) => {
           if (type === "answer") Z.answers[id] = ok;
           if (type === "retry") delete Z.answers[id];
@@ -687,7 +875,7 @@
       else {
         const k = e.key.toUpperCase();
         let i = /^[1-9]$/.test(k) ? +k - 1 : "ABCDEFGH".indexOf(k);
-        if (i >= 0 && !e.metaKey && !e.ctrlKey) {
+        if (i >= 0 && !e.metaKey && !e.ctrlKey && !e.altKey) {
           const opt = body.querySelectorAll(".option")[i];
           if (opt && !opt.disabled) opt.click();
         }
@@ -699,35 +887,59 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Views: Saved
+   * Views: Saved (filter by stage → subject → lesson)
    * ------------------------------------------------------------------ */
   function viewSaved(params) {
     document.title = "Saved Questions · Study Question Bank";
-    let filter = params.get("subject") || "all";
+    let fSubj = SUBJ[params.get("subject")] ? params.get("subject") : "all";
+    let fStage = fSubj !== "all" ? SUBJ[fSubj].stage : (STAGE[params.get("stage")] ? params.get("stage") : "all");
+    let fLesson = fSubj !== "all" && SUBJ[fSubj].lessonById[params.get("lesson")] ? params.get("lesson") : "all";
+    $app.appendChild(crumbs([["Home", "#/"], ["Saved Questions"]]));
     $app.appendChild(h("h1", null, "Saved Questions"));
     $app.appendChild(h("p", { class: "subtitle" }, "Questions you bookmarked. Answer them again or remove them from the list."));
-    const filters = h("div", { class: "filters" });
+    const filters = h("div", { class: "filter-rows" });
     const listEl = h("div");
     $app.appendChild(filters);
     $app.appendChild(listEl);
 
     const PAGE = 25;
     let shown = PAGE;
+    const order = id => SUBJECTS.findIndex(s => s.id === id);
+    function chipRow(label, items, current, onPick) {
+      const row = h("div", { class: "filters", role: "group", "aria-label": label });
+      row.appendChild(h("span", { class: "filter-label" }, esc(label)));
+      items.forEach(it => {
+        const b = h("button", { class: "mode" + (current === it.id ? " active" : ""), "aria-pressed": String(current === it.id) }, `${esc(it.name)}<span class="count">${it.n}</span>`);
+        b.addEventListener("click", () => { onPick(it.id); shown = PAGE; draw(); });
+        row.appendChild(b);
+      });
+      filters.appendChild(row);
+    }
     function draw() {
       const ids = Object.keys(store.saved).filter(id => QBYID[id]);
+      const qsAll = ids.map(id => QBYID[id]);
+      const inStage = (q, st) => st === "all" || (SUBJ[q._subject] && SUBJ[q._subject].stage === st);
       filters.innerHTML = "";
-      [{ id: "all", name: "All" }].concat(SUBJECTS).forEach(s => {
-        const n = s.id === "all" ? ids.length : ids.filter(id => QBYID[id]._subject === s.id).length;
-        const b = h("button", { class: "mode" + (filter === s.id ? " active" : "") }, `${esc(s.name)}<span class="count">${n}</span>`);
-        b.addEventListener("click", () => { filter = s.id; shown = PAGE; draw(); });
-        filters.appendChild(b);
-      });
-      const qs = ids.map(id => QBYID[id])
-        .filter(q => filter === "all" || q._subject === filter)
-        .sort((a, b) => a._subject === b._subject ? a._n - b._n : SUBJECTS.findIndex(s => s.id === a._subject) - SUBJECTS.findIndex(s => s.id === b._subject));
+      const stagesWith = STAGES.filter(st => st.subjects.length);
+      if (stagesWith.length > 1 || STAGES.length > 1) {
+        chipRow("Stage", [{ id: "all", name: "All stages", n: qsAll.length }].concat(stagesWith.map(st => ({ id: st.id, name: st.name, n: qsAll.filter(q => inStage(q, st.id)).length }))),
+          fStage, id => { fStage = id; fSubj = "all"; fLesson = "all"; });
+      }
+      const subjList = SUBJECTS.filter(s => fStage === "all" || s.stage === fStage);
+      chipRow("Subject", [{ id: "all", name: "All subjects", n: qsAll.filter(q => inStage(q, fStage)).length }].concat(subjList.map(s => ({ id: s.id, name: s.name, n: qsAll.filter(q => q._subject === s.id).length }))),
+        fSubj, id => { fSubj = id; fLesson = "all"; });
+      if (fSubj !== "all" && SUBJ[fSubj].lessons.length) {
+        const sq = qsAll.filter(q => q._subject === fSubj);
+        chipRow(lessonWord(SUBJ[fSubj]) === "lectures" ? "Lecture" : "Lesson",
+          [{ id: "all", name: "All", n: sq.length }].concat(SUBJ[fSubj].lessons.filter(l => sq.some(q => q.lesson === l.id) || fLesson === l.id).map(l => ({ id: l.id, name: shortLesson(l), n: sq.filter(q => q.lesson === l.id).length }))),
+          fLesson, id => { fLesson = id; });
+      }
+      const qs = qsAll
+        .filter(q => inStage(q, fStage) && (fSubj === "all" || q._subject === fSubj) && (fLesson === "all" || q.lesson === fLesson))
+        .sort((a, b) => a._subject === b._subject ? a._n - b._n : order(a._subject) - order(b._subject));
       listEl.innerHTML = "";
       if (!qs.length) {
-        listEl.appendChild(h("div", { class: "empty" }, "No saved questions yet. Tap the bookmark icon on any question to save it here."));
+        listEl.appendChild(h("div", { class: "empty" }, ids.length ? "No saved questions match these filters." : "No saved questions yet. Tap the bookmark icon on any question to save it here."));
         return;
       }
       qs.slice(0, shown).forEach(q => {
@@ -754,63 +966,92 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Views: Progress
+   * Views: Progress (website → stage → subject → lesson / difficulty)
    * ------------------------------------------------------------------ */
+  function statBoxes(st) {
+    return `<div class="stats">
+      <div class="stat"><b>${st.total}</b><span>Total questions</span></div>
+      <div class="stat"><b>${st.answered}</b><span>Answered</span></div>
+      <div class="stat"><b>${st.remaining}</b><span>Remaining</span></div>
+      <div class="stat good"><b>${st.correct}</b><span>Correct ✓</span></div>
+      <div class="stat bad"><b>${st.incorrect}</b><span>Incorrect ✗</span></div>
+      <div class="stat"><b>${st.accuracy}%</b><span>Accuracy</span></div>
+    </div>`;
+  }
+  function breakdown(title, rows) {
+    return h("details", { class: "lesson-breakdown", open: "" }, `<summary>${esc(title)}</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>${esc(title.replace(/^By /, "").replace(/^\w/, c => c.toUpperCase()).replace(/ \(\d+\)$/, ""))}</th><th class="num">Answered</th><th class="num">Correct</th><th class="num">Incorrect</th><th>Complete</th></tr></thead>
+        <tbody>${rows.map(r => `<tr>
+          <td>${r.href ? `<a href="${r.href}">${esc(r.label)}</a>` : esc(r.label)}</td>
+          <td class="num">${r.s.answered}/${r.s.total}</td>
+          <td class="num good">${r.s.correct}</td>
+          <td class="num bad">${r.s.incorrect}</td>
+          <td class="pct"><div class="pct-in">${barHTML(r.s.completion)}<span class="small muted">${r.s.completion}%</span></div></td>
+        </tr>`).join("")}</tbody></table></div>`);
+  }
   function viewProgress() {
     document.title = "Progress · Study Question Bank";
+    $app.appendChild(crumbs([["Home", "#/"], ["Progress"]]));
     $app.appendChild(h("h1", null, "Progress"));
     $app.appendChild(h("p", { class: "subtitle" }, "Saved automatically in this browser."));
-    SUBJECTS.forEach(s => {
-      const st = stats(s.id);
-      const box = h("section", { class: "progress-block" });
-      box.innerHTML = `
-        <div class="row"><h2 style="margin:0">${esc(s.name)} <span class="ar muted" dir="rtl" lang="ar" style="font-weight:400;font-size:16px">${esc(s.ar)}</span></h2><span class="muted small">${st.completion}% complete</span></div>
-        <div class="stats">
-          <div class="stat"><b>${st.total}</b><span>Total questions</span></div>
-          <div class="stat"><b>${st.answered}</b><span>Answered</span></div>
-          <div class="stat good"><b>${st.correct}</b><span>Correct</span></div>
-          <div class="stat bad"><b>${st.incorrect}</b><span>Incorrect</span></div>
-          <div class="stat"><b>${st.remaining}</b><span>Remaining</span></div>
-          <div class="stat"><b>${st.accuracy}%</b><span>Accuracy</span></div>
-        </div>
-        <div class="bar" aria-label="Completion ${st.completion}%"><span style="width:${st.completion}%"></span></div>`;
-      if (s.lessons.length) {
-        const rows = s.lessons.map(l => {
-          const ls = statsOf(l.questions);
-          return `<tr>
-            <td><a href="${scopeHref(s.id, l.id)}">${esc(l.title)}</a></td>
-            <td class="num">${ls.answered}/${ls.total}</td>
-            <td class="num good">${ls.correct}</td>
-            <td class="num bad">${ls.incorrect}</td>
-            <td class="pct"><div class="pct-in"><div class="bar"><span style="width:${ls.completion}%"></span></div><span class="small muted">${ls.completion}%</span></div></td>
-          </tr>`;
-        }).join("");
-        box.appendChild(h("details", { class: "lesson-breakdown", open: "" }, `<summary>By lesson (${s.lessons.length})</summary>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Lesson</th><th class="num">Answered</th><th class="num">Correct</th><th class="num">Incorrect</th><th>Complete</th></tr></thead>
-            <tbody>${rows}</tbody></table></div>`));
+
+    const overall = statsOf(allQs());
+    const ov = h("section", { class: "progress-block overall" });
+    ov.innerHTML = `<div class="row"><h2 style="margin:0">Overall</h2><span class="muted small">${overall.completion}% complete</span></div>${statBoxes(overall)}${barHTML(overall.completion)}`;
+    $app.appendChild(ov);
+
+    STAGES.forEach(stg => {
+      const sec = h("section", { class: "stage-section" });
+      sec.appendChild(h("div", { class: "stage-title" }, `<h2>${esc(stg.name)} <span class="ar muted" dir="rtl" lang="ar">${esc(stg.ar)}</span></h2>`));
+      if (!stg.subjects.length) {
+        sec.appendChild(h("div", { class: "empty soon-box small-soon" }, `<div class="soon-title">Coming Soon</div><div class="soon-ar" dir="rtl" lang="ar">${SOON_AR}</div>`));
+        $app.appendChild(sec);
+        return;
       }
-      const act = h("div", { class: "q-actions" });
-      act.appendChild(h("a", { class: "btn btn-primary btn-sm", href: `#/subject/${s.id}` }, "Continue studying"));
-      if (st.incorrect) act.appendChild(h("a", { class: "btn btn-sm", href: `${scopeHref(s.id, "all")}?mode=incorrect` }, `Review incorrect (${st.incorrect})`));
-      act.appendChild(confirmBtn("Reset progress", () => {
-        s.questions.forEach(q => delete store.progress[q.id]);
-        Object.keys(session).forEach(k => { if (k === s.id || k.startsWith(s.id + ":")) delete session[k]; });
-        persist(); toast("Progress reset"); route();
-      }, "btn-sm"));
-      box.appendChild(act);
-      $app.appendChild(box);
+      const ss = statsOf(stageQs(stg));
+      sec.querySelector(".stage-title").appendChild(h("div", { class: "mini-progress" }, `<span>${ss.answered}/${ss.total} answered</span><span>${ss.remaining} remaining</span><span>${ss.accuracy}% accuracy</span><span>${ss.completion}% complete</span>`));
+      sec.appendChild(h("div", { style: "margin:-4px 0 16px" }, barHTML(ss.completion)));
+      stg.subjects.forEach(s => {
+        const st = stats(s.id);
+        const box = h("section", { class: "progress-block" });
+        box.innerHTML = `
+          <div class="row"><h3 class="pb-title">${esc(s.name)} <span class="ar muted" dir="rtl" lang="ar">${esc(s.ar)}</span></h3><span class="muted small">${st.completion}% complete</span></div>
+          ${statBoxes(st)}${barHTML(st.completion)}`;
+        if (s.lessons.length) {
+          box.appendChild(breakdown(`By ${lessonWord(s) === "lectures" ? "lecture" : "lesson"} (${s.lessons.length})`,
+            s.lessons.map(l => ({ label: l.title, href: scopeHref(s.id, l.id), s: statsOf(l.questions) }))));
+        } else if (s.hasDiff) {
+          box.appendChild(breakdown("By difficulty", DIFFS.map(d => ({ label: d.label, s: statsOf(s.questions.filter(q => q.difficulty === d.id)) }))));
+        }
+        const act = h("div", { class: "q-actions" });
+        act.appendChild(h("a", { class: "btn btn-primary btn-sm", href: `#/subject/${s.id}` }, "Continue studying"));
+        if (st.incorrect) act.appendChild(h("a", { class: "btn btn-sm", href: `${scopeHref(s.id, "all")}?mode=incorrect` }, `Review incorrect (${st.incorrect})`));
+        act.appendChild(confirmBtn("Reset progress", () => {
+          s.questions.forEach(q => delete store.progress[q.id]);
+          Object.keys(session).forEach(k => { if (k === s.id || k.startsWith(s.id + ":")) delete session[k]; });
+          persist(); toast("Progress reset"); route();
+        }, "btn-sm"));
+        box.appendChild(act);
+        sec.appendChild(box);
+      });
+      $app.appendChild(sec);
     });
   }
 
   /* ------------------------------------------------------------------ *
    * Boot
    * ------------------------------------------------------------------ */
+  setupTheme();
   document.getElementById("menuBtn").addEventListener("click", e => {
     const nav = document.getElementById("nav");
     const open = nav.classList.toggle("open");
     e.currentTarget.setAttribute("aria-expanded", String(open));
   });
-  window.addEventListener("hashchange", route);
-  route();
+  $app.innerHTML = '<p class="muted loading">Loading questions…</p>';
+  loadData(() => {
+    buildModel();
+    window.addEventListener("hashchange", route);
+    route();
+  });
 })();
