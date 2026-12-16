@@ -323,6 +323,15 @@ details.grid-wrap[open] summary::after { content: "–"; }
 .tag.diff-medium { border-color: var(--amber-border); }
 .tag.diff-hard { border-color: var(--red-border); }
 
+/* ---------- Topics, figures, stage description (Stage 2) ---------- */
+.tag.tag-topic { color: var(--text); border-color: var(--border-strong); }
+.modes.topics { margin-bottom: 10px; }
+.q-figure { margin: -4px 0 18px; }
+.q-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+:root[data-theme="dark"] .q-figure img { border-color: var(--border-strong); }
+.card-desc { font-size: 14px; color: var(--muted); margin: -8px 0 6px; }
+.stage-desc { margin-top: 4px; }
+
 /* ---------- Breadcrumbs & lessons ---------- */
 .crumbs { font-size: 14px; margin: -6px 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--muted); }
 .crumbs a { color: var(--muted); text-decoration: none; }
