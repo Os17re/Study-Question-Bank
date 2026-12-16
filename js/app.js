@@ -15,12 +15,18 @@
         { id: "statistics", name: "Statistics", ar: "الإحصاء", file: "data/statistics.js" },
         { id: "calculus", name: "Calculus", ar: "التفاضل والتكامل", file: "data/calculus.js" }
       ] },
-      { id: "stage-2", name: "Stage 2", ar: "المرحلة الثانية", subjects: [] }
+      { id: "stage-2", name: "Stage 2", ar: "المرحلة الثانية", description: "KAUST Academy · Introduction to AI — Day 1 to Day 4 and the labs", subjects: [
+        { id: "ml-foundations", name: "Day 1 – Machine Learning Foundations", ar: "اليوم 1 – أساسيات تعلم الآلة", file: "data/stage-2/ml-foundations.js" },
+        { id: "ml-algorithms", name: "Day 2 – Machine Learning Algorithms", ar: "اليوم 2 – خوارزميات تعلم الآلة", file: "data/stage-2/ml-algorithms.js" },
+        { id: "deep-learning", name: "Day 3 – Fundamentals of Deep Learning", ar: "اليوم 3 – أساسيات التعلم العميق", file: "data/stage-2/deep-learning.js" },
+        { id: "unsupervised-learning", name: "Day 4 – Unsupervised Learning", ar: "اليوم 4 – التعلم غير المُراقَب", file: "data/stage-2/unsupervised-learning.js" },
+        { id: "ai-labs", name: "AI Labs – NumPy & PyTorch", ar: "المعمل – NumPy و PyTorch", file: "data/stage-2/ai-labs.js" }
+      ] }
     ]
   };
   const CONFIG = window.SITE_CONFIG && Array.isArray(window.SITE_CONFIG.stages) ? window.SITE_CONFIG : DEFAULT_CONFIG;
   const STAGES = CONFIG.stages.filter(st => st && st.id).map(st => ({
-    id: String(st.id), name: st.name || String(st.id), ar: st.ar || "",
+    id: String(st.id), name: st.name || String(st.id), ar: st.ar || "", desc: st.description || "",
     defs: Array.isArray(st.subjects) ? st.subjects.filter(d => d && d.id) : [], subjects: []
   }));
   const STAGE = Object.fromEntries(STAGES.map(st => [st.id, st]));
@@ -52,9 +58,12 @@
         // Questions without a known lesson still appear under "All Questions".
         const LBY = Object.fromEntries(lessons.map(l => [l.id, l]));
         qs.forEach(q => { const l = LBY[q.lesson]; if (l) { l.questions.push(q); q._ln = l.questions.length; } });
+        // Optional topics (subjects without lessons can group questions by topic, e.g. Stage 2)
+        const topics = (Array.isArray(data.topics) ? data.topics : []).filter(t => t && t.id != null).map(t => ({ id: String(t.id), title: t.title || String(t.id) }));
+        const topicById = Object.fromEntries(topics.map(t => [t.id, t]));
         const s = {
           id: d.id, name: d.name || data.title || d.id, ar: d.ar || "", stage: st.id,
-          questions: qs, lessons, lessonById: LBY, hasDiff, loaded: !!BANK[d.id]
+          questions: qs, lessons, lessonById: LBY, hasDiff, topics, topicById, loaded: !!BANK[d.id]
         };
         st.subjects.push(s); SUBJECTS.push(s); SUBJ[s.id] = s;
       });
@@ -62,6 +71,7 @@
     SUBJECTS.forEach(s => s.questions.forEach(q => { if (!QBYID[q.id]) QBYID[q.id] = q; }));
   }
   const lessonOf = q => SUBJ[q._subject] && SUBJ[q._subject].lessonById[q.lesson];
+  const topicOf = q => q.topic != null && SUBJ[q._subject] ? SUBJ[q._subject].topicById[q.topic] : null;
   const stageQs = st => st.subjects.reduce((a, s) => a.concat(s.questions), []);
   const allQs = () => SUBJECTS.reduce((a, s) => a.concat(s.questions), []);
 
@@ -331,6 +341,7 @@
       const tags = h("div", { class: "q-tags" });
       if (opts.showSubject && SUBJ[q._subject]) tags.appendChild(h("span", { class: "tag" }, esc(SUBJ[q._subject].name)));
       if (opts.showLesson && lessonOf(q)) tags.appendChild(h("span", { class: "tag" }, esc(shortLesson(lessonOf(q)))));
+      if (opts.showTopic !== false && topicOf(q)) tags.appendChild(h("span", { class: "tag tag-topic" }, esc(topicOf(q).title)));
       if (q.difficulty in RANK && opts.showDiff !== false) tags.appendChild(h("span", { class: "tag diff diff-" + q.difficulty }, diffLabel(q.difficulty)));
       if (q.isCompilation) tags.appendChild(h("span", { class: "tag tag-ar", lang: "ar", dir: "rtl" }, "تجميعات"));
       if (q.flag) tags.appendChild(h("span", { class: "tag flag", title: "Flagged for review" }, "Review"));
@@ -347,6 +358,11 @@
       if (q.flag) card.appendChild(h("div", { class: "flag-note" }, "<strong>Flagged for review:</strong> " + fmt(q.flag, { inline: true })));
 
       card.appendChild(h("div", { class: "q-text" }, fmt(q.text) + (q.code ? fmt("```" + (q.lang || "python") + "\n" + q.code + "\n```") : "")));
+      if (q.image) {
+        const fig = h("figure", { class: "q-figure" });
+        fig.appendChild(h("img", { src: q.image + (VERSION ? (String(q.image).indexOf("?") < 0 ? "?" : "&") + "v=" + encodeURIComponent(VERSION) : ""), alt: q.imageAlt || "Figure for this question", loading: "lazy" }));
+        card.appendChild(fig);
+      }
       if (q.note) card.appendChild(h("p", { class: "muted small q-note" }, "Note: " + fmt(q.note, { inline: true })));
 
       const list = h("div", { class: "options", role: "radiogroup", "aria-label": "Answer choices" });
@@ -452,6 +468,7 @@
       grid.appendChild(h("a", { class: "subject-card stage-card", href: `#/stage/${st.id}` }, `
         <div class="card-head"><h2>${esc(st.name)}</h2></div>
         <div class="ar-name" dir="rtl" lang="ar">${esc(st.ar)}</div>
+        ${st.desc ? `<div class="card-desc">${esc(st.desc)}</div>` : ""}
         <div class="card-subjects">${st.subjects.map(x => esc(x.name)).join(" · ")}</div>
         ${barHTML(s.completion)}
         <div class="meta">
@@ -477,7 +494,7 @@
     document.title = st.name + " · Study Question Bank";
     $app.appendChild(crumbs([["Home", "#/"], [st.name]]));
     const head = h("div", { class: "study-head" });
-    head.appendChild(h("div", null, `<h1>${esc(st.name)}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(st.ar)}</div>`));
+    head.appendChild(h("div", null, `<h1>${esc(st.name)}</h1><div class="ar muted" dir="rtl" lang="ar" style="text-align:left">${esc(st.ar)}</div>${st.desc ? `<div class="muted small stage-desc">${esc(st.desc)}</div>` : ""}`));
     $app.appendChild(head);
     if (!st.subjects.length) {
       $app.appendChild(h("div", { class: "empty soon-box" }, `<div class="soon-title">Coming Soon</div><div class="soon-ar" dir="rtl" lang="ar">${SOON_AR}</div>`));
@@ -491,6 +508,7 @@
       const ss = stats(x.id);
       const extra = x.lessons.length
         ? `<span>${x.lessons.length} ${lessonWord(x)}</span>`
+        : x.topics.length ? `<span>${x.topics.length} topics</span>`
         : x.hasDiff ? `<span>${DIFFS.map(d => x.questions.filter(q => q.difficulty === d.id).length + " " + d.label.toLowerCase()).join(" · ")}</span>` : "";
       grid.appendChild(h("a", { class: "subject-card", href: `#/subject/${x.id}` }, `
         <h2>${esc(x.name)}</h2>
@@ -566,6 +584,8 @@
   const scopeKey = (sid, scope) => scope === "all" ? sid : sid + ":" + scope;
   const scopeQs = (sid, scope) => scope === "all" ? SUBJ[sid].questions : SUBJ[sid].lessonById[scope].questions;
   const byDiff = (qs, diff) => !diff || diff === "all" ? qs : qs.filter(q => q.difficulty === diff);
+  const byTopic = (qs, topic) => !topic || topic === "all" ? qs : qs.filter(q => q.topic === topic);
+  const filt = (qs, diff, topic) => byTopic(byDiff(qs, diff), topic);
 
   function inMode(q, mode) {
     switch (mode) {
@@ -594,6 +614,8 @@
     const all = !lesson;
     const hasLessons = subj.lessons.length > 0;
     const useDiff = !lesson && subj.hasDiff;
+    const useTopic = !lesson && subj.topics.length > 0;
+    const topicTitle = t => (subj.topicById[t] || {}).title || "";
     const li = lesson ? subj.lessons.indexOf(lesson) : -1;
     const nextLesson = li >= 0 ? subj.lessons[li + 1] || null : null;
     document.title = (lesson ? shortLesson(lesson) + " · " : "") + subj.name + " · Study Question Bank";
@@ -604,16 +626,22 @@
     if (!S) {
       const mode = MODES.some(m => m.id === saved.mode) && saved.mode !== "quiz" ? saved.mode : "all";
       const diff = useDiff && validDiff(saved.diff) ? saved.diff : "all";
-      S = session[key] = { mode, diff, list: buildList(byDiff(QS, diff), key, mode), idx: 0 };
+      const topic = useTopic && subj.topicById[saved.topic] ? saved.topic : "all";
+      S = session[key] = { mode, diff, topic, list: buildList(filt(QS, diff, topic), key, mode), idx: 0 };
       if (saved.id) { const i = S.list.indexOf(saved.id); if (i >= 0) S.idx = i; }
     } else if (S.mode !== "all" && S.mode !== "quiz") {
       // filtered lists may be stale after answering in another view: rebuild, keep place
       const cur = S.list[S.idx];
-      S.list = buildList(byDiff(QS, S.diff), key, S.mode);
+      S.list = buildList(filt(QS, S.diff, S.topic), key, S.mode);
       S.idx = Math.max(0, S.list.indexOf(cur));
     }
-    const pool = () => byDiff(QS, S.diff);
-    const remember = id => { store.pos[key] = { mode: S.mode, id: id, diff: S.diff }; if (!id) delete store.pos[key].id; persist(); };
+    const pool = () => filt(QS, S.diff, S.topic);
+    const remember = id => {
+      store.pos[key] = { mode: S.mode, id: id, diff: S.diff };
+      if (useTopic) store.pos[key].topic = S.topic;
+      if (!id) delete store.pos[key].id;
+      persist();
+    };
     if (reqMode && MODES.some(m => m.id === reqMode) && reqMode !== S.mode) {
       S.mode = reqMode; S.quiz = null;
       if (reqMode !== "quiz") { S.list = buildList(pool(), key, reqMode); S.idx = 0; }
@@ -621,7 +649,7 @@
     const reqQ = parseInt(params.get("q"), 10);
     if (reqQ && QS[reqQ - 1]) {
       const id = QS[reqQ - 1].id;
-      if (S.mode === "quiz" || S.list.indexOf(id) < 0) { S.mode = "all"; S.diff = "all"; S.quiz = null; S.list = buildList(QS, key, "all"); }
+      if (S.mode === "quiz" || S.list.indexOf(id) < 0) { S.mode = "all"; S.diff = "all"; S.topic = "all"; S.quiz = null; S.list = buildList(QS, key, "all"); }
       S.idx = S.list.indexOf(id);
     }
     if (reqMode || reqQ) history.replaceState(null, "", scopeHref(sid, scope));
@@ -642,6 +670,8 @@
 
     const modesEl = h("div", { class: "modes", role: "tablist", "aria-label": "Study mode" });
     $app.appendChild(modesEl);
+    const topicEl = useTopic ? h("div", { class: "modes diffs topics", role: "group", "aria-label": "Topic" }) : null;
+    if (topicEl) $app.appendChild(topicEl);
     const diffEl = useDiff ? h("div", { class: "modes diffs", role: "group", "aria-label": "Difficulty" }) : null;
     if (diffEl) $app.appendChild(diffEl);
     const body = h("div");
@@ -665,10 +695,26 @@
         });
         modesEl.appendChild(b);
       });
+      if (topicEl) {
+        topicEl.innerHTML = `<span class="filter-label">Topic</span>`;
+        [{ id: "all", title: "All topics" }].concat(subj.topics).forEach(t => {
+          const n = filt(QS, S.diff, t.id).length;
+          const b = h("button", { class: "mode topic-chip" + (S.topic === t.id ? " active" : ""), "aria-pressed": String(S.topic === t.id) },
+            `${esc(t.title)}<span class="count">${n}</span>`);
+          b.addEventListener("click", () => {
+            S.topic = t.id;
+            if (S.mode === "quiz") S.quiz = null;
+            else { S.list = buildList(pool(), key, S.mode); S.idx = 0; }
+            remember(null);
+            render();
+          });
+          topicEl.appendChild(b);
+        });
+      }
       if (diffEl) {
         diffEl.innerHTML = `<span class="filter-label">Difficulty</span>`;
         [{ id: "all", label: "All levels" }].concat(DIFFS).forEach(d => {
-          const n = byDiff(QS, d.id).length;
+          const n = filt(QS, d.id, S.topic).length;
           const b = h("button", { class: "mode diff-chip" + (d.id !== "all" ? " diff-" + d.id : "") + (S.diff === d.id ? " active" : ""), "aria-pressed": String(S.diff === d.id) },
             `${esc(d.label)}<span class="count">${n}</span>`);
           b.addEventListener("click", () => {
@@ -711,7 +757,7 @@
         if (!n || !QS[n - 1]) { toast(QS.length ? `Enter a number from 1 to ${QS.length}` : "No questions here yet"); return; }
         const id = QS[n - 1].id;
         let i = S.list.indexOf(id);
-        if (i < 0) { S.mode = "all"; S.diff = "all"; S.list = buildList(QS, key, "all"); i = S.list.indexOf(id); toast(lesson ? "Switched to All in Lesson" : "Switched to All Questions"); }
+        if (i < 0) { S.mode = "all"; S.diff = "all"; S.topic = "all"; S.list = buildList(QS, key, "all"); i = S.list.indexOf(id); toast(lesson ? "Switched to All in Lesson" : "Switched to All Questions"); }
         S.idx = i; render();
       });
       tb.appendChild(jump);
@@ -723,14 +769,14 @@
 
       if (!S.list.length) {
         const where = lesson ? "this lesson" : "this subject";
-        const lvl = S.diff !== "all" ? ` at the ${diffLabel(S.diff)} level` : "";
+        const lvl = (S.diff !== "all" ? ` at the ${diffLabel(S.diff)} level` : "") + (S.topic && S.topic !== "all" ? ` in the “${topicTitle(S.topic)}” topic` : "");
         const msg = {
           unanswered: QS.length ? `You've answered every question${lvl}. 🎉` : `No questions have been added to ${where} yet.`,
           incorrect: `No incorrect answers${lvl} right now.`,
           correct: `No correct answers${lvl} yet.`,
           compilation: `No تجميعات (compilation) questions${lvl} in ${where} yet.`,
           saved: `No saved questions${lvl} in ${where}. Tap the bookmark icon on any question to save it.`,
-          all: S.diff !== "all" && QS.length ? `No ${diffLabel(S.diff)} questions in ${where}.` : `No questions have been added to ${where} yet.`
+          all: (S.diff !== "all" || S.topic !== "all") && QS.length ? `No questions match these filters${lvl}.` : `No questions have been added to ${where} yet.`
         }[S.mode];
         body.appendChild(h("div", { class: "empty" }, esc(msg)));
         if (S.mode === "all" && nextLesson) body.appendChild(h("div", { class: "pager" }, `<span></span><a class="btn btn-primary" href="${scopeHref(sid, nextLesson.id)}">Next lesson: ${esc(shortLesson(nextLesson))} →</a>`));
@@ -741,7 +787,7 @@
       const q = QBYID[S.list[S.idx]];
       remember(q.id);
 
-      const plain = S.mode === "all" && S.diff === "all" && !store.shuffle[key];
+      const plain = S.mode === "all" && S.diff === "all" && S.topic === "all" && !store.shuffle[key];
       const card = questionCard(q, {
         label: `Question ${num(q)}<span class="of">${plain ? "of " + QS.length : "· " + (S.idx + 1) + " of " + S.list.length + " in view"}</span>`,
         showLesson: all && hasLessons,
@@ -800,7 +846,7 @@
     function renderQuiz() {
       if (!S.quiz) {
         const box = h("div", { class: "quiz-setup" });
-        const lvl = S.diff !== "all" ? ` at the <strong>${diffLabel(S.diff)}</strong> level` : "";
+        const lvl = (S.diff !== "all" ? ` at the <strong>${diffLabel(S.diff)}</strong> level` : "") + (S.topic && S.topic !== "all" ? ` from the <strong>${esc(topicTitle(S.topic))}</strong> topic` : "");
         box.innerHTML = `<h2>Random Quiz</h2><p class="muted" style="margin:0">A random set of questions${lesson ? " from this lesson" : ""}${lvl}. Your answers also count toward your progress.</p>
           <div class="row"><label class="small muted" for="qzN">Questions</label>
             <select id="qzN"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="0">All</option></select>
@@ -1021,8 +1067,10 @@
         if (s.lessons.length) {
           box.appendChild(breakdown(`By ${lessonWord(s) === "lectures" ? "lecture" : "lesson"} (${s.lessons.length})`,
             s.lessons.map(l => ({ label: l.title, href: scopeHref(s.id, l.id), s: statsOf(l.questions) }))));
-        } else if (s.hasDiff) {
-          box.appendChild(breakdown("By difficulty", DIFFS.map(d => ({ label: d.label, s: statsOf(s.questions.filter(q => q.difficulty === d.id)) }))));
+        } else {
+          if (s.topics.length) box.appendChild(breakdown(`By topic (${s.topics.length})`,
+            s.topics.map(t => ({ label: t.title, s: statsOf(s.questions.filter(q => q.topic === t.id)) }))));
+          if (s.hasDiff) box.appendChild(breakdown("By difficulty", DIFFS.map(d => ({ label: d.label, s: statsOf(s.questions.filter(q => q.difficulty === d.id)) }))));
         }
         const act = h("div", { class: "q-actions" });
         act.appendChild(h("a", { class: "btn btn-primary btn-sm", href: `#/subject/${s.id}` }, "Continue studying"));
