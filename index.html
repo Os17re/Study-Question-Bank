@@ -9,8 +9,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <script>
-    /* VERSION: change this after every update so browsers (including Telegram's) load the new files. */
-    window.SQB_VERSION = "2026-12-16b";
+    /* The real version is read from version.json when the page opens (see the loader at the end).
+       This line is only a fallback when version.json cannot be read (offline, or opened as a file). */
+    window.SQB_VERSION = "2026-12-17";
 
     /* Theme: apply the saved choice (or the system setting) before the page is drawn, so there is no flash. */
     (function () {
@@ -19,7 +20,7 @@
       if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
       document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#121212" : "#ffffff");
-      document.write('<link rel="stylesheet" href="css/style.css?v=' + window.SQB_VERSION + '">');
+      document.write('<link rel="stylesheet" id="sqbCss" href="css/style.css?v=' + window.SQB_VERSION + '">');
     })();
   </script>
   <noscript><link rel="stylesheet" href="css/style.css"></noscript>
@@ -46,7 +47,11 @@
         <a href="#/stage/stage-2" data-nav="stage-2">Stage 2</a>
         <a href="#/saved" data-nav="saved">Saved Questions</a>
         <a href="#/progress" data-nav="progress">Progress</a>
+        <a href="#/tools" data-nav="tools">Tools</a>
       </nav>
+      <a class="icon-btn search-btn" href="#/search" aria-label="Search questions" title="Search">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15.2 15.2l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </a>
       <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">
         <svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -69,14 +74,39 @@
     </a>
   </footer>
 
-  <!-- data/subjects.js lists the stages and subjects; app.js then loads each subject's question file. -->
+  <!--
+    Loader: reads version.json (never from cache), then loads every file with ?v=<version>,
+    so a new upload reaches browsers that cached older files (including Telegram's).
+    data/subjects.js lists the stages and subjects; app.js then loads each subject's question file.
+  -->
   <script>
-    ["data/subjects.js", "js/app.js"].forEach(function (src) {
-      var s = document.createElement("script");
-      s.src = src + "?v=" + window.SQB_VERSION;
-      s.async = false;
-      document.body.appendChild(s);
-    });
+    (function () {
+      var baked = window.SQB_VERSION, started = false;
+      function start(v) {
+        if (started) return; started = true;
+        if (v && typeof v === "string" && v !== baked) {
+          window.SQB_VERSION = v;
+          var old = document.getElementById("sqbCss"), css = document.createElement("link");
+          css.rel = "stylesheet"; css.href = "css/style.css?v=" + encodeURIComponent(v);
+          css.onload = function () { if (old && old.parentNode) old.parentNode.removeChild(old); };
+          document.head.appendChild(css);
+        }
+        try { localStorage.setItem("studyQuestionBank.version", window.SQB_VERSION); } catch (e) {}
+        ["data/subjects.js", "js/app.js", "js/exam.js", "js/tools.js"].forEach(function (src) {
+          var s = document.createElement("script");
+          s.src = src + "?v=" + encodeURIComponent(window.SQB_VERSION);
+          s.async = false;
+          document.body.appendChild(s);
+        });
+      }
+      try {
+        if (!window.fetch || location.protocol === "file:") return start();
+        setTimeout(start, 2500);   // slow or no connection: carry on with the fallback version
+        fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { start(j && j.version ? String(j.version) : null); }, function () { start(); });
+      } catch (e) { start(); }
+    })();
   </script>
 </body>
 </html>
